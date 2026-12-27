@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/Lenovo Yoga/Downloads/Travel_Agency Website",
+  "configFile": null,
+  "mode": "development",
+  "pid": 18336,
+  "startTime": "win32:639339718718472863",
+  "urls": {
+    "local": [
+      "http://127.0.0.1:5173/"
+    ],
+    "network": []
+  }
+}
