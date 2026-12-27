@@ -1,0 +1,68 @@
+:root{
+  --type-body:clamp(16px,1.05vw,18px);
+  --type-supporting:clamp(15px,.98vw,16px);
+  --type-nav:clamp(15px,.98vw,17px);
+  --type-button:clamp(15px,.98vw,16px);
+  --type-label:14px;
+  --type-meta:13px;
+  --type-micro:12px;
+}
+
+html{font-size:16px}
+body{font-size:var(--type-body);line-height:1.55}
+p{font-size:var(--type-body)!important;line-height:1.62!important}
+li{font-size:var(--type-supporting)}
+small,time{font-size:var(--type-meta)!important;line-height:1.45}
+button{font-size:var(--type-button)!important;line-height:1.35}
+input,select,textarea{font-size:16px!important;line-height:1.45}
+label{font-size:var(--type-label)}
+input::placeholder,textarea::placeholder{color:#737b70}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#aeb8ab}
+a{font-size:max(var(--type-micro),1em)!important;line-height:1.45}
+
+.eyebrow,[class*="eyebrow"]{font-size:var(--type-meta)!important;line-height:1.45;letter-spacing:.12em}
+[class*="meta"],[class*="caption"],[class*="note"],[class*="status"],[class*="reference"],[class*="coordinate"],[class*="credit"],[class*="legend"],[class*="count"],[class*="index"],[class*="label"],[class*="date"],[class*="category"],[class*="badge"]{font-size:var(--type-meta)!important;line-height:1.45}
+[class*="label"]>span,[class*="meta"]>span,[class*="caption"]>span,[class*="note"]>span,[class*="status"]>span,[class*="reference"]>span,[class*="price"]>span,[class*="category"]>span,[class*="date"]>span,[class*="byline"]>span,[class*="results"]>span,[class*="stats"]>span,[class*="legend"]>span,.booking-tabs button>span,.saved-page-tabs button>span,.portal-activity li div>span,.booking-list-photo>span,.booking-detail-photo>span,.portal-saved-photo>span,.portal-rec-image>span,.contact-info-block>span,.contact-social>div>span,.location-placeholder span,.article-inline-image figcaption,.article-aside>span:last-child,.profile-field>span i{font-size:var(--type-meta)!important;line-height:1.45}
+.site-header .main-nav,.main-nav a{font-size:var(--type-nav)!important}
+.site-header .wordmark,.portal-brand,.auth-brand{font-size:12px!important;line-height:1.35}
+.portal-nav a{font-size:15px!important;line-height:1.35;min-height:48px;gap:12px}
+.portal-sidebar-label{font-size:12px!important;line-height:1.4}
+.portal-sidebar-bottom p,.portal-sidebar-bottom>a{font-size:var(--type-supporting)!important;line-height:1.5}
+.portal-topbar,.portal-topbar-right{font-size:var(--type-meta)!important}
+.portal-footer,.footer-bottom,.footer-links,.footer-news{font-size:var(--type-meta)!important}
+.portal-nav a b{font-size:12px!important}
+.auth-field,.profile-field,.contact-form>label,.contact-form-row label,.booking-flow-form>form>label,.plan-form label,.planning-fields>label,.planning-field-row label,.planning-textarea-label,.booking-field{font-size:var(--type-label)!important;line-height:1.45}
+.auth-field>span:first-child,.profile-field>span,.contact-form label>span,.contact-form-row label>span,.planning-fields label>span,.planning-textarea-label>span,.planning-choice-field legend,.tour-filters label>span,.tour-filter-panel label>span,.destination-selects label>span,.booking-field>span{font-size:var(--type-label)!important;line-height:1.45}
+.auth-field>input,.auth-secret-control input,.profile-field>input,.profile-field textarea,.profile-secret-field>div>input,.contact-form input,.contact-form textarea,.booking-flow-form input,.booking-flow-form textarea,.plan-form input,.plan-form textarea,.planning-fields input,.planning-fields select,.planning-textarea-label textarea,.booking-field select{font-size:16px!important;line-height:1.5}
+.auth-error,.profile-error,.contact-form label>small,.contact-form-row label>small,.password-strength-top,.password-rules,.profile-strength>div:first-child,.profile-strength>p{font-size:var(--type-meta)!important;line-height:1.5}
+.booking-tabs button,.saved-page-tabs button{font-size:var(--type-supporting)!important}
+.booking-list-facts,.booking-list-status,.booking-list-reference,.booking-view-link,.saved-item-copy>.eyebrow,.portal-rec-copy>.eyebrow{font-size:var(--type-meta)!important}
+.booking-detail-actions>button,.profile-edit-button,.profile-photo-button,.profile-save-button,.profile-cancel-edit,.auth-submit,.auth-terms>label,.profile-setting-row span,.profile-choice-group button{font-size:var(--type-label)!important;line-height:1.4}
+.tour-result-title p,.tour-result-stats,.destination-country,.browse-note,.journal-card .eyebrow,.tour-result-price small,.availability,.tour-result-price>span{font-size:var(--type-meta)!important}
+.confirmation-tour-meta span,.confirmation-ref>span,.confirmation-person>span,.confirmation-price>span,.confirmation-payment>span,.booking-fact-grid span:not(.booking-duration-icon),.customer-detail-grid>div>span,.customer-note>span,.booking-price-total>span,.booking-payment-state>span{font-size:var(--type-meta)!important}
+.booking-detail-itinerary summary>span,.booking-detail-ref>span,.cancellation-request-pill,.booking-inclusions .eyebrow{font-size:var(--type-meta)!important}
+.search-result-meta,.search-result-type,.search-category-tabs button,.search-result-count,.search-clear{font-size:var(--type-meta)!important}
+.newsletter input,.destination-search input,.tour-search input,.booking-search input,.booking-sort select,.destination-selects select,.tour-filters select,.tour-result-toolbar select{font-size:15px!important}
+.footer .newsletter-status,.footer-news>p,.contact-form-note,.planning-privacy-note,.auth-privacy,.confirmation-side-note{font-size:var(--type-meta)!important;line-height:1.6!important}
+.hero-topline,.hero-location,.hero-count,.hero-controls,.tour-hero-coordinate,.destination-map .map-selection,.explore-intro-image>span{font-size:var(--type-meta)!important}
+.booking-detail-breadcrumb,.booking-detail-breadcrumb>a,.booking-details-back,.profile-overview-link,.saved-overview-link{font-size:var(--type-meta)!important}
+.booking-detail-actions>button,.booking-detail-action-error,.booking-cancel-dialog-actions button,.bookings-empty-action{font-size:var(--type-button)!important}
+summary{font-size:var(--type-supporting)}
+label>small,.field-error,.validation-error,[class*="error-message"]{font-size:var(--type-meta)!important;line-height:1.5}
+
+:focus-visible{outline:2px solid #718668!important;outline-offset:3px}
+html[data-theme="dark"] :focus-visible{outline-color:#b4c7a8!important}
+
+@media(max-width:900px){
+  :root{--type-body:16px;--type-supporting:15px;--type-nav:15px;--type-button:15px}
+  .main-nav{gap:clamp(13px,2.2vw,26px)}
+  .portal-nav a{font-size:14px!important}
+}
+@media(max-width:720px){
+  :root{--type-body:16px;--type-supporting:15px;--type-nav:15px;--type-button:15px;--type-label:14px;--type-meta:13px;--type-micro:12px}
+  p{line-height:1.6!important}
+  .portal-nav a{font-size:14px!important;min-height:42px}
+  .portal-sidebar-bottom p,.portal-sidebar-bottom>a{font-size:14px!important}
+  .site-header .main-nav a{font-size:15px!important}
+  .saved-page-tabs button,.booking-tabs button{font-size:14px!important}
+}
