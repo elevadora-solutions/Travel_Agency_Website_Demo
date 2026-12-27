@@ -1,0 +1,9 @@
+# Exclude local dependencies and generated output from Vercel uploads
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.vite/
+**/.vite/
+.env
+.env.*
