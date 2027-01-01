@@ -1,0 +1,1015 @@
+const photo = (id, width = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+export const destinations = [
+	{
+		name: "The Dolomites",
+		slug: "the-dolomites",
+		region: "ITALIAN ALPS",
+		country: "Italy",
+		continent: "Europe",
+		category: "Mountains",
+		label: "Italy",
+		image: photo("photo-1464822759023-fed622ff2c3b"),
+		hero: photo("photo-1464822759023-fed622ff2c3b", 1800),
+		note: "A slower kind of altitude",
+		description: "Alpine mornings, old stone villages and trails that reward the long way around.",
+		featured: true,
+		trending: true,
+		map: [51, 31]
+	},
+	{
+		name: "Marrakech",
+		slug: "marrakech",
+		region: "SOUTHERN MOROCCO",
+		country: "Morocco",
+		continent: "Africa",
+		category: "Culture",
+		label: "Morocco",
+		image: photo("photo-1539020140153-e479b8c22e70"),
+		hero: photo("photo-1489749798305-4fea3ae63d43", 1800),
+		note: "Between the medina & the Atlas",
+		description: "A sensory city of hidden courtyards, generous tables and Atlas mountain air.",
+		featured: true,
+		trending: true,
+		map: [49, 42]
+	},
+	{
+		name: "Patagonia",
+		slug: "patagonia",
+		region: "AT THE EDGE OF THE WORLD",
+		country: "Chile & Argentina",
+		continent: "South America",
+		category: "Wild & remote",
+		label: "Patagonia",
+		image: photo("photo-1469521669194-babb45599def"),
+		hero: photo("photo-1516026672322-bc52d61a55d5", 1800),
+		note: "Where the wild still leads",
+		description: "A vast, windswept meeting of glacier, steppe and granite at the end of the map.",
+		featured: true,
+		trending: false,
+		map: [29, 77]
+	},
+	{
+		name: "Kyoto",
+		slug: "kyoto",
+		region: "JAPAN, IN SEASON",
+		country: "Japan",
+		continent: "Asia",
+		category: "Culture",
+		label: "Japan",
+		image: photo("photo-1493976040374-85c8e12f0c0e"),
+		hero: photo("photo-1493976040374-85c8e12f0c0e", 1800),
+		note: "A city of quiet discoveries",
+		description: "Temple paths, craft traditions and the small rituals that make a city feel close.",
+		featured: true,
+		trending: true,
+		map: [82, 39]
+	},
+	{
+		name: "Amalfi Coast",
+		slug: "amalfi-coast",
+		region: "SOUTHERN ITALY",
+		country: "Italy",
+		continent: "Europe",
+		category: "Coast & islands",
+		label: "Italy",
+		image: photo("photo-1533587851505-d119e13fa0d7"),
+		hero: photo("photo-1533587851505-d119e13fa0d7", 1800),
+		note: "A coastline made for lingering",
+		description: "Sea paths, lemon groves and long lunches above the deep blue Mediterranean.",
+		trending: true,
+		map: [52, 35]
+	},
+	{
+		name: "Lofoten Islands",
+		slug: "lofoten-islands",
+		region: "NORWEGIAN SEA",
+		country: "Norway",
+		continent: "Europe",
+		category: "Wild & remote",
+		label: "Norway",
+		image: photo("photo-1531366936337-7c912a4589a7"),
+		hero: photo("photo-1531366936337-7c912a4589a7", 1800),
+		note: "North, into the extraordinary",
+		description: "Fishing villages and sharp peaks set between the sea and the northern sky.",
+		featured: true,
+		trending: false,
+		map: [51, 19]
+	},
+	{
+		name: "The Cyclades",
+		slug: "the-cyclades",
+		region: "AEGEAN ISLANDS",
+		country: "Greece",
+		continent: "Europe",
+		category: "Coast & islands",
+		label: "Greece",
+		image: photo("photo-1533105079780-92b9be482077"),
+		hero: photo("photo-1533105079780-92b9be482077", 1800),
+		note: "Island time, your own way",
+		description: "Whitewashed lanes, clear water and a quieter rhythm across the Aegean.",
+		trending: true,
+		map: [56, 38]
+	},
+	{
+		name: "Hoi An",
+		slug: "hoi-an",
+		region: "CENTRAL VIETNAM",
+		country: "Vietnam",
+		continent: "Asia",
+		category: "Culture",
+		label: "Vietnam",
+		image: photo("photo-1528127269322-539801943592"),
+		hero: photo("photo-1528127269322-539801943592", 1800),
+		note: "A lantern-lit kind of evening",
+		description: "A riverside old town, a living food culture and coast just beyond the fields.",
+		map: [76, 48]
+	},
+	{
+		name: "The Atlas Mountains",
+		slug: "the-atlas-mountains",
+		region: "HIGH ATLAS",
+		country: "Morocco",
+		continent: "Africa",
+		category: "Mountains",
+		label: "Morocco",
+		image: photo("photo-1464822759023-fed622ff2c3b"),
+		hero: photo("photo-1464822759023-fed622ff2c3b", 1800),
+		note: "A little further beyond",
+		description: "Remote valleys, village hospitality and an altogether different kind of quiet.",
+		map: [48, 45]
+	},
+	{
+		name: "Raja Ampat",
+		slug: "raja-ampat",
+		region: "WEST PAPUA",
+		country: "Indonesia",
+		continent: "Asia",
+		category: "Coast & islands",
+		label: "Indonesia",
+		image: photo("photo-1510414842594-a61c69b5ae57"),
+		hero: photo("photo-1510414842594-a61c69b5ae57", 1800),
+		note: "A world below the surface",
+		description: "A far-flung archipelago of limestone islets and astonishingly clear water.",
+		featured: true,
+		trending: false,
+		map: [86, 58]
+	},
+	{
+		name: "Mendoza",
+		slug: "mendoza",
+		region: "FOOTHILLS OF THE ANDES",
+		country: "Argentina",
+		continent: "South America",
+		category: "Food & wine",
+		label: "Argentina",
+		image: photo("photo-1510812431401-41d2bd2722f3"),
+		hero: photo("photo-1510812431401-41d2bd2722f3", 1800),
+		note: "Between vines and high peaks",
+		description: "Vineyard stays, slow lunches and the Andes on the horizon.",
+		trending: true,
+		map: [32, 68]
+	},
+	{
+		name: "The Scottish Highlands",
+		slug: "the-scottish-highlands",
+		region: "SCOTLAND",
+		country: "United Kingdom",
+		continent: "Europe",
+		category: "Wild & remote",
+		label: "Scotland",
+		image: photo("photo-1500530855697-b586d89ba3ee"),
+		hero: photo("photo-1500530855697-b586d89ba3ee", 1800),
+		note: "A landscape with room to think",
+		description: "A road that winds, a weathered inn and a landscape that asks nothing of you.",
+		map: [46, 24]
+	}
+];
+export const tours = [
+	{
+		title: "The art of the long lunch",
+		slug: "the-art-of-the-long-lunch",
+		place: "The Dolomites, Italy",
+		destinationSlug: "the-dolomites",
+		days: "8 days",
+		image: photo("photo-1516483638261-f4dbaf036963"),
+		type: "CULTURE & TABLE",
+		summary: "Mountain air, market mornings and a table worth staying at.",
+		itinerary: [
+			"Arrive in a family-run alpine lodge",
+			"Walk the old village paths with a local guide",
+			"A long lunch among the vineyards"
+		]
+	},
+	{
+		title: "A thousand shades of blue",
+		slug: "a-thousand-shades-of-blue",
+		place: "The Cyclades, Greece",
+		destinationSlug: "the-cyclades",
+		days: "10 days",
+		image: photo("photo-1533105079780-92b9be482077"),
+		type: "ISLAND LIFE",
+		summary: "A considered island hop with time to settle into each shore.",
+		itinerary: [
+			"Meet the islands by sail",
+			"A morning with a ceramic artist",
+			"Stay late for the last light"
+		]
+	},
+	{
+		title: "Into the quiet north",
+		slug: "into-the-quiet-north",
+		place: "Lofoten Islands, Norway",
+		destinationSlug: "lofoten-islands",
+		days: "7 days",
+		image: photo("photo-1531366936337-7c912a4589a7"),
+		type: "WILD & REMOTE",
+		summary: "Small fishing villages, open horizons and a little northern magic.",
+		itinerary: [
+			"Settle into a restored rorbu",
+			"Follow a coastal trail with a local naturalist",
+			"A slow day on the water"
+		]
+	},
+	{
+		title: "The high paths",
+		slug: "the-high-paths",
+		place: "The Dolomites, Italy",
+		destinationSlug: "the-dolomites",
+		days: "6 days",
+		image: photo("photo-1464822759023-fed622ff2c3b"),
+		type: "MOUNTAIN WALKING",
+		summary: "A gentle progression through the peaks, with good beds at day’s end.",
+		itinerary: [
+			"A guided walk above Val Gardena",
+			"Lunch at a mountain rifugio",
+			"A free afternoon in the village"
+		]
+	},
+	{
+		title: "Courtyards & the Atlas",
+		slug: "courtyards-and-the-atlas",
+		place: "Marrakech, Morocco",
+		destinationSlug: "marrakech",
+		days: "5 days",
+		image: photo("photo-1539020140153-e479b8c22e70"),
+		type: "CULTURE & CRAFT",
+		summary: "A medina stay paired with a quiet mountain retreat.",
+		itinerary: [
+			"A private introduction to the medina",
+			"Meet local makers in their workshops",
+			"A night in an Atlas foothill kasbah"
+		]
+	},
+	{
+		title: "At the world’s edge",
+		slug: "at-the-worlds-edge",
+		place: "Patagonia, Chile & Argentina",
+		destinationSlug: "patagonia",
+		days: "12 days",
+		image: photo("photo-1469521669194-babb45599def"),
+		type: "WILD & REMOTE",
+		summary: "Glacial lakes and long views, taken at an unhurried pace.",
+		itinerary: [
+			"Begin among the lenga forests",
+			"A guided day along the granite towers",
+			"A quiet estancia stay"
+		]
+	},
+	{
+		title: "Kyoto, between seasons",
+		slug: "kyoto-between-seasons",
+		place: "Kyoto, Japan",
+		destinationSlug: "kyoto",
+		days: "7 days",
+		image: photo("photo-1493976040374-85c8e12f0c0e"),
+		type: "CULTURE & RITUAL",
+		summary: "A thoughtful introduction to the city’s quieter corners.",
+		itinerary: [
+			"Early walk through the eastern lanes",
+			"Tea with a local host",
+			"A day trip into the cedar hills"
+		]
+	},
+	{
+		title: "Salt air & lemon groves",
+		slug: "salt-air-and-lemon-groves",
+		place: "Amalfi Coast, Italy",
+		destinationSlug: "amalfi-coast",
+		days: "8 days",
+		image: photo("photo-1533587851505-d119e13fa0d7"),
+		type: "COAST & TABLE",
+		summary: "A coastal path, a small boat and a table with a view.",
+		itinerary: [
+			"Walk between hillside villages",
+			"A private boat day on the coast",
+			"Visit a family lemon grove"
+		]
+	},
+	{
+		title: "The old town after dusk",
+		slug: "the-old-town-after-dusk",
+		place: "Hoi An, Vietnam",
+		destinationSlug: "hoi-an",
+		days: "6 days",
+		image: photo("photo-1528127269322-539801943592"),
+		type: "FOOD & CULTURE",
+		summary: "Meet the town through the people and kitchens that shape it.",
+		itinerary: [
+			"Market morning with a local cook",
+			"Lantern-making with a craft family",
+			"A day among the nearby rice fields"
+		]
+	},
+	{
+		title: "Afloat in Raja Ampat",
+		slug: "afloat-in-raja-ampat",
+		place: "Raja Ampat, Indonesia",
+		destinationSlug: "raja-ampat",
+		days: "9 days",
+		image: photo("photo-1510414842594-a61c69b5ae57"),
+		type: "ISLAND & SEA",
+		summary: "A small-boat journey through a remarkable island world.",
+		itinerary: [
+			"Settle aboard a local wooden phinisi",
+			"Snorkel quiet reefs with a guide",
+			"Visit a village with a community host"
+		]
+	},
+	{
+		title: "Vineyards under the Andes",
+		slug: "vineyards-under-the-andes",
+		place: "Mendoza, Argentina",
+		destinationSlug: "mendoza",
+		days: "6 days",
+		image: photo("photo-1510812431401-41d2bd2722f3"),
+		type: "FOOD & WINE",
+		summary: "A few excellent tables and time to take in the mountain light.",
+		itinerary: [
+			"Visit a small family winery",
+			"Lunch among the vines",
+			"A day at the foothills"
+		]
+	},
+	{
+		title: "A highland road",
+		slug: "a-highland-road",
+		place: "Scottish Highlands, United Kingdom",
+		destinationSlug: "the-scottish-highlands",
+		days: "7 days",
+		image: photo("photo-1500530855697-b586d89ba3ee"),
+		type: "SLOW ROAD",
+		summary: "A winding route through glens, lochs and welcoming small inns.",
+		itinerary: [
+			"Take the coast road north",
+			"Walk with a local nature guide",
+			"Leave a day open for the weather"
+		]
+	},
+	{
+		title: "Beyond the red earth",
+		slug: "beyond-the-red-earth",
+		place: "Atlas Mountains, Morocco",
+		destinationSlug: "the-atlas-mountains",
+		days: "5 days",
+		image: photo("photo-1464822759023-fed622ff2c3b"),
+		type: "MOUNTAIN LIFE",
+		summary: "Village stays and mountain paths with a local host leading the way.",
+		itinerary: [
+			"Meet your guide in the foothills",
+			"Walk between Amazigh villages",
+			"Stay in a small mountain gîte"
+		]
+	}
+];
+const packagePrices = [
+	2480,
+	1760,
+	3190,
+	2150,
+	1890,
+	4380,
+	2280,
+	2790,
+	1650,
+	3640,
+	2120,
+	1980
+];
+const packageDifficulty = [
+	"Gentle",
+	"Gentle",
+	"Moderate",
+	"Moderate",
+	"Gentle",
+	"Challenging",
+	"Gentle",
+	"Gentle",
+	"Moderate",
+	"Gentle",
+	"Gentle",
+	"Moderate"
+];
+const packageAvailability = [
+	"Limited spaces",
+	"Available",
+	"On request",
+	"Available",
+	"Limited spaces",
+	"Available",
+	"Available",
+	"Limited spaces",
+	"Available",
+	"On request",
+	"Available",
+	"Limited spaces"
+];
+const experienceTags = {
+	"the-art-of-the-long-lunch": [
+		"culture",
+		"luxury",
+		"family"
+	],
+	"a-thousand-shades-of-blue": [
+		"adventure",
+		"luxury",
+		"family"
+	],
+	"into-the-quiet-north": [
+		"adventure",
+		"wildlife",
+		"hiking"
+	],
+	"the-high-paths": ["adventure", "hiking"],
+	"courtyards-and-the-atlas": [
+		"culture",
+		"adventure",
+		"hiking"
+	],
+	"at-the-worlds-edge": [
+		"adventure",
+		"wildlife",
+		"hiking"
+	],
+	"kyoto-between-seasons": ["culture", "family"],
+	"salt-air-and-lemon-groves": [
+		"luxury",
+		"family",
+		"adventure"
+	],
+	"the-old-town-after-dusk": ["culture", "family"],
+	"afloat-in-raja-ampat": [
+		"adventure",
+		"wildlife",
+		"luxury",
+		"family"
+	],
+	"vineyards-under-the-andes": ["culture", "luxury"],
+	"a-highland-road": [
+		"wildlife",
+		"hiking",
+		"family"
+	],
+	"beyond-the-red-earth": [
+		"adventure",
+		"culture",
+		"hiking"
+	]
+};
+export const tourPackages = tours.map((tour, index) => ({
+	...tour,
+	price: packagePrices[index],
+	durationDays: Number.parseInt(tour.days, 10),
+	difficulty: packageDifficulty[index],
+	availability: packageAvailability[index],
+	destination: destinations.find((destination) => destination.slug === tour.destinationSlug)?.name ?? tour.place,
+	featured: index < 3,
+	experiences: experienceTags[tour.slug] ?? [],
+	groupSize: index % 3 === 0 ? "2–8 guests" : index % 3 === 1 ? "2–10 guests" : "2–6 guests",
+	departureDates: [
+		[
+			"2027-04-18",
+			"2027-05-09",
+			"2027-06-14"
+		],
+		[
+			"2027-05-12",
+			"2027-06-02",
+			"2027-09-08"
+		],
+		[
+			"2027-02-16",
+			"2027-03-09",
+			"2027-08-22"
+		]
+	][index % 3],
+	dailyItinerary: Array.from({ length: Number.parseInt(tour.days, 10) }, (_, day) => {
+		const title = tour.itinerary[day] ?? [
+			"A little room to follow your curiosity",
+			"A local table and a slower afternoon",
+			"A final morning to take it all in"
+		][day % 3];
+		const detail = day === 0 ? "Arrive, settle in and meet your local host. We keep the first evening easy, with time to find your bearings." : day === Number.parseInt(tour.days, 10) - 1 ? "A gentle final morning, then your onward transfer. We can help add a few days if you’re not ready to leave." : "A considered day with a local introduction, time to explore at your own pace, and a little breathing room between plans.";
+		return {
+			day: day + 1,
+			title,
+			detail
+		};
+	}),
+	accommodation: [
+		"Independent alpine inns and a family-run mountain lodge",
+		"A characterful medina riad and a quiet Atlas kasbah",
+		"Small locally owned lodges with views into the wild"
+	][index % 3],
+	included: [
+		"Carefully chosen accommodation",
+		"Ground transfers listed in the itinerary",
+		"Local hosts and expert guides",
+		"A selection of breakfasts and memorable meals",
+		"Thoughtful pre-departure planning"
+	],
+	excluded: [
+		"International flights",
+		"Travel insurance",
+		"Meals not listed in the itinerary",
+		"Personal purchases and gratuities"
+	],
+	reviews: [{
+		name: [
+			"Maya & Alex",
+			"Priya S.",
+			"Catherine L."
+		][index % 3],
+		origin: [
+			"Travelled May 2026",
+			"Travelled September 2025",
+			"Travelled June 2026"
+		][index % 3],
+		quote: [
+			"Every detail felt personal, but there was still room for the unexpected. It was exactly the pace we needed.",
+			"The local introductions made the trip. We came home with stories we would never have found on our own.",
+			"A thoughtful, beautifully paced journey. The places we stayed were just as special as the days out."
+		][index % 3]
+	}, {
+		name: [
+			"Daniel R.",
+			"Sofia & Luca",
+			"Hannah W."
+		][index % 3],
+		origin: [
+			"Travelled April 2026",
+			"Travelled October 2025",
+			"Travelled July 2026"
+		][index % 3],
+		quote: [
+			"Our guide brought the landscape to life, and the team were there whenever we needed a hand.",
+			"It felt less like following an itinerary and more like being welcomed into a place.",
+			"We loved having the important things arranged and enough space to explore at our own pace."
+		][index % 3]
+	}]
+}));
+export const destinationDetails = {
+	"the-dolomites": {
+		intro: "A place where the day begins in cool mountain air and ends around a table that has been waiting for you.",
+		about: "The Dolomites are a world of pale limestone peaks, green valleys and Ladin villages where old customs still shape everyday life. Take the lift or take the long path; either way, leave time to stop.",
+		bestTime: "June to September for high trails and long evenings. September brings clearer air and a quieter pace.",
+		gettingThere: "Fly into Venice, Verona or Innsbruck. A private transfer or rail and road connection brings you into the valleys.",
+		tips: [
+			"Book mountain huts well ahead for peak summer.",
+			"Carry a light layer; weather can turn quickly at altitude.",
+			"Try a local Ladin kitchen for a taste of the region."
+		],
+		attractions: [
+			"Seceda ridge at first light",
+			"The quiet lanes of Val di Funes",
+			"A long lunch at a family-run rifugio"
+		],
+		gallery: [
+			"photo-1472396961693-142e6e269027",
+			"photo-1500530855697-b586d89ba3ee",
+			"photo-1519681393784-d120267933ba"
+		]
+	},
+	marrakech: {
+		intro: "A city best met slowly: through its doorways, its kitchens and the people who make space for you.",
+		about: "Marrakech moves between the intricate medina and the open horizon of the Atlas. Beyond the familiar squares are independent craft studios, shaded gardens and a food culture with deep roots.",
+		bestTime: "October to April for gentle days and cooler evenings. Spring is especially lovely in the gardens.",
+		gettingThere: "Marrakech Menara Airport is a short drive from the medina. A host can meet you and guide you to your riad.",
+		tips: [
+			"Choose a riad with a local host who can help you find your way.",
+			"Ask before photographing people or private spaces.",
+			"Keep a little room in your day for getting happily lost."
+		],
+		attractions: [
+			"A morning with medina makers",
+			"The garden courtyards of the old city",
+			"A day among the foothills of the Atlas"
+		],
+		gallery: [
+			"photo-1489749798305-4fea3ae63d43",
+			"photo-1539020140153-e479b8c22e70",
+			"photo-1512641406448-6574e777bec6"
+		]
+	},
+	patagonia: {
+		intro: "Come for the scale of the landscape. Stay for the rare feeling of having all the time in the world.",
+		about: "Patagonia stretches across southern Chile and Argentina in a shifting mix of steppe, forest, glacier and granite. The weather sets the rhythm here; the best journeys make space for it.",
+		bestTime: "November to March is the main walking season. April brings autumn color and a quieter shoulder season.",
+		gettingThere: "Most journeys begin with a flight to Punta Arenas, Puerto Natales or El Calafate, followed by a scenic road transfer.",
+		tips: [
+			"Pack for sun, wind and rain on the same day.",
+			"Choose fewer stops and give long distances their due.",
+			"Support locally owned estancias and guides."
+		],
+		attractions: [
+			"A guided walk beneath the granite towers",
+			"Glacial lakes and lenga forest",
+			"A night under the wide Patagonian sky"
+		],
+		gallery: [
+			"photo-1472396961693-142e6e269027",
+			"photo-1469521669194-babb45599def",
+			"photo-1516026672322-bc52d61a55d5"
+		]
+	},
+	kyoto: {
+		intro: "A city of many layers, where the smallest detail can become the thing you remember most.",
+		about: "Kyoto’s temples, gardens and traditional streets sit alongside a creative present. Arrive early, wander beyond the main routes and let a local introduction bring the city into focus.",
+		bestTime: "March to May for blossom and fresh greens; October and November for autumn color. Winter is calm and atmospheric.",
+		gettingThere: "The shinkansen connects Kyoto with Tokyo and Osaka. The city is easy to explore by rail, bus and bicycle.",
+		tips: [
+			"Visit popular temples early or near closing.",
+			"Keep voices low around residential lanes.",
+			"Look for a small seasonal restaurant rather than a long checklist."
+		],
+		attractions: [
+			"The hillside paths of Higashiyama",
+			"A quiet garden visit with a local guide",
+			"A craft workshop tucked into the old town"
+		],
+		gallery: [
+			"photo-1493976040374-85c8e12f0c0e",
+			"photo-1528360983277-13d401cdc186",
+			"photo-1478436127897-769e1b3f0f36"
+		]
+	},
+	"amalfi-coast": {
+		intro: "A coastline made for looking up, slowing down and staying for one more course.",
+		about: "The Amalfi Coast is a ribbon of small towns and steep paths above the Tyrrhenian Sea. Beyond the famous viewpoints are family farms, quiet coves and walking routes connecting village to village.",
+		bestTime: "May, June and September pair warm days with more breathing room. July and August are lively and busy.",
+		gettingThere: "Naples is the closest major airport and rail hub. Continue by private transfer or ferry depending on the season.",
+		tips: [
+			"Stay more than one night in each place to avoid rushing.",
+			"Use ferries where possible in summer.",
+			"Bring sturdy shoes for the old steps and coastal paths."
+		],
+		attractions: [
+			"A walk on the Path of the Gods",
+			"A small boat day along the coast",
+			"A visit to a hillside lemon grove"
+		],
+		gallery: [
+			"photo-1533587851505-d119e13fa0d7",
+			"photo-1516483638261-f4dbaf036963",
+			"photo-1533105079780-92b9be482077"
+		]
+	},
+	"lofoten-islands": {
+		intro: "A far-north archipelago that makes the everyday feel very far away.",
+		about: "Lofoten gathers fishing villages, open sea and striking peaks into a small island chain. Light changes quickly here; the best plan is often to keep your itinerary loose.",
+		bestTime: "June to August brings long days and hiking weather. February to March offers winter light and a chance of northern skies.",
+		gettingThere: "Fly to Leknes or Svolvær via Bodø, or arrive by coastal ferry. A rental car or private driver helps connect the islands.",
+		tips: [
+			"Reserve stays and ferries early for summer.",
+			"Check conditions before setting out on a trail.",
+			"Respect working harbors and private fishing grounds."
+		],
+		attractions: [
+			"A village stay in a restored rorbu",
+			"A guided coastal walk",
+			"A quiet paddle beneath the peaks"
+		],
+		gallery: [
+			"photo-1531366936337-7c912a4589a7",
+			"photo-1500530855697-b586d89ba3ee",
+			"photo-1464822759023-fed622ff2c3b"
+		]
+	},
+	"the-cyclades": {
+		intro: "The Aegean at its most inviting: clear water, bright villages and days that unfold on their own.",
+		about: "The Cyclades are not one island, but many distinct lives shaped by wind and sea. Balance a well-known island with a smaller neighbor and the experience opens up.",
+		bestTime: "May to June and September to October for warm water and softer crowds. The meltemi winds are strongest in midsummer.",
+		gettingThere: "Athens connects to the islands by ferry and seasonal flights. Build in a little flexibility around ferry times.",
+		tips: [
+			"Check ferry schedules close to travel dates.",
+			"Choose a base for a few nights instead of island-hopping daily.",
+			"Carry water for the bright, exposed walking paths."
+		],
+		attractions: [
+			"A sail between smaller coves",
+			"An early walk through whitewashed lanes",
+			"A local vineyard visit at sunset"
+		],
+		gallery: [
+			"photo-1533105079780-92b9be482077",
+			"photo-1516483638261-f4dbaf036963",
+			"photo-1476514525535-07fb3b4ae5f1"
+		]
+	},
+	"hoi-an": {
+		intro: "A river town that rewards curiosity, especially when the lanterns begin to glow.",
+		about: "Hoi An’s old town is known for its trading history and warm evening light, but its character extends to the nearby villages and coast. The best way in is through a local host and a good appetite.",
+		bestTime: "February to April is warm and generally dry. September to January can bring heavier rain and occasional flooding.",
+		gettingThere: "Da Nang is the nearest airport and rail station, around an hour away by road.",
+		tips: [
+			"Visit the old town early, then return after dark.",
+			"Ask before taking portraits of local residents.",
+			"Bring a light rain layer in the wet season."
+		],
+		attractions: [
+			"A market-to-table cooking morning",
+			"A lantern craft visit with a local maker",
+			"A bicycle ride through the rice fields"
+		],
+		gallery: [
+			"photo-1528127269322-539801943592",
+			"photo-1493976040374-85c8e12f0c0e",
+			"photo-1539020140153-e479b8c22e70"
+		]
+	},
+	"the-atlas-mountains": {
+		intro: "A few hours from the city, the pace changes and the mountain paths begin.",
+		about: "The High Atlas rises through a network of valleys and Amazigh communities. Travel with a local guide, stay in small guesthouses and let the landscape set a gentler pace.",
+		bestTime: "April to June and September to November are comfortable for walking. High passes can be snowy in winter.",
+		gettingThere: "Marrakech is the usual gateway. A private road transfer takes you into the foothills and valleys.",
+		tips: [
+			"Walk with a local guide who knows current trail conditions.",
+			"Pack layers for cooler nights, even in spring.",
+			"Ask your host about customs before visiting villages."
+		],
+		attractions: [
+			"A guided village-to-village walk",
+			"A night in a mountain gîte",
+			"A market morning in the foothills"
+		],
+		gallery: [
+			"photo-1464822759023-fed622ff2c3b",
+			"photo-1489749798305-4fea3ae63d43",
+			"photo-1472396961693-142e6e269027"
+		]
+	},
+	"raja-ampat": {
+		intro: "A remote island world where the richest stories may be just below the surface.",
+		about: "Raja Ampat’s limestone islands and reefs form one of the most remarkable marine landscapes on earth. Community-run stays and local boat crews make a thoughtful visit possible.",
+		bestTime: "October to April is generally calmer for boats and diving, though conditions vary across the islands.",
+		gettingThere: "Fly to Sorong via Makassar or Jakarta, then continue by scheduled ferry or arranged boat transfer.",
+		tips: [
+			"Travel with reef-safe sunscreen and reusable essentials.",
+			"Follow local guidance on marine and village etiquette.",
+			"Build an extra day into connections in case of weather."
+		],
+		attractions: [
+			"A dawn viewpoint over the karst islands",
+			"A guided reef snorkel",
+			"A community-hosted village visit"
+		],
+		gallery: [
+			"photo-1510414842594-a61c69b5ae57",
+			"photo-1476514525535-07fb3b4ae5f1",
+			"photo-1533105079780-92b9be482077"
+		]
+	},
+	mendoza: {
+		intro: "A place to stretch the afternoon, with the Andes quietly holding the horizon.",
+		about: "Mendoza’s wine country is made of independent bodegas, irrigation canals and long, dry evenings. Let a local host guide the tastings and leave time between them.",
+		bestTime: "March and April bring harvest energy and mild weather. Spring is fresh and warm; summer afternoons can be hot.",
+		gettingThere: "Mendoza has an airport with domestic connections. The vineyards are spread across several valleys, so plan transfers.",
+		tips: [
+			"Reserve small wineries in advance.",
+			"Drink water and take the drive between tastings seriously.",
+			"Look beyond Malbec for a wider view of the region."
+		],
+		attractions: [
+			"A family winery lunch",
+			"A cycle through vineyard lanes",
+			"A foothill day in the Andes"
+		],
+		gallery: [
+			"photo-1510812431401-41d2bd2722f3",
+			"photo-1516483638261-f4dbaf036963",
+			"photo-1469521669194-babb45599def"
+		]
+	},
+	"the-scottish-highlands": {
+		intro: "A winding road, weather moving across the glens and the welcome of a small inn.",
+		about: "The Highlands are best understood slowly: by road, on foot and through the stories of the people who live here. Leave a day unscheduled and let the weather make its own suggestion.",
+		bestTime: "May to September offers longer days. April and October can be quieter, with changeable weather and rich color.",
+		gettingThere: "Inverness is a useful gateway by rail and air. A private driver or carefully planned self-drive opens up the remote areas.",
+		tips: [
+			"Plan short driving days on narrow roads.",
+			"Bring waterproof layers in every season.",
+			"Book smaller inns well ahead in summer."
+		],
+		attractions: [
+			"A glen walk with a local naturalist",
+			"A stay in a restored Highland inn",
+			"A quiet lochside afternoon"
+		],
+		gallery: [
+			"photo-1500530855697-b586d89ba3ee",
+			"photo-1472396961693-142e6e269027",
+			"photo-1464822759023-fed622ff2c3b"
+		]
+	}
+};
+export const journal = [
+	{
+		slug: "a-field-guide-to-doing-nothing-in-the-dolomites",
+		title: "A field guide to doing nothing in the Dolomites",
+		category: "Field notes",
+		image: photo("photo-1500530855697-b586d89ba3ee"),
+		author: "Atelier Voyage Journal",
+		date: "October 18, 2026",
+		publishedAt: "2026-10-18",
+		readTime: 6,
+		destinationSlug: "the-dolomites",
+		excerpt: "A small invitation to leave the summit list behind, find a sunny bench and let the mountains set the pace.",
+		featured: true,
+		body: [
+			"The first thing you notice is how quickly the day becomes its own. A lift opens onto a wide view; a path wanders toward a village; lunch takes longer than planned. The Dolomites reward the traveller who leaves a little space around the itinerary.",
+			"Try one clear plan for the morning, then let the afternoon stay open. Ask your host which valley feels especially lovely today. Follow a quiet path, take the long lunch, and notice how much a place can offer when you stop trying to collect it.",
+			"Doing nothing here is not an absence of experience. It is a way to make room for the details: the light on pale stone, a table shared, the sound of a stream just beyond the trail."
+		]
+	},
+	{
+		slug: "the-riad-worth-crossing-the-medina-for",
+		title: "The riad worth crossing the medina for",
+		category: "Places",
+		image: photo("photo-1539020140153-e479b8c22e70"),
+		author: "Atelier Voyage Journal",
+		date: "September 29, 2026",
+		publishedAt: "2026-09-29",
+		readTime: 4,
+		destinationSlug: "marrakech",
+		excerpt: "What to look for in a stay that gives you a softer landing in the middle of the city.",
+		body: [
+			"A good riad is more than a beautiful door. It is a cool courtyard after the heat of the lane, a host who knows when to offer a map, and a breakfast that makes you want to start the day slowly.",
+			"Look for a place with a human scale and a host who can help you find your bearings. The medina is at its best when you can step into its rhythm without needing to solve every turn alone.",
+			"Then leave time to come back. The quiet in the courtyard at the end of the day can feel like discovering a second city."
+		]
+	},
+	{
+		slug: "on-travelling-light-and-looking-closer",
+		title: "On travelling light, and looking closer",
+		category: "Perspectives",
+		image: photo("photo-1476514525535-07fb3b4ae5f1"),
+		author: "Atelier Voyage Journal",
+		date: "August 14, 2026",
+		publishedAt: "2026-08-14",
+		readTime: 8,
+		destinationSlug: "the-cyclades",
+		excerpt: "A few thoughts on carrying less, staying longer and letting the smaller details come into focus.",
+		body: [
+			"Travelling lightly is not only about what fits in a bag. It is also a way of making a little room in the day. A slower route gives the ordinary details time to become memorable.",
+			"Stay in one place long enough to learn its morning. Take the same lane twice. Let a conversation, a weather change or a table recommendation nudge the plan in another direction.",
+			"The point is not to do less for its own sake. It is to be present for more of what is already there."
+		]
+	},
+	{
+		slug: "the-blue-hour-in-kyoto",
+		title: "The blue hour in Kyoto",
+		category: "Field notes",
+		image: photo("photo-1493976040374-85c8e12f0c0e"),
+		author: "Atelier Voyage Journal",
+		date: "July 22, 2026",
+		publishedAt: "2026-07-22",
+		readTime: 5,
+		destinationSlug: "kyoto",
+		excerpt: "When the last light leaves the temple roofs, the city finds a quieter voice.",
+		body: [
+			"Kyoto changes character in the hour between day and night. The busiest lanes begin to soften, shopkeepers draw in their signs and lanterns take over from the sun.",
+			"Walk without a destination for a while. The small streets that connect the larger landmarks can offer a more intimate sense of the city and the lives unfolding inside it.",
+			"A good evening here does not need much of a plan: a short walk, a thoughtful meal and the time to notice the light changing."
+		]
+	},
+	{
+		slug: "a-table-with-a-view-in-mendoza",
+		title: "A table with a view in Mendoza",
+		category: "Food & table",
+		image: photo("photo-1510812431401-41d2bd2722f3"),
+		author: "Atelier Voyage Journal",
+		date: "June 11, 2026",
+		publishedAt: "2026-06-11",
+		readTime: 7,
+		destinationSlug: "mendoza",
+		excerpt: "In wine country, the best hours are often the ones between the tasting and the last course.",
+		body: [
+			"Mendoza’s long afternoons make a case for staying put. A vineyard lunch can unfold slowly, with the Andes changing color beyond the rows and a local host explaining the land behind the glass.",
+			"Look for smaller producers and ask what is in season. The most memorable table is often the one that gives a sense of the people and place, not just the view.",
+			"Arrange the ride before you sit down, drink water, and keep the rest of the day easy. There is no prize for rushing a good afternoon."
+		]
+	},
+	{
+		slug: "the-path-is-the-plan-in-lofoten",
+		title: "The path is the plan in Lofoten",
+		category: "Field notes",
+		image: photo("photo-1531366936337-7c912a4589a7"),
+		author: "Atelier Voyage Journal",
+		date: "May 3, 2026",
+		publishedAt: "2026-05-03",
+		readTime: 6,
+		destinationSlug: "lofoten-islands",
+		excerpt: "A north-country walking note on weather, good layers and leaving your day open.",
+		body: [
+			"In Lofoten, a clear forecast can become a passing cloud in the time it takes to lace your boots. This is part of the place’s character and a reason to travel with a little flexibility.",
+			"Choose a walk that suits the conditions, bring layers and check in with local advice before setting out. Sometimes the best alternative is a shorter path and a longer stop by the water.",
+			"Keep your plans loose enough for the landscape to have a say. The light can turn a familiar view into something entirely new."
+		]
+	},
+	{
+		slug: "a-small-boat-through-raja-ampat",
+		title: "A small boat through Raja Ampat",
+		category: "People & nature",
+		image: photo("photo-1510414842594-a61c69b5ae57"),
+		author: "Atelier Voyage Journal",
+		date: "April 16, 2026",
+		publishedAt: "2026-04-16",
+		readTime: 9,
+		destinationSlug: "raja-ampat",
+		excerpt: "A slower way to travel through a remarkable island world, guided by local knowledge.",
+		body: [
+			"Raja Ampat asks for patience before it offers its scale. Distances are measured over water, conditions change, and a local boat crew knows how to read the day.",
+			"Travelling by small boat can bring the islands into view gradually. There is time to stop, listen and understand how community life and the marine environment meet.",
+			"Bring fewer things, follow local guidance and build flexibility into your connections. Here, being a considerate guest is part of the journey."
+		]
+	},
+	{
+		slug: "the-long-way-to-the-highlands",
+		title: "The long way to the Highlands",
+		category: "Perspectives",
+		image: photo("photo-1500530855697-b586d89ba3ee"),
+		author: "Atelier Voyage Journal",
+		date: "March 8, 2026",
+		publishedAt: "2026-03-08",
+		readTime: 6,
+		destinationSlug: "the-scottish-highlands",
+		excerpt: "Why a shorter driving day can make a much bigger journey.",
+		body: [
+			"The Highlands are not a place to measure in miles alone. Roads narrow, views open suddenly and a small detour can become the part you talk about later.",
+			"Plan fewer stops and give the drive time to breathe. A local inn, a short walk and an unplanned pause beside a loch can make a day feel full without making it busy.",
+			"The long way is not always the most distant one. Sometimes it is simply the route that lets you notice where you are."
+		]
+	},
+	{
+		slug: "lanterns-after-rain-in-hoi-an",
+		title: "Lanterns after rain in Hoi An",
+		category: "Places",
+		image: photo("photo-1528127269322-539801943592"),
+		author: "Atelier Voyage Journal",
+		date: "February 19, 2026",
+		publishedAt: "2026-02-19",
+		readTime: 5,
+		destinationSlug: "hoi-an",
+		excerpt: "A river-town evening, and the small rituals that bring its streets to life.",
+		body: [
+			"After rain, the old streets of Hoi An reflect the lantern light in soft colors. The river moves slowly, doors open onto courtyards and the town seems to take a breath.",
+			"Come back to the same lane at a different hour. A familiar street can tell a new story once the shops close and local families begin their evening.",
+			"Be respectful with photographs, leave room for everyday life to carry on and let the night unfold at its own speed."
+		]
+	},
+	{
+		slug: "a-little-more-room-on-the-amalfi-coast",
+		title: "A little more room on the Amalfi Coast",
+		category: "Perspectives",
+		image: photo("photo-1533587851505-d119e13fa0d7"),
+		author: "Atelier Voyage Journal",
+		date: "January 12, 2026",
+		publishedAt: "2026-01-12",
+		readTime: 7,
+		destinationSlug: "amalfi-coast",
+		excerpt: "The coast feels different when you trade a packed day for a path, a boat and a long lunch.",
+		body: [
+			"The Amalfi Coast is well known for its dramatic views. But a gentler experience often begins by choosing fewer places and giving each one enough time.",
+			"Walk a stretch of the old path early, take a boat when the sea is calm and make a reservation at a small family-run table. The spaces between those moments matter too.",
+			"In the quieter shoulder months, the coast can feel more like a collection of villages than a checklist of viewpoints."
+		]
+	},
+	{
+		slug: "what-to-carry-into-the-atlas",
+		title: "What to carry into the Atlas",
+		category: "Field notes",
+		image: photo("photo-1464822759023-fed622ff2c3b"),
+		author: "Atelier Voyage Journal",
+		date: "December 6, 2025",
+		publishedAt: "2025-12-06",
+		readTime: 4,
+		destinationSlug: "the-atlas-mountains",
+		excerpt: "A practical note on layers, local guidance and travelling with care in the mountains.",
+		body: [
+			"Mountain days are easier when your bag is simple: water, sun protection, a warm layer and room for the weather to change. A local guide can help you choose the right route for the day.",
+			"Stay in small guesthouses where you can learn about local customs from your hosts. Ask before photographing people and follow advice around village paths and private land.",
+			"A little preparation can help you pay more attention to the landscape once you are there."
+		]
+	}
+];
+
+//# sourceMappingURL=data:application/json;base64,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QXlGLE1BQUs7R0FBQztHQUEyTDtHQUE4SztFQUEyRjtDQUFFO0FBQzUwQiIsIm5hbWVzIjpbXSwic291cmNlcyI6WyJkYXRhLmpzIl0sInZlcnNpb24iOjMsInNvdXJjZXNDb250ZW50IjpbImNvbnN0IHBob3RvID0gKGlkLCB3aWR0aCA9IDEyMDApID0+IGBodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vJHtpZH0/YXV0bz1mb3JtYXQmZml0PWNyb3Amdz0ke3dpZHRofSZxPTg1YFxuXG5leHBvcnQgY29uc3QgZGVzdGluYXRpb25zID0gW1xuICB7IG5hbWU6ICdUaGUgRG9sb21pdGVzJywgc2x1ZzogJ3RoZS1kb2xvbWl0ZXMnLCByZWdpb246ICdJVEFMSUFOIEFMUFMnLCBjb3VudHJ5OiAnSXRhbHknLCBjb250aW5lbnQ6ICdFdXJvcGUnLCBjYXRlZ29yeTogJ01vdW50YWlucycsIGxhYmVsOiAnSXRhbHknLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE0NjQ4MjI3NTkwMjMtZmVkNjIyZmYyYzNiJyksIGhlcm86IHBob3RvKCdwaG90by0xNDY0ODIyNzU5MDIzLWZlZDYyMmZmMmMzYicsIDE4MDApLCBub3RlOiAnQSBzbG93ZXIga2luZCBvZiBhbHRpdHVkZScsIGRlc2NyaXB0aW9uOiAnQWxwaW5lIG1vcm5pbmdzLCBvbGQgc3RvbmUgdmlsbGFnZXMgYW5kIHRyYWlscyB0aGF0IHJld2FyZCB0aGUgbG9uZyB3YXkgYXJvdW5kLicsIGZlYXR1cmVkOiB0cnVlLCB0cmVuZGluZzogdHJ1ZSwgbWFwOiBbNTEsIDMxXSB9LFxuICB7IG5hbWU6ICdNYXJyYWtlY2gnLCBzbHVnOiAnbWFycmFrZWNoJywgcmVnaW9uOiAnU09VVEhFUk4gTU9ST0NDTycsIGNvdW50cnk6ICdNb3JvY2NvJywgY29udGluZW50OiAnQWZyaWNhJywgY2F0ZWdvcnk6ICdDdWx0dXJlJywgbGFiZWw6ICdNb3JvY2NvJywgaW1hZ2U6IHBob3RvKCdwaG90by0xNTM5MDIwMTQwMTUzLWU0NzliOGMyMmU3MCcpLCBoZXJvOiBwaG90bygncGhvdG8tMTQ4OTc0OTc5ODMwNS00ZmVhM2FlNjNkNDMnLCAxODAwKSwgbm90ZTogJ0JldHdlZW4gdGhlIG1lZGluYSAmIHRoZSBBdGxhcycsIGRlc2NyaXB0aW9uOiAnQSBzZW5zb3J5IGNpdHkgb2YgaGlkZGVuIGNvdXJ0eWFyZHMsIGdlbmVyb3VzIHRhYmxlcyBhbmQgQXRsYXMgbW91bnRhaW4gYWlyLicsIGZlYXR1cmVkOiB0cnVlLCB0cmVuZGluZzogdHJ1ZSwgbWFwOiBbNDksIDQyXSB9LFxuICB7IG5hbWU6ICdQYXRhZ29uaWEnLCBzbHVnOiAncGF0YWdvbmlhJywgcmVnaW9uOiAnQVQgVEhFIEVER0UgT0YgVEhFIFdPUkxEJywgY291bnRyeTogJ0NoaWxlICYgQXJnZW50aW5hJywgY29udGluZW50OiAnU291dGggQW1lcmljYScsIGNhdGVnb3J5OiAnV2lsZCAmIHJlbW90ZScsIGxhYmVsOiAnUGF0YWdvbmlhJywgaW1hZ2U6IHBob3RvKCdwaG90by0xNDY5NTIxNjY5MTk0LWJhYmI0NTU5OWRlZicpLCBoZXJvOiBwaG90bygncGhvdG8tMTUxNjAyNjY3MjMyMi1iYzUyZDYxYTU1ZDUnLCAxODAwKSwgbm90ZTogJ1doZXJlIHRoZSB3aWxkIHN0aWxsIGxlYWRzJywgZGVzY3JpcHRpb246ICdBIHZhc3QsIHdpbmRzd2VwdCBtZWV0aW5nIG9mIGdsYWNpZXIsIHN0ZXBwZSBhbmQgZ3Jhbml0ZSBhdCB0aGUgZW5kIG9mIHRoZSBtYXAuJywgZmVhdHVyZWQ6IHRydWUsIHRyZW5kaW5nOiBmYWxzZSwgbWFwOiBbMjksIDc3XSB9LFxuICB7IG5hbWU6ICdLeW90bycsIHNsdWc6ICdreW90bycsIHJlZ2lvbjogJ0pBUEFOLCBJTiBTRUFTT04nLCBjb3VudHJ5OiAnSmFwYW4nLCBjb250aW5lbnQ6ICdBc2lhJywgY2F0ZWdvcnk6ICdDdWx0dXJlJywgbGFiZWw6ICdKYXBhbicsIGltYWdlOiBwaG90bygncGhvdG8tMTQ5Mzk3NjA0MDM3NC04NWM4ZTEyZjBjMGUnKSwgaGVybzogcGhvdG8oJ3Bob3RvLTE0OTM5NzYwNDAzNzQtODVjOGUxMmYwYzBlJywgMTgwMCksIG5vdGU6ICdBIGNpdHkgb2YgcXVpZXQgZGlzY292ZXJpZXMnLCBkZXNjcmlwdGlvbjogJ1RlbXBsZSBwYXRocywgY3JhZnQgdHJhZGl0aW9ucyBhbmQgdGhlIHNtYWxsIHJpdHVhbHMgdGhhdCBtYWtlIGEgY2l0eSBmZWVsIGNsb3NlLicsIGZlYXR1cmVkOiB0cnVlLCB0cmVuZGluZzogdHJ1ZSwgbWFwOiBbODIsIDM5XSB9LFxuICB7IG5hbWU6ICdBbWFsZmkgQ29hc3QnLCBzbHVnOiAnYW1hbGZpLWNvYXN0JywgcmVnaW9uOiAnU09VVEhFUk4gSVRBTFknLCBjb3VudHJ5OiAnSXRhbHknLCBjb250aW5lbnQ6ICdFdXJvcGUnLCBjYXRlZ29yeTogJ0NvYXN0ICYgaXNsYW5kcycsIGxhYmVsOiAnSXRhbHknLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE1MzM1ODc4NTE1MDUtZDExOWUxM2ZhMGQ3JyksIGhlcm86IHBob3RvKCdwaG90by0xNTMzNTg3ODUxNTA1LWQxMTllMTNmYTBkNycsIDE4MDApLCBub3RlOiAnQSBjb2FzdGxpbmUgbWFkZSBmb3IgbGluZ2VyaW5nJywgZGVzY3JpcHRpb246ICdTZWEgcGF0aHMsIGxlbW9uIGdyb3ZlcyBhbmQgbG9uZyBsdW5jaGVzIGFib3ZlIHRoZSBkZWVwIGJsdWUgTWVkaXRlcnJhbmVhbi4nLCB0cmVuZGluZzogdHJ1ZSwgbWFwOiBbNTIsIDM1XSB9LFxuICB7IG5hbWU6ICdMb2ZvdGVuIElzbGFuZHMnLCBzbHVnOiAnbG9mb3Rlbi1pc2xhbmRzJywgcmVnaW9uOiAnTk9SV0VHSUFOIFNFQScsIGNvdW50cnk6ICdOb3J3YXknLCBjb250aW5lbnQ6ICdFdXJvcGUnLCBjYXRlZ29yeTogJ1dpbGQgJiByZW1vdGUnLCBsYWJlbDogJ05vcndheScsIGltYWdlOiBwaG90bygncGhvdG8tMTUzMTM2NjkzNjMzNy03YzkxMmE0NTg5YTcnKSwgaGVybzogcGhvdG8oJ3Bob3RvLTE1MzEzNjY5MzYzMzctN2M5MTJhNDU4OWE3JywgMTgwMCksIG5vdGU6ICdOb3J0aCwgaW50byB0aGUgZXh0cmFvcmRpbmFyeScsIGRlc2NyaXB0aW9uOiAnRmlzaGluZyB2aWxsYWdlcyBhbmQgc2hhcnAgcGVha3Mgc2V0IGJldHdlZW4gdGhlIHNlYSBhbmQgdGhlIG5vcnRoZXJuIHNreS4nLCBmZWF0dXJlZDogdHJ1ZSwgdHJlbmRpbmc6IGZhbHNlLCBtYXA6IFs1MSwgMTldIH0sXG4gIHsgbmFtZTogJ1RoZSBDeWNsYWRlcycsIHNsdWc6ICd0aGUtY3ljbGFkZXMnLCByZWdpb246ICdBRUdFQU4gSVNMQU5EUycsIGNvdW50cnk6ICdHcmVlY2UnLCBjb250aW5lbnQ6ICdFdXJvcGUnLCBjYXRlZ29yeTogJ0NvYXN0ICYgaXNsYW5kcycsIGxhYmVsOiAnR3JlZWNlJywgaW1hZ2U6IHBob3RvKCdwaG90by0xNTMzMTA1MDc5NzgwLTkyYjliZTQ4MjA3NycpLCBoZXJvOiBwaG90bygncGhvdG8tMTUzMzEwNTA3OTc4MC05MmI5YmU0ODIwNzcnLCAxODAwKSwgbm90ZTogJ0lzbGFuZCB0aW1lLCB5b3VyIG93biB3YXknLCBkZXNjcmlwdGlvbjogJ1doaXRld2FzaGVkIGxhbmVzLCBjbGVhciB3YXRlciBhbmQgYSBxdWlldGVyIHJoeXRobSBhY3Jvc3MgdGhlIEFlZ2Vhbi4nLCB0cmVuZGluZzogdHJ1ZSwgbWFwOiBbNTYsIDM4XSB9LFxuICB7IG5hbWU6ICdIb2kgQW4nLCBzbHVnOiAnaG9pLWFuJywgcmVnaW9uOiAnQ0VOVFJBTCBWSUVUTkFNJywgY291bnRyeTogJ1ZpZXRuYW0nLCBjb250aW5lbnQ6ICdBc2lhJywgY2F0ZWdvcnk6ICdDdWx0dXJlJywgbGFiZWw6ICdWaWV0bmFtJywgaW1hZ2U6IHBob3RvKCdwaG90by0xNTI4MTI3MjY5MzIyLTUzOTgwMTk0MzU5MicpLCBoZXJvOiBwaG90bygncGhvdG8tMTUyODEyNzI2OTMyMi01Mzk4MDE5NDM1OTInLCAxODAwKSwgbm90ZTogJ0EgbGFudGVybi1saXQga2luZCBvZiBldmVuaW5nJywgZGVzY3JpcHRpb246ICdBIHJpdmVyc2lkZSBvbGQgdG93biwgYSBsaXZpbmcgZm9vZCBjdWx0dXJlIGFuZCBjb2FzdCBqdXN0IGJleW9uZCB0aGUgZmllbGRzLicsIG1hcDogWzc2LCA0OF0gfSxcbiAgeyBuYW1lOiAnVGhlIEF0bGFzIE1vdW50YWlucycsIHNsdWc6ICd0aGUtYXRsYXMtbW91bnRhaW5zJywgcmVnaW9uOiAnSElHSCBBVExBUycsIGNvdW50cnk6ICdNb3JvY2NvJywgY29udGluZW50OiAnQWZyaWNhJywgY2F0ZWdvcnk6ICdNb3VudGFpbnMnLCBsYWJlbDogJ01vcm9jY28nLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE0NjQ4MjI3NTkwMjMtZmVkNjIyZmYyYzNiJyksIGhlcm86IHBob3RvKCdwaG90by0xNDY0ODIyNzU5MDIzLWZlZDYyMmZmMmMzYicsIDE4MDApLCBub3RlOiAnQSBsaXR0bGUgZnVydGhlciBiZXlvbmQnLCBkZXNjcmlwdGlvbjogJ1JlbW90ZSB2YWxsZXlzLCB2aWxsYWdlIGhvc3BpdGFsaXR5IGFuZCBhbiBhbHRvZ2V0aGVyIGRpZmZlcmVudCBraW5kIG9mIHF1aWV0LicsIG1hcDogWzQ4LCA0NV0gfSxcbiAgeyBuYW1lOiAnUmFqYSBBbXBhdCcsIHNsdWc6ICdyYWphLWFtcGF0JywgcmVnaW9uOiAnV0VTVCBQQVBVQScsIGNvdW50cnk6ICdJbmRvbmVzaWEnLCBjb250aW5lbnQ6ICdBc2lhJywgY2F0ZWdvcnk6ICdDb2FzdCAmIGlzbGFuZHMnLCBsYWJlbDogJ0luZG9uZXNpYScsIGltYWdlOiBwaG90bygncGhvdG8tMTUxMDQxNDg0MjU5NC1hNjFjNjliNWFlNTcnKSwgaGVybzogcGhvdG8oJ3Bob3RvLTE1MTA0MTQ4NDI1OTQtYTYxYzY5YjVhZTU3JywgMTgwMCksIG5vdGU6ICdBIHdvcmxkIGJlbG93IHRoZSBzdXJmYWNlJywgZGVzY3JpcHRpb246ICdBIGZhci1mbHVuZyBhcmNoaXBlbGFnbyBvZiBsaW1lc3RvbmUgaXNsZXRzIGFuZCBhc3RvbmlzaGluZ2x5IGNsZWFyIHdhdGVyLicsIGZlYXR1cmVkOiB0cnVlLCB0cmVuZGluZzogZmFsc2UsIG1hcDogWzg2LCA1OF0gfSxcbiAgeyBuYW1lOiAnTWVuZG96YScsIHNsdWc6ICdtZW5kb3phJywgcmVnaW9uOiAnRk9PVEhJTExTIE9GIFRIRSBBTkRFUycsIGNvdW50cnk6ICdBcmdlbnRpbmEnLCBjb250aW5lbnQ6ICdTb3V0aCBBbWVyaWNhJywgY2F0ZWdvcnk6ICdGb29kICYgd2luZScsIGxhYmVsOiAnQXJnZW50aW5hJywgaW1hZ2U6IHBob3RvKCdwaG90by0xNTEwODEyNDMxNDAxLTQxZDJiZDI3MjJmMycpLCBoZXJvOiBwaG90bygncGhvdG8tMTUxMDgxMjQzMTQwMS00MWQyYmQyNzIyZjMnLCAxODAwKSwgbm90ZTogJ0JldHdlZW4gdmluZXMgYW5kIGhpZ2ggcGVha3MnLCBkZXNjcmlwdGlvbjogJ1ZpbmV5YXJkIHN0YXlzLCBzbG93IGx1bmNoZXMgYW5kIHRoZSBBbmRlcyBvbiB0aGUgaG9yaXpvbi4nLCB0cmVuZGluZzogdHJ1ZSwgbWFwOiBbMzIsIDY4XSB9LFxuICB7IG5hbWU6ICdUaGUgU2NvdHRpc2ggSGlnaGxhbmRzJywgc2x1ZzogJ3RoZS1zY290dGlzaC1oaWdobGFuZHMnLCByZWdpb246ICdTQ09UTEFORCcsIGNvdW50cnk6ICdVbml0ZWQgS2luZ2RvbScsIGNvbnRpbmVudDogJ0V1cm9wZScsIGNhdGVnb3J5OiAnV2lsZCAmIHJlbW90ZScsIGxhYmVsOiAnU2NvdGxhbmQnLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE1MDA1MzA4NTU2OTctYjU4NmQ4OWJhM2VlJyksIGhlcm86IHBob3RvKCdwaG90by0xNTAwNTMwODU1Njk3LWI1ODZkODliYTNlZScsIDE4MDApLCBub3RlOiAnQSBsYW5kc2NhcGUgd2l0aCByb29tIHRvIHRoaW5rJywgZGVzY3JpcHRpb246ICdBIHJvYWQgdGhhdCB3aW5kcywgYSB3ZWF0aGVyZWQgaW5uIGFuZCBhIGxhbmRzY2FwZSB0aGF0IGFza3Mgbm90aGluZyBvZiB5b3UuJywgbWFwOiBbNDYsIDI0XSB9LFxuXVxuXG5leHBvcnQgY29uc3QgdG91cnMgPSBbXG4gIHsgdGl0bGU6ICdUaGUgYXJ0IG9mIHRoZSBsb25nIGx1bmNoJywgc2x1ZzogJ3RoZS1hcnQtb2YtdGhlLWxvbmctbHVuY2gnLCBwbGFjZTogJ1RoZSBEb2xvbWl0ZXMsIEl0YWx5JywgZGVzdGluYXRpb25TbHVnOiAndGhlLWRvbG9taXRlcycsIGRheXM6ICc4IGRheXMnLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE1MTY0ODM2MzgyNjEtZjRkYmFmMDM2OTYzJyksIHR5cGU6ICdDVUxUVVJFICYgVEFCTEUnLCBzdW1tYXJ5OiAnTW91bnRhaW4gYWlyLCBtYXJrZXQgbW9ybmluZ3MgYW5kIGEgdGFibGUgd29ydGggc3RheWluZyBhdC4nLCBpdGluZXJhcnk6IFsnQXJyaXZlIGluIGEgZmFtaWx5LXJ1biBhbHBpbmUgbG9kZ2UnLCAnV2FsayB0aGUgb2xkIHZpbGxhZ2UgcGF0aHMgd2l0aCBhIGxvY2FsIGd1aWRlJywgJ0EgbG9uZyBsdW5jaCBhbW9uZyB0aGUgdmluZXlhcmRzJ10gfSxcbiAgeyB0aXRsZTogJ0EgdGhvdXNhbmQgc2hhZGVzIG9mIGJsdWUnLCBzbHVnOiAnYS10aG91c2FuZC1zaGFkZXMtb2YtYmx1ZScsIHBsYWNlOiAnVGhlIEN5Y2xhZGVzLCBHcmVlY2UnLCBkZXN0aW5hdGlvblNsdWc6ICd0aGUtY3ljbGFkZXMnLCBkYXlzOiAnMTAgZGF5cycsIGltYWdlOiBwaG90bygncGhvdG8tMTUzMzEwNTA3OTc4MC05MmI5YmU0ODIwNzcnKSwgdHlwZTogJ0lTTEFORCBMSUZFJywgc3VtbWFyeTogJ0EgY29uc2lkZXJlZCBpc2xhbmQgaG9wIHdpdGggdGltZSB0byBzZXR0bGUgaW50byBlYWNoIHNob3JlLicsIGl0aW5lcmFyeTogWydNZWV0IHRoZSBpc2xhbmRzIGJ5IHNhaWwnLCAnQSBtb3JuaW5nIHdpdGggYSBjZXJhbWljIGFydGlzdCcsICdTdGF5IGxhdGUgZm9yIHRoZSBsYXN0IGxpZ2h0J10gfSxcbiAgeyB0aXRsZTogJ0ludG8gdGhlIHF1aWV0IG5vcnRoJywgc2x1ZzogJ2ludG8tdGhlLXF1aWV0LW5vcnRoJywgcGxhY2U6ICdMb2ZvdGVuIElzbGFuZHMsIE5vcndheScsIGRlc3RpbmF0aW9uU2x1ZzogJ2xvZm90ZW4taXNsYW5kcycsIGRheXM6ICc3IGRheXMnLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE1MzEzNjY5MzYzMzctN2M5MTJhNDU4OWE3JyksIHR5cGU6ICdXSUxEICYgUkVNT1RFJywgc3VtbWFyeTogJ1NtYWxsIGZpc2hpbmcgdmlsbGFnZXMsIG9wZW4gaG9yaXpvbnMgYW5kIGEgbGl0dGxlIG5vcnRoZXJuIG1hZ2ljLicsIGl0aW5lcmFyeTogWydTZXR0bGUgaW50byBhIHJlc3RvcmVkIHJvcmJ1JywgJ0ZvbGxvdyBhIGNvYXN0YWwgdHJhaWwgd2l0aCBhIGxvY2FsIG5hdHVyYWxpc3QnLCAnQSBzbG93IGRheSBvbiB0aGUgd2F0ZXInXSB9LFxuICB7IHRpdGxlOiAnVGhlIGhpZ2ggcGF0aHMnLCBzbHVnOiAndGhlLWhpZ2gtcGF0aHMnLCBwbGFjZTogJ1RoZSBEb2xvbWl0ZXMsIEl0YWx5JywgZGVzdGluYXRpb25TbHVnOiAndGhlLWRvbG9taXRlcycsIGRheXM6ICc2IGRheXMnLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE0NjQ4MjI3NTkwMjMtZmVkNjIyZmYyYzNiJyksIHR5cGU6ICdNT1VOVEFJTiBXQUxLSU5HJywgc3VtbWFyeTogJ0EgZ2VudGxlIHByb2dyZXNzaW9uIHRocm91Z2ggdGhlIHBlYWtzLCB3aXRoIGdvb2QgYmVkcyBhdCBkYXnigJlzIGVuZC4nLCBpdGluZXJhcnk6IFsnQSBndWlkZWQgd2FsayBhYm92ZSBWYWwgR2FyZGVuYScsICdMdW5jaCBhdCBhIG1vdW50YWluIHJpZnVnaW8nLCAnQSBmcmVlIGFmdGVybm9vbiBpbiB0aGUgdmlsbGFnZSddIH0sXG4gIHsgdGl0bGU6ICdDb3VydHlhcmRzICYgdGhlIEF0bGFzJywgc2x1ZzogJ2NvdXJ0eWFyZHMtYW5kLXRoZS1hdGxhcycsIHBsYWNlOiAnTWFycmFrZWNoLCBNb3JvY2NvJywgZGVzdGluYXRpb25TbHVnOiAnbWFycmFrZWNoJywgZGF5czogJzUgZGF5cycsIGltYWdlOiBwaG90bygncGhvdG8tMTUzOTAyMDE0MDE1My1lNDc5YjhjMjJlNzAnKSwgdHlwZTogJ0NVTFRVUkUgJiBDUkFGVCcsIHN1bW1hcnk6ICdBIG1lZGluYSBzdGF5IHBhaXJlZCB3aXRoIGEgcXVpZXQgbW91bnRhaW4gcmV0cmVhdC4nLCBpdGluZXJhcnk6IFsnQSBwcml2YXRlIGludHJvZHVjdGlvbiB0byB0aGUgbWVkaW5hJywgJ01lZXQgbG9jYWwgbWFrZXJzIGluIHRoZWlyIHdvcmtzaG9wcycsICdBIG5pZ2h0IGluIGFuIEF0bGFzIGZvb3RoaWxsIGthc2JhaCddIH0sXG4gIHsgdGl0bGU6ICdBdCB0aGUgd29ybGTigJlzIGVkZ2UnLCBzbHVnOiAnYXQtdGhlLXdvcmxkcy1lZGdlJywgcGxhY2U6ICdQYXRhZ29uaWEsIENoaWxlICYgQXJnZW50aW5hJywgZGVzdGluYXRpb25TbHVnOiAncGF0YWdvbmlhJywgZGF5czogJzEyIGRheXMnLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE0Njk1MjE2NjkxOTQtYmFiYjQ1NTk5ZGVmJyksIHR5cGU6ICdXSUxEICYgUkVNT1RFJywgc3VtbWFyeTogJ0dsYWNpYWwgbGFrZXMgYW5kIGxvbmcgdmlld3MsIHRha2VuIGF0IGFuIHVuaHVycmllZCBwYWNlLicsIGl0aW5lcmFyeTogWydCZWdpbiBhbW9uZyB0aGUgbGVuZ2EgZm9yZXN0cycsICdBIGd1aWRlZCBkYXkgYWxvbmcgdGhlIGdyYW5pdGUgdG93ZXJzJywgJ0EgcXVpZXQgZXN0YW5jaWEgc3RheSddIH0sXG4gIHsgdGl0bGU6ICdLeW90bywgYmV0d2VlbiBzZWFzb25zJywgc2x1ZzogJ2t5b3RvLWJldHdlZW4tc2Vhc29ucycsIHBsYWNlOiAnS3lvdG8sIEphcGFuJywgZGVzdGluYXRpb25TbHVnOiAna3lvdG8nLCBkYXlzOiAnNyBkYXlzJywgaW1hZ2U6IHBob3RvKCdwaG90by0xNDkzOTc2MDQwMzc0LTg1YzhlMTJmMGMwZScpLCB0eXBlOiAnQ1VMVFVSRSAmIFJJVFVBTCcsIHN1bW1hcnk6ICdBIHRob3VnaHRmdWwgaW50cm9kdWN0aW9uIHRvIHRoZSBjaXR54oCZcyBxdWlldGVyIGNvcm5lcnMuJywgaXRpbmVyYXJ5OiBbJ0Vhcmx5IHdhbGsgdGhyb3VnaCB0aGUgZWFzdGVybiBsYW5lcycsICdUZWEgd2l0aCBhIGxvY2FsIGhvc3QnLCAnQSBkYXkgdHJpcCBpbnRvIHRoZSBjZWRhciBoaWxscyddIH0sXG4gIHsgdGl0bGU6ICdTYWx0IGFpciAmIGxlbW9uIGdyb3ZlcycsIHNsdWc6ICdzYWx0LWFpci1hbmQtbGVtb24tZ3JvdmVzJywgcGxhY2U6ICdBbWFsZmkgQ29hc3QsIEl0YWx5JywgZGVzdGluYXRpb25TbHVnOiAnYW1hbGZpLWNvYXN0JywgZGF5czogJzggZGF5cycsIGltYWdlOiBwaG90bygncGhvdG8tMTUzMzU4Nzg1MTUwNS1kMTE5ZTEzZmEwZDcnKSwgdHlwZTogJ0NPQVNUICYgVEFCTEUnLCBzdW1tYXJ5OiAnQSBjb2FzdGFsIHBhdGgsIGEgc21hbGwgYm9hdCBhbmQgYSB0YWJsZSB3aXRoIGEgdmlldy4nLCBpdGluZXJhcnk6IFsnV2FsayBiZXR3ZWVuIGhpbGxzaWRlIHZpbGxhZ2VzJywgJ0EgcHJpdmF0ZSBib2F0IGRheSBvbiB0aGUgY29hc3QnLCAnVmlzaXQgYSBmYW1pbHkgbGVtb24gZ3JvdmUnXSB9LFxuICB7IHRpdGxlOiAnVGhlIG9sZCB0b3duIGFmdGVyIGR1c2snLCBzbHVnOiAndGhlLW9sZC10b3duLWFmdGVyLWR1c2snLCBwbGFjZTogJ0hvaSBBbiwgVmlldG5hbScsIGRlc3RpbmF0aW9uU2x1ZzogJ2hvaS1hbicsIGRheXM6ICc2IGRheXMnLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE1MjgxMjcyNjkzMjItNTM5ODAxOTQzNTkyJyksIHR5cGU6ICdGT09EICYgQ1VMVFVSRScsIHN1bW1hcnk6ICdNZWV0IHRoZSB0b3duIHRocm91Z2ggdGhlIHBlb3BsZSBhbmQga2l0Y2hlbnMgdGhhdCBzaGFwZSBpdC4nLCBpdGluZXJhcnk6IFsnTWFya2V0IG1vcm5pbmcgd2l0aCBhIGxvY2FsIGNvb2snLCAnTGFudGVybi1tYWtpbmcgd2l0aCBhIGNyYWZ0IGZhbWlseScsICdBIGRheSBhbW9uZyB0aGUgbmVhcmJ5IHJpY2UgZmllbGRzJ10gfSxcbiAgeyB0aXRsZTogJ0FmbG9hdCBpbiBSYWphIEFtcGF0Jywgc2x1ZzogJ2FmbG9hdC1pbi1yYWphLWFtcGF0JywgcGxhY2U6ICdSYWphIEFtcGF0LCBJbmRvbmVzaWEnLCBkZXN0aW5hdGlvblNsdWc6ICdyYWphLWFtcGF0JywgZGF5czogJzkgZGF5cycsIGltYWdlOiBwaG90bygncGhvdG8tMTUxMDQxNDg0MjU5NC1hNjFjNjliNWFlNTcnKSwgdHlwZTogJ0lTTEFORCAmIFNFQScsIHN1bW1hcnk6ICdBIHNtYWxsLWJvYXQgam91cm5leSB0aHJvdWdoIGEgcmVtYXJrYWJsZSBpc2xhbmQgd29ybGQuJywgaXRpbmVyYXJ5OiBbJ1NldHRsZSBhYm9hcmQgYSBsb2NhbCB3b29kZW4gcGhpbmlzaScsICdTbm9ya2VsIHF1aWV0IHJlZWZzIHdpdGggYSBndWlkZScsICdWaXNpdCBhIHZpbGxhZ2Ugd2l0aCBhIGNvbW11bml0eSBob3N0J10gfSxcbiAgeyB0aXRsZTogJ1ZpbmV5YXJkcyB1bmRlciB0aGUgQW5kZXMnLCBzbHVnOiAndmluZXlhcmRzLXVuZGVyLXRoZS1hbmRlcycsIHBsYWNlOiAnTWVuZG96YSwgQXJnZW50aW5hJywgZGVzdGluYXRpb25TbHVnOiAnbWVuZG96YScsIGRheXM6ICc2IGRheXMnLCBpbWFnZTogcGhvdG8oJ3Bob3RvLTE1MTA4MTI0MzE0MDEtNDFkMmJkMjcyMmYzJyksIHR5cGU6ICdGT09EICYgV0lORScsIHN1bW1hcnk6ICdBIGZldyBleGNlbGxlbnQgdGFibGVzIGFuZCB0aW1lIHRvIHRha2UgaW4gdGhlIG1vdW50YWluIGxpZ2h0LicsIGl0aW5lcmFyeTogWydWaXNpdCBhIHNtYWxsIGZhbWlseSB3aW5lcnknLCAnTHVuY2ggYW1vbmcgdGhlIHZpbmVzJywgJ0EgZGF5IGF0IHRoZSBmb290aGlsbHMnXSB9LFxuICB7IHRpdGxlOiAnQSBoaWdobGFuZCByb2FkJywgc2x1ZzogJ2EtaGlnaGxhbmQtcm9hZCcsIHBsYWNlOiAnU2NvdHRpc2ggSGlnaGxhbmRzLCBVbml0ZWQgS2luZ2RvbScsIGRlc3RpbmF0aW9uU2x1ZzogJ3RoZS1zY290dGlzaC1oaWdobGFuZHMnLCBkYXlzOiAnNyBkYXlzJywgaW1hZ2U6IHBob3RvKCdwaG90by0xNTAwNTMwODU1Njk3LWI1ODZkODliYTNlZScpLCB0eXBlOiAnU0xPVyBST0FEJywgc3VtbWFyeTogJ0Egd2luZGluZyByb3V0ZSB0aHJvdWdoIGdsZW5zLCBsb2NocyBhbmQgd2VsY29taW5nIHNtYWxsIGlubnMuJywgaXRpbmVyYXJ5OiBbJ1Rha2UgdGhlIGNvYXN0IHJvYWQgbm9ydGgnLCAnV2FsayB3aXRoIGEgbG9jYWwgbmF0dXJlIGd1aWRlJywgJ0xlYXZlIGEgZGF5IG9wZW4gZm9yIHRoZSB3ZWF0aGVyJ10gfSxcbiAgeyB0aXRsZTogJ0JleW9uZCB0aGUgcmVkIGVhcnRoJywgc2x1ZzogJ2JleW9uZC10aGUtcmVkLWVhcnRoJywgcGxhY2U6ICdBdGxhcyBNb3VudGFpbnMsIE1vcm9jY28nLCBkZXN0aW5hdGlvblNsdWc6ICd0aGUtYXRsYXMtbW91bnRhaW5zJywgZGF5czogJzUgZGF5cycsIGltYWdlOiBwaG90bygncGhvdG8tMTQ2NDgyMjc1OTAyMy1mZWQ2MjJmZjJjM2InKSwgdHlwZTogJ01PVU5UQUlOIExJRkUnLCBzdW1tYXJ5OiAnVmlsbGFnZSBzdGF5cyBhbmQgbW91bnRhaW4gcGF0aHMgd2l0aCBhIGxvY2FsIGhvc3QgbGVhZGluZyB0aGUgd2F5LicsIGl0aW5lcmFyeTogWydNZWV0IHlvdXIgZ3VpZGUgaW4gdGhlIGZvb3RoaWxscycsICdXYWxrIGJldHdlZW4gQW1hemlnaCB2aWxsYWdlcycsICdTdGF5IGluIGEgc21hbGwgbW91bnRhaW4gZ8OudGUnXSB9LFxuXVxuXG5jb25zdCBwYWNrYWdlUHJpY2VzID0gWzI0ODAsIDE3NjAsIDMxOTAsIDIxNTAsIDE4OTAsIDQzODAsIDIyODAsIDI3OTAsIDE2NTAsIDM2NDAsIDIxMjAsIDE5ODBdXG5jb25zdCBwYWNrYWdlRGlmZmljdWx0eSA9IFsnR2VudGxlJywgJ0dlbnRsZScsICdNb2RlcmF0ZScsICdNb2RlcmF0ZScsICdHZW50bGUnLCAnQ2hhbGxlbmdpbmcnLCAnR2VudGxlJywgJ0dlbnRsZScsICdNb2RlcmF0ZScsICdHZW50bGUnLCAnR2VudGxlJywgJ01vZGVyYXRlJ11cbmNvbnN0IHBhY2thZ2VBdmFpbGFiaWxpdHkgPSBbJ0xpbWl0ZWQgc3BhY2VzJywgJ0F2YWlsYWJsZScsICdPbiByZXF1ZXN0JywgJ0F2YWlsYWJsZScsICdMaW1pdGVkIHNwYWNlcycsICdBdmFpbGFibGUnLCAnQXZhaWxhYmxlJywgJ0xpbWl0ZWQgc3BhY2VzJywgJ0F2YWlsYWJsZScsICdPbiByZXF1ZXN0JywgJ0F2YWlsYWJsZScsICdMaW1pdGVkIHNwYWNlcyddXG5jb25zdCBleHBlcmllbmNlVGFncyA9IHtcbiAgJ3RoZS1hcnQtb2YtdGhlLWxvbmctbHVuY2gnOiBbJ2N1bHR1cmUnLCdsdXh1cnknLCdmYW1pbHknXSxcbiAgJ2EtdGhvdXNhbmQtc2hhZGVzLW9mLWJsdWUnOiBbJ2FkdmVudHVyZScsJ2x1eHVyeScsJ2ZhbWlseSddLFxuICAnaW50by10aGUtcXVpZXQtbm9ydGgnOiBbJ2FkdmVudHVyZScsJ3dpbGRsaWZlJywnaGlraW5nJ10sXG4gICd0aGUtaGlnaC1wYXRocyc6IFsnYWR2ZW50dXJlJywnaGlraW5nJ10sXG4gICdjb3VydHlhcmRzLWFuZC10aGUtYXRsYXMnOiBbJ2N1bHR1cmUnLCdhZHZlbnR1cmUnLCdoaWtpbmcnXSxcbiAgJ2F0LXRoZS13b3JsZHMtZWRnZSc6IFsnYWR2ZW50dXJlJywnd2lsZGxpZmUnLCdoaWtpbmcnXSxcbiAgJ2t5b3RvLWJldHdlZW4tc2Vhc29ucyc6IFsnY3VsdHVyZScsJ2ZhbWlseSddLFxuICAnc2FsdC1haXItYW5kLWxlbW9uLWdyb3Zlcyc6IFsnbHV4dXJ5JywnZmFtaWx5JywnYWR2ZW50dXJlJ10sXG4gICd0aGUtb2xkLXRvd24tYWZ0ZXItZHVzayc6IFsnY3VsdHVyZScsJ2ZhbWlseSddLFxuICAnYWZsb2F0LWluLXJhamEtYW1wYXQnOiBbJ2FkdmVudHVyZScsJ3dpbGRsaWZlJywnbHV4dXJ5JywnZmFtaWx5J10sXG4gICd2aW5leWFyZHMtdW5kZXItdGhlLWFuZGVzJzogWydjdWx0dXJlJywnbHV4dXJ5J10sXG4gICdhLWhpZ2hsYW5kLXJvYWQnOiBbJ3dpbGRsaWZlJywnaGlraW5nJywnZmFtaWx5J10sXG4gICdiZXlvbmQtdGhlLXJlZC1lYXJ0aCc6IFsnYWR2ZW50dXJlJywnY3VsdHVyZScsJ2hpa2luZyddLFxufVxuZXhwb3J0IGNvbnN0IHRvdXJQYWNrYWdlcyA9IHRvdXJzLm1hcCgodG91ciwgaW5kZXgpID0+ICh7XG4gIC4uLnRvdXIsXG4gIHByaWNlOiBwYWNrYWdlUHJpY2VzW2luZGV4XSxcbiAgZHVyYXRpb25EYXlzOiBOdW1iZXIucGFyc2VJbnQodG91ci5kYXlzLCAxMCksXG4gIGRpZmZpY3VsdHk6IHBhY2thZ2VEaWZmaWN1bHR5W2luZGV4XSxcbiAgYXZhaWxhYmlsaXR5OiBwYWNrYWdlQXZhaWxhYmlsaXR5W2luZGV4XSxcbiAgZGVzdGluYXRpb246IGRlc3RpbmF0aW9ucy5maW5kKGRlc3RpbmF0aW9uID0+IGRlc3RpbmF0aW9uLnNsdWcgPT09IHRvdXIuZGVzdGluYXRpb25TbHVnKT8ubmFtZSA/PyB0b3VyLnBsYWNlLFxuICBmZWF0dXJlZDogaW5kZXggPCAzLFxuICBleHBlcmllbmNlczogZXhwZXJpZW5jZVRhZ3NbdG91ci5zbHVnXSA/PyBbXSxcbiAgZ3JvdXBTaXplOiBpbmRleCAlIDMgPT09IDAgPyAnMuKAkzggZ3Vlc3RzJyA6IGluZGV4ICUgMyA9PT0gMSA/ICcy4oCTMTAgZ3Vlc3RzJyA6ICcy4oCTNiBndWVzdHMnLFxuICBkZXBhcnR1cmVEYXRlczogW1snMjAyNy0wNC0xOCcsJzIwMjctMDUtMDknLCcyMDI3LTA2LTE0J10sWycyMDI3LTA1LTEyJywnMjAyNy0wNi0wMicsJzIwMjctMDktMDgnXSxbJzIwMjctMDItMTYnLCcyMDI3LTAzLTA5JywnMjAyNy0wOC0yMiddXVtpbmRleCAlIDNdLFxuICBkYWlseUl0aW5lcmFyeTogQXJyYXkuZnJvbSh7IGxlbmd0aDogTnVtYmVyLnBhcnNlSW50KHRvdXIuZGF5cywgMTApIH0sIChfLCBkYXkpID0+IHtcbiAgICBjb25zdCB0aXRsZSA9IHRvdXIuaXRpbmVyYXJ5W2RheV0gPz8gWydBIGxpdHRsZSByb29tIHRvIGZvbGxvdyB5b3VyIGN1cmlvc2l0eScsICdBIGxvY2FsIHRhYmxlIGFuZCBhIHNsb3dlciBhZnRlcm5vb24nLCAnQSBmaW5hbCBtb3JuaW5nIHRvIHRha2UgaXQgYWxsIGluJ11bZGF5ICUgM11cbiAgICBjb25zdCBkZXRhaWwgPSBkYXkgPT09IDAgPyAnQXJyaXZlLCBzZXR0bGUgaW4gYW5kIG1lZXQgeW91ciBsb2NhbCBob3N0LiBXZSBrZWVwIHRoZSBmaXJzdCBldmVuaW5nIGVhc3ksIHdpdGggdGltZSB0byBmaW5kIHlvdXIgYmVhcmluZ3MuJyA6IGRheSA9PT0gTnVtYmVyLnBhcnNlSW50KHRvdXIuZGF5cywgMTApIC0gMSA/ICdBIGdlbnRsZSBmaW5hbCBtb3JuaW5nLCB0aGVuIHlvdXIgb253YXJkIHRyYW5zZmVyLiBXZSBjYW4gaGVscCBhZGQgYSBmZXcgZGF5cyBpZiB5b3XigJlyZSBub3QgcmVhZHkgdG8gbGVhdmUuJyA6ICdBIGNvbnNpZGVyZWQgZGF5IHdpdGggYSBsb2NhbCBpbnRyb2R1Y3Rpb24sIHRpbWUgdG8gZXhwbG9yZSBhdCB5b3VyIG93biBwYWNlLCBhbmQgYSBsaXR0bGUgYnJlYXRoaW5nIHJvb20gYmV0d2VlbiBwbGFucy4nXG4gICAgcmV0dXJuIHsgZGF5OiBkYXkgKyAxLCB0aXRsZSwgZGV0YWlsIH1cbiAgfSksXG4gIGFjY29tbW9kYXRpb246IFsnSW5kZXBlbmRlbnQgYWxwaW5lIGlubnMgYW5kIGEgZmFtaWx5LXJ1biBtb3VudGFpbiBsb2RnZScsJ0EgY2hhcmFjdGVyZnVsIG1lZGluYSByaWFkIGFuZCBhIHF1aWV0IEF0bGFzIGthc2JhaCcsJ1NtYWxsIGxvY2FsbHkgb3duZWQgbG9kZ2VzIHdpdGggdmlld3MgaW50byB0aGUgd2lsZCddW2luZGV4ICUgM10sXG4gIGluY2x1ZGVkOiBbJ0NhcmVmdWxseSBjaG9zZW4gYWNjb21tb2RhdGlvbicsJ0dyb3VuZCB0cmFuc2ZlcnMgbGlzdGVkIGluIHRoZSBpdGluZXJhcnknLCdMb2NhbCBob3N0cyBhbmQgZXhwZXJ0IGd1aWRlcycsJ0Egc2VsZWN0aW9uIG9mIGJyZWFrZmFzdHMgYW5kIG1lbW9yYWJsZSBtZWFscycsJ1Rob3VnaHRmdWwgcHJlLWRlcGFydHVyZSBwbGFubmluZyddLFxuICBleGNsdWRlZDogWydJbnRlcm5hdGlvbmFsIGZsaWdodHMnLCdUcmF2ZWwgaW5zdXJhbmNlJywnTWVhbHMgbm90IGxpc3RlZCBpbiB0aGUgaXRpbmVyYXJ5JywnUGVyc29uYWwgcHVyY2hhc2VzIGFuZCBncmF0dWl0aWVzJ10sXG4gIHJldmlld3M6IFtcbiAgICB7IG5hbWU6IFsnTWF5YSAmIEFsZXgnLCdQcml5YSBTLicsJ0NhdGhlcmluZSBMLiddW2luZGV4ICUgM10sIG9yaWdpbjogWydUcmF2ZWxsZWQgTWF5IDIwMjYnLCdUcmF2ZWxsZWQgU2VwdGVtYmVyIDIwMjUnLCdUcmF2ZWxsZWQgSnVuZSAyMDI2J11baW5kZXggJSAzXSwgcXVvdGU6IFsnRXZlcnkgZGV0YWlsIGZlbHQgcGVyc29uYWwsIGJ1dCB0aGVyZSB3YXMgc3RpbGwgcm9vbSBmb3IgdGhlIHVuZXhwZWN0ZWQuIEl0IHdhcyBleGFjdGx5IHRoZSBwYWNlIHdlIG5lZWRlZC4nLCdUaGUgbG9jYWwgaW50cm9kdWN0aW9ucyBtYWRlIHRoZSB0cmlwLiBXZSBjYW1lIGhvbWUgd2l0aCBzdG9yaWVzIHdlIHdvdWxkIG5ldmVyIGhhdmUgZm91bmQgb24gb3VyIG93bi4nLCdBIHRob3VnaHRmdWwsIGJlYXV0aWZ1bGx5IHBhY2VkIGpvdXJuZXkuIFRoZSBwbGFjZXMgd2Ugc3RheWVkIHdlcmUganVzdCBhcyBzcGVjaWFsIGFzIHRoZSBkYXlzIG91dC4nXVtpbmRleCAlIDNdIH0sXG4gICAgeyBuYW1lOiBbJ0RhbmllbCBSLicsJ1NvZmlhICYgTHVjYScsJ0hhbm5haCBXLiddW2luZGV4ICUgM10sIG9yaWdpbjogWydUcmF2ZWxsZWQgQXByaWwgMjAyNicsJ1RyYXZlbGxlZCBPY3RvYmVyIDIwMjUnLCdUcmF2ZWxsZWQgSnVseSAyMDI2J11baW5kZXggJSAzXSwgcXVvdGU6IFsnT3VyIGd1aWRlIGJyb3VnaHQgdGhlIGxhbmRzY2FwZSB0byBsaWZlLCBhbmQgdGhlIHRlYW0gd2VyZSB0aGVyZSB3aGVuZXZlciB3ZSBuZWVkZWQgYSBoYW5kLicsJ0l0IGZlbHQgbGVzcyBsaWtlIGZvbGxvd2luZyBhbiBpdGluZXJhcnkgYW5kIG1vcmUgbGlrZSBiZWluZyB3ZWxjb21lZCBpbnRvIGEgcGxhY2UuJywnV2UgbG92ZWQgaGF2aW5nIHRoZSBpbXBvcnRhbnQgdGhpbmdzIGFycmFuZ2VkIGFuZCBlbm91Z2ggc3BhY2UgdG8gZXhwbG9yZSBhdCBvdXIgb3duIHBhY2UuJ11baW5kZXggJSAzXSB9LFxuICBdLFxufSkpXG5cbmV4cG9ydCBjb25zdCBkZXN0aW5hdGlvbkRldGFpbHMgPSB7XG4gICd0aGUtZG9sb21pdGVzJzogeyBpbnRybzogJ0EgcGxhY2Ugd2hlcmUgdGhlIGRheSBiZWdpbnMgaW4gY29vbCBtb3VudGFpbiBhaXIgYW5kIGVuZHMgYXJvdW5kIGEgdGFibGUgdGhhdCBoYXMgYmVlbiB3YWl0aW5nIGZvciB5b3UuJywgYWJvdXQ6ICdUaGUgRG9sb21pdGVzIGFyZSBhIHdvcmxkIG9mIHBhbGUgbGltZXN0b25lIHBlYWtzLCBncmVlbiB2YWxsZXlzIGFuZCBMYWRpbiB2aWxsYWdlcyB3aGVyZSBvbGQgY3VzdG9tcyBzdGlsbCBzaGFwZSBldmVyeWRheSBsaWZlLiBUYWtlIHRoZSBsaWZ0IG9yIHRha2UgdGhlIGxvbmcgcGF0aDsgZWl0aGVyIHdheSwgbGVhdmUgdGltZSB0byBzdG9wLicsIGJlc3RUaW1lOiAnSnVuZSB0byBTZXB0ZW1iZXIgZm9yIGhpZ2ggdHJhaWxzIGFuZCBsb25nIGV2ZW5pbmdzLiBTZXB0ZW1iZXIgYnJpbmdzIGNsZWFyZXIgYWlyIGFuZCBhIHF1aWV0ZXIgcGFjZS4nLCBnZXR0aW5nVGhlcmU6ICdGbHkgaW50byBWZW5pY2UsIFZlcm9uYSBvciBJbm5zYnJ1Y2suIEEgcHJpdmF0ZSB0cmFuc2ZlciBvciByYWlsIGFuZCByb2FkIGNvbm5lY3Rpb24gYnJpbmdzIHlvdSBpbnRvIHRoZSB2YWxsZXlzLicsIHRpcHM6IFsnQm9vayBtb3VudGFpbiBodXRzIHdlbGwgYWhlYWQgZm9yIHBlYWsgc3VtbWVyLicsICdDYXJyeSBhIGxpZ2h0IGxheWVyOyB3ZWF0aGVyIGNhbiB0dXJuIHF1aWNrbHkgYXQgYWx0aXR1ZGUuJywgJ1RyeSBhIGxvY2FsIExhZGluIGtpdGNoZW4gZm9yIGEgdGFzdGUgb2YgdGhlIHJlZ2lvbi4nXSwgYXR0cmFjdGlvbnM6IFsnU2VjZWRhIHJpZGdlIGF0IGZpcnN0IGxpZ2h0JywgJ1RoZSBxdWlldCBsYW5lcyBvZiBWYWwgZGkgRnVuZXMnLCAnQSBsb25nIGx1bmNoIGF0IGEgZmFtaWx5LXJ1biByaWZ1Z2lvJ10sIGdhbGxlcnk6IFsncGhvdG8tMTQ3MjM5Njk2MTY5My0xNDJlNmUyNjkwMjcnLCAncGhvdG8tMTUwMDUzMDg1NTY5Ny1iNTg2ZDg5YmEzZWUnLCAncGhvdG8tMTUxOTY4MTM5Mzc4NC1kMTIwMjY3OTMzYmEnXSB9LFxuICBtYXJyYWtlY2g6IHsgaW50cm86ICdBIGNpdHkgYmVzdCBtZXQgc2xvd2x5OiB0aHJvdWdoIGl0cyBkb29yd2F5cywgaXRzIGtpdGNoZW5zIGFuZCB0aGUgcGVvcGxlIHdobyBtYWtlIHNwYWNlIGZvciB5b3UuJywgYWJvdXQ6ICdNYXJyYWtlY2ggbW92ZXMgYmV0d2VlbiB0aGUgaW50cmljYXRlIG1lZGluYSBhbmQgdGhlIG9wZW4gaG9yaXpvbiBvZiB0aGUgQXRsYXMuIEJleW9uZCB0aGUgZmFtaWxpYXIgc3F1YXJlcyBhcmUgaW5kZXBlbmRlbnQgY3JhZnQgc3R1ZGlvcywgc2hhZGVkIGdhcmRlbnMgYW5kIGEgZm9vZCBjdWx0dXJlIHdpdGggZGVlcCByb290cy4nLCBiZXN0VGltZTogJ09jdG9iZXIgdG8gQXByaWwgZm9yIGdlbnRsZSBkYXlzIGFuZCBjb29sZXIgZXZlbmluZ3MuIFNwcmluZyBpcyBlc3BlY2lhbGx5IGxvdmVseSBpbiB0aGUgZ2FyZGVucy4nLCBnZXR0aW5nVGhlcmU6ICdNYXJyYWtlY2ggTWVuYXJhIEFpcnBvcnQgaXMgYSBzaG9ydCBkcml2ZSBmcm9tIHRoZSBtZWRpbmEuIEEgaG9zdCBjYW4gbWVldCB5b3UgYW5kIGd1aWRlIHlvdSB0byB5b3VyIHJpYWQuJywgdGlwczogWydDaG9vc2UgYSByaWFkIHdpdGggYSBsb2NhbCBob3N0IHdobyBjYW4gaGVscCB5b3UgZmluZCB5b3VyIHdheS4nLCAnQXNrIGJlZm9yZSBwaG90b2dyYXBoaW5nIHBlb3BsZSBvciBwcml2YXRlIHNwYWNlcy4nLCAnS2VlcCBhIGxpdHRsZSByb29tIGluIHlvdXIgZGF5IGZvciBnZXR0aW5nIGhhcHBpbHkgbG9zdC4nXSwgYXR0cmFjdGlvbnM6IFsnQSBtb3JuaW5nIHdpdGggbWVkaW5hIG1ha2VycycsICdUaGUgZ2FyZGVuIGNvdXJ0eWFyZHMgb2YgdGhlIG9sZCBjaXR5JywgJ0EgZGF5IGFtb25nIHRoZSBmb290aGlsbHMgb2YgdGhlIEF0bGFzJ10sIGdhbGxlcnk6IFsncGhvdG8tMTQ4OTc0OTc5ODMwNS00ZmVhM2FlNjNkNDMnLCAncGhvdG8tMTUzOTAyMDE0MDE1My1lNDc5YjhjMjJlNzAnLCAncGhvdG8tMTUxMjY0MTQwNjQ0OC02NTc0ZTc3N2JlYzYnXSB9LFxuICBwYXRhZ29uaWE6IHsgaW50cm86ICdDb21lIGZvciB0aGUgc2NhbGUgb2YgdGhlIGxhbmRzY2FwZS4gU3RheSBmb3IgdGhlIHJhcmUgZmVlbGluZyBvZiBoYXZpbmcgYWxsIHRoZSB0aW1lIGluIHRoZSB3b3JsZC4nLCBhYm91dDogJ1BhdGFnb25pYSBzdHJldGNoZXMgYWNyb3NzIHNvdXRoZXJuIENoaWxlIGFuZCBBcmdlbnRpbmEgaW4gYSBzaGlmdGluZyBtaXggb2Ygc3RlcHBlLCBmb3Jlc3QsIGdsYWNpZXIgYW5kIGdyYW5pdGUuIFRoZSB3ZWF0aGVyIHNldHMgdGhlIHJoeXRobSBoZXJlOyB0aGUgYmVzdCBqb3VybmV5cyBtYWtlIHNwYWNlIGZvciBpdC4nLCBiZXN0VGltZTogJ05vdmVtYmVyIHRvIE1hcmNoIGlzIHRoZSBtYWluIHdhbGtpbmcgc2Vhc29uLiBBcHJpbCBicmluZ3MgYXV0dW1uIGNvbG9yIGFuZCBhIHF1aWV0ZXIgc2hvdWxkZXIgc2Vhc29uLicsIGdldHRpbmdUaGVyZTogJ01vc3Qgam91cm5leXMgYmVnaW4gd2l0aCBhIGZsaWdodCB0byBQdW50YSBBcmVuYXMsIFB1ZXJ0byBOYXRhbGVzIG9yIEVsIENhbGFmYXRlLCBmb2xsb3dlZCBieSBhIHNjZW5pYyByb2FkIHRyYW5zZmVyLicsIHRpcHM6IFsnUGFjayBmb3Igc3VuLCB3aW5kIGFuZCByYWluIG9uIHRoZSBzYW1lIGRheS4nLCAnQ2hvb3NlIGZld2VyIHN0b3BzIGFuZCBnaXZlIGxvbmcgZGlzdGFuY2VzIHRoZWlyIGR1ZS4nLCAnU3VwcG9ydCBsb2NhbGx5IG93bmVkIGVzdGFuY2lhcyBhbmQgZ3VpZGVzLiddLCBhdHRyYWN0aW9uczogWydBIGd1aWRlZCB3YWxrIGJlbmVhdGggdGhlIGdyYW5pdGUgdG93ZXJzJywgJ0dsYWNpYWwgbGFrZXMgYW5kIGxlbmdhIGZvcmVzdCcsICdBIG5pZ2h0IHVuZGVyIHRoZSB3aWRlIFBhdGFnb25pYW4gc2t5J10sIGdhbGxlcnk6IFsncGhvdG8tMTQ3MjM5Njk2MTY5My0xNDJlNmUyNjkwMjcnLCAncGhvdG8tMTQ2OTUyMTY2OTE5NC1iYWJiNDU1OTlkZWYnLCAncGhvdG8tMTUxNjAyNjY3MjMyMi1iYzUyZDYxYTU1ZDUnXSB9LFxuICBreW90bzogeyBpbnRybzogJ0EgY2l0eSBvZiBtYW55IGxheWVycywgd2hlcmUgdGhlIHNtYWxsZXN0IGRldGFpbCBjYW4gYmVjb21lIHRoZSB0aGluZyB5b3UgcmVtZW1iZXIgbW9zdC4nLCBhYm91dDogJ0t5b3Rv4oCZcyB0ZW1wbGVzLCBnYXJkZW5zIGFuZCB0cmFkaXRpb25hbCBzdHJlZXRzIHNpdCBhbG9uZ3NpZGUgYSBjcmVhdGl2ZSBwcmVzZW50LiBBcnJpdmUgZWFybHksIHdhbmRlciBiZXlvbmQgdGhlIG1haW4gcm91dGVzIGFuZCBsZXQgYSBsb2NhbCBpbnRyb2R1Y3Rpb24gYnJpbmcgdGhlIGNpdHkgaW50byBmb2N1cy4nLCBiZXN0VGltZTogJ01hcmNoIHRvIE1heSBmb3IgYmxvc3NvbSBhbmQgZnJlc2ggZ3JlZW5zOyBPY3RvYmVyIGFuZCBOb3ZlbWJlciBmb3IgYXV0dW1uIGNvbG9yLiBXaW50ZXIgaXMgY2FsbSBhbmQgYXRtb3NwaGVyaWMuJywgZ2V0dGluZ1RoZXJlOiAnVGhlIHNoaW5rYW5zZW4gY29ubmVjdHMgS3lvdG8gd2l0aCBUb2t5byBhbmQgT3Nha2EuIFRoZSBjaXR5IGlzIGVhc3kgdG8gZXhwbG9yZSBieSByYWlsLCBidXMgYW5kIGJpY3ljbGUuJywgdGlwczogWydWaXNpdCBwb3B1bGFyIHRlbXBsZXMgZWFybHkgb3IgbmVhciBjbG9zaW5nLicsICdLZWVwIHZvaWNlcyBsb3cgYXJvdW5kIHJlc2lkZW50aWFsIGxhbmVzLicsICdMb29rIGZvciBhIHNtYWxsIHNlYXNvbmFsIHJlc3RhdXJhbnQgcmF0aGVyIHRoYW4gYSBsb25nIGNoZWNrbGlzdC4nXSwgYXR0cmFjdGlvbnM6IFsnVGhlIGhpbGxzaWRlIHBhdGhzIG9mIEhpZ2FzaGl5YW1hJywgJ0EgcXVpZXQgZ2FyZGVuIHZpc2l0IHdpdGggYSBsb2NhbCBndWlkZScsICdBIGNyYWZ0IHdvcmtzaG9wIHR1Y2tlZCBpbnRvIHRoZSBvbGQgdG93biddLCBnYWxsZXJ5OiBbJ3Bob3RvLTE0OTM5NzYwNDAzNzQtODVjOGUxMmYwYzBlJywgJ3Bob3RvLTE1MjgzNjA5ODMyNzctMTNkNDAxY2RjMTg2JywgJ3Bob3RvLTE0Nzg0MzYxMjc4OTctNzY5ZTFiM2YwZjM2J10gfSxcbiAgJ2FtYWxmaS1jb2FzdCc6IHsgaW50cm86ICdBIGNvYXN0bGluZSBtYWRlIGZvciBsb29raW5nIHVwLCBzbG93aW5nIGRvd24gYW5kIHN0YXlpbmcgZm9yIG9uZSBtb3JlIGNvdXJzZS4nLCBhYm91dDogJ1RoZSBBbWFsZmkgQ29hc3QgaXMgYSByaWJib24gb2Ygc21hbGwgdG93bnMgYW5kIHN0ZWVwIHBhdGhzIGFib3ZlIHRoZSBUeXJyaGVuaWFuIFNlYS4gQmV5b25kIHRoZSBmYW1vdXMgdmlld3BvaW50cyBhcmUgZmFtaWx5IGZhcm1zLCBxdWlldCBjb3ZlcyBhbmQgd2Fsa2luZyByb3V0ZXMgY29ubmVjdGluZyB2aWxsYWdlIHRvIHZpbGxhZ2UuJywgYmVzdFRpbWU6ICdNYXksIEp1bmUgYW5kIFNlcHRlbWJlciBwYWlyIHdhcm0gZGF5cyB3aXRoIG1vcmUgYnJlYXRoaW5nIHJvb20uIEp1bHkgYW5kIEF1Z3VzdCBhcmUgbGl2ZWx5IGFuZCBidXN5LicsIGdldHRpbmdUaGVyZTogJ05hcGxlcyBpcyB0aGUgY2xvc2VzdCBtYWpvciBhaXJwb3J0IGFuZCByYWlsIGh1Yi4gQ29udGludWUgYnkgcHJpdmF0ZSB0cmFuc2ZlciBvciBmZXJyeSBkZXBlbmRpbmcgb24gdGhlIHNlYXNvbi4nLCB0aXBzOiBbJ1N0YXkgbW9yZSB0aGFuIG9uZSBuaWdodCBpbiBlYWNoIHBsYWNlIHRvIGF2b2lkIHJ1c2hpbmcuJywgJ1VzZSBmZXJyaWVzIHdoZXJlIHBvc3NpYmxlIGluIHN1bW1lci4nLCAnQnJpbmcgc3R1cmR5IHNob2VzIGZvciB0aGUgb2xkIHN0ZXBzIGFuZCBjb2FzdGFsIHBhdGhzLiddLCBhdHRyYWN0aW9uczogWydBIHdhbGsgb24gdGhlIFBhdGggb2YgdGhlIEdvZHMnLCAnQSBzbWFsbCBib2F0IGRheSBhbG9uZyB0aGUgY29hc3QnLCAnQSB2aXNpdCB0byBhIGhpbGxzaWRlIGxlbW9uIGdyb3ZlJ10sIGdhbGxlcnk6IFsncGhvdG8tMTUzMzU4Nzg1MTUwNS1kMTE5ZTEzZmEwZDcnLCAncGhvdG8tMTUxNjQ4MzYzODI2MS1mNGRiYWYwMzY5NjMnLCAncGhvdG8tMTUzMzEwNTA3OTc4MC05MmI5YmU0ODIwNzcnXSB9LFxuICAnbG9mb3Rlbi1pc2xhbmRzJzogeyBpbnRybzogJ0EgZmFyLW5vcnRoIGFyY2hpcGVsYWdvIHRoYXQgbWFrZXMgdGhlIGV2ZXJ5ZGF5IGZlZWwgdmVyeSBmYXIgYXdheS4nLCBhYm91dDogJ0xvZm90ZW4gZ2F0aGVycyBmaXNoaW5nIHZpbGxhZ2VzLCBvcGVuIHNlYSBhbmQgc3RyaWtpbmcgcGVha3MgaW50byBhIHNtYWxsIGlzbGFuZCBjaGFpbi4gTGlnaHQgY2hhbmdlcyBxdWlja2x5IGhlcmU7IHRoZSBiZXN0IHBsYW4gaXMgb2Z0ZW4gdG8ga2VlcCB5b3VyIGl0aW5lcmFyeSBsb29zZS4nLCBiZXN0VGltZTogJ0p1bmUgdG8gQXVndXN0IGJyaW5ncyBsb25nIGRheXMgYW5kIGhpa2luZyB3ZWF0aGVyLiBGZWJydWFyeSB0byBNYXJjaCBvZmZlcnMgd2ludGVyIGxpZ2h0IGFuZCBhIGNoYW5jZSBvZiBub3J0aGVybiBza2llcy4nLCBnZXR0aW5nVGhlcmU6ICdGbHkgdG8gTGVrbmVzIG9yIFN2b2x2w6ZyIHZpYSBCb2TDuCwgb3IgYXJyaXZlIGJ5IGNvYXN0YWwgZmVycnkuIEEgcmVudGFsIGNhciBvciBwcml2YXRlIGRyaXZlciBoZWxwcyBjb25uZWN0IHRoZSBpc2xhbmRzLicsIHRpcHM6IFsnUmVzZXJ2ZSBzdGF5cyBhbmQgZmVycmllcyBlYXJseSBmb3Igc3VtbWVyLicsICdDaGVjayBjb25kaXRpb25zIGJlZm9yZSBzZXR0aW5nIG91dCBvbiBhIHRyYWlsLicsICdSZXNwZWN0IHdvcmtpbmcgaGFyYm9ycyBhbmQgcHJpdmF0ZSBmaXNoaW5nIGdyb3VuZHMuJ10sIGF0dHJhY3Rpb25zOiBbJ0EgdmlsbGFnZSBzdGF5IGluIGEgcmVzdG9yZWQgcm9yYnUnLCAnQSBndWlkZWQgY29hc3RhbCB3YWxrJywgJ0EgcXVpZXQgcGFkZGxlIGJlbmVhdGggdGhlIHBlYWtzJ10sIGdhbGxlcnk6IFsncGhvdG8tMTUzMTM2NjkzNjMzNy03YzkxMmE0NTg5YTcnLCAncGhvdG8tMTUwMDUzMDg1NTY5Ny1iNTg2ZDg5YmEzZWUnLCAncGhvdG8tMTQ2NDgyMjc1OTAyMy1mZWQ2MjJmZjJjM2InXSB9LFxuICAndGhlLWN5Y2xhZGVzJzogeyBpbnRybzogJ1RoZSBBZWdlYW4gYXQgaXRzIG1vc3QgaW52aXRpbmc6IGNsZWFyIHdhdGVyLCBicmlnaHQgdmlsbGFnZXMgYW5kIGRheXMgdGhhdCB1bmZvbGQgb24gdGhlaXIgb3duLicsIGFib3V0OiAnVGhlIEN5Y2xhZGVzIGFyZSBub3Qgb25lIGlzbGFuZCwgYnV0IG1hbnkgZGlzdGluY3QgbGl2ZXMgc2hhcGVkIGJ5IHdpbmQgYW5kIHNlYS4gQmFsYW5jZSBhIHdlbGwta25vd24gaXNsYW5kIHdpdGggYSBzbWFsbGVyIG5laWdoYm9yIGFuZCB0aGUgZXhwZXJpZW5jZSBvcGVucyB1cC4nLCBiZXN0VGltZTogJ01heSB0byBKdW5lIGFuZCBTZXB0ZW1iZXIgdG8gT2N0b2JlciBmb3Igd2FybSB3YXRlciBhbmQgc29mdGVyIGNyb3dkcy4gVGhlIG1lbHRlbWkgd2luZHMgYXJlIHN0cm9uZ2VzdCBpbiBtaWRzdW1tZXIuJywgZ2V0dGluZ1RoZXJlOiAnQXRoZW5zIGNvbm5lY3RzIHRvIHRoZSBpc2xhbmRzIGJ5IGZlcnJ5IGFuZCBzZWFzb25hbCBmbGlnaHRzLiBCdWlsZCBpbiBhIGxpdHRsZSBmbGV4aWJpbGl0eSBhcm91bmQgZmVycnkgdGltZXMuJywgdGlwczogWydDaGVjayBmZXJyeSBzY2hlZHVsZXMgY2xvc2UgdG8gdHJhdmVsIGRhdGVzLicsICdDaG9vc2UgYSBiYXNlIGZvciBhIGZldyBuaWdodHMgaW5zdGVhZCBvZiBpc2xhbmQtaG9wcGluZyBkYWlseS4nLCAnQ2Fycnkgd2F0ZXIgZm9yIHRoZSBicmlnaHQsIGV4cG9zZWQgd2Fsa2luZyBwYXRocy4nXSwgYXR0cmFjdGlvbnM6IFsnQSBzYWlsIGJldHdlZW4gc21hbGxlciBjb3ZlcycsICdBbiBlYXJseSB3YWxrIHRocm91Z2ggd2hpdGV3YXNoZWQgbGFuZXMnLCAnQSBsb2NhbCB2aW5leWFyZCB2aXNpdCBhdCBzdW5zZXQnXSwgZ2FsbGVyeTogWydwaG90by0xNTMzMTA1MDc5NzgwLTkyYjliZTQ4MjA3NycsICdwaG90by0xNTE2NDgzNjM4MjYxLWY0ZGJhZjAzNjk2MycsICdwaG90by0xNDc2NTE0NTI1NTM1LTA3ZmIzYjRhZTVmMSddIH0sXG4gICdob2ktYW4nOiB7IGludHJvOiAnQSByaXZlciB0b3duIHRoYXQgcmV3YXJkcyBjdXJpb3NpdHksIGVzcGVjaWFsbHkgd2hlbiB0aGUgbGFudGVybnMgYmVnaW4gdG8gZ2xvdy4nLCBhYm91dDogJ0hvaSBBbuKAmXMgb2xkIHRvd24gaXMga25vd24gZm9yIGl0cyB0cmFkaW5nIGhpc3RvcnkgYW5kIHdhcm0gZXZlbmluZyBsaWdodCwgYnV0IGl0cyBjaGFyYWN0ZXIgZXh0ZW5kcyB0byB0aGUgbmVhcmJ5IHZpbGxhZ2VzIGFuZCBjb2FzdC4gVGhlIGJlc3Qgd2F5IGluIGlzIHRocm91Z2ggYSBsb2NhbCBob3N0IGFuZCBhIGdvb2QgYXBwZXRpdGUuJywgYmVzdFRpbWU6ICdGZWJydWFyeSB0byBBcHJpbCBpcyB3YXJtIGFuZCBnZW5lcmFsbHkgZHJ5LiBTZXB0ZW1iZXIgdG8gSmFudWFyeSBjYW4gYnJpbmcgaGVhdmllciByYWluIGFuZCBvY2Nhc2lvbmFsIGZsb29kaW5nLicsIGdldHRpbmdUaGVyZTogJ0RhIE5hbmcgaXMgdGhlIG5lYXJlc3QgYWlycG9ydCBhbmQgcmFpbCBzdGF0aW9uLCBhcm91bmQgYW4gaG91ciBhd2F5IGJ5IHJvYWQuJywgdGlwczogWydWaXNpdCB0aGUgb2xkIHRvd24gZWFybHksIHRoZW4gcmV0dXJuIGFmdGVyIGRhcmsuJywgJ0FzayBiZWZvcmUgdGFraW5nIHBvcnRyYWl0cyBvZiBsb2NhbCByZXNpZGVudHMuJywgJ0JyaW5nIGEgbGlnaHQgcmFpbiBsYXllciBpbiB0aGUgd2V0IHNlYXNvbi4nXSwgYXR0cmFjdGlvbnM6IFsnQSBtYXJrZXQtdG8tdGFibGUgY29va2luZyBtb3JuaW5nJywgJ0EgbGFudGVybiBjcmFmdCB2aXNpdCB3aXRoIGEgbG9jYWwgbWFrZXInLCAnQSBiaWN5Y2xlIHJpZGUgdGhyb3VnaCB0aGUgcmljZSBmaWVsZHMnXSwgZ2FsbGVyeTogWydwaG90by0xNTI4MTI3MjY5MzIyLTUzOTgwMTk0MzU5MicsICdwaG90by0xNDkzOTc2MDQwMzc0LTg1YzhlMTJmMGMwZScsICdwaG90by0xNTM5MDIwMTQwMTUzLWU0NzliOGMyMmU3MCddIH0sXG4gICd0aGUtYXRsYXMtbW91bnRhaW5zJzogeyBpbnRybzogJ0EgZmV3IGhvdXJzIGZyb20gdGhlIGNpdHksIHRoZSBwYWNlIGNoYW5nZXMgYW5kIHRoZSBtb3VudGFpbiBwYXRocyBiZWdpbi4nLCBhYm91dDogJ1RoZSBIaWdoIEF0bGFzIHJpc2VzIHRocm91Z2ggYSBuZXR3b3JrIG9mIHZhbGxleXMgYW5kIEFtYXppZ2ggY29tbXVuaXRpZXMuIFRyYXZlbCB3aXRoIGEgbG9jYWwgZ3VpZGUsIHN0YXkgaW4gc21hbGwgZ3Vlc3Rob3VzZXMgYW5kIGxldCB0aGUgbGFuZHNjYXBlIHNldCBhIGdlbnRsZXIgcGFjZS4nLCBiZXN0VGltZTogJ0FwcmlsIHRvIEp1bmUgYW5kIFNlcHRlbWJlciB0byBOb3ZlbWJlciBhcmUgY29tZm9ydGFibGUgZm9yIHdhbGtpbmcuIEhpZ2ggcGFzc2VzIGNhbiBiZSBzbm93eSBpbiB3aW50ZXIuJywgZ2V0dGluZ1RoZXJlOiAnTWFycmFrZWNoIGlzIHRoZSB1c3VhbCBnYXRld2F5LiBBIHByaXZhdGUgcm9hZCB0cmFuc2ZlciB0YWtlcyB5b3UgaW50byB0aGUgZm9vdGhpbGxzIGFuZCB2YWxsZXlzLicsIHRpcHM6IFsnV2FsayB3aXRoIGEgbG9jYWwgZ3VpZGUgd2hvIGtub3dzIGN1cnJlbnQgdHJhaWwgY29uZGl0aW9ucy4nLCAnUGFjayBsYXllcnMgZm9yIGNvb2xlciBuaWdodHMsIGV2ZW4gaW4gc3ByaW5nLicsICdBc2sgeW91ciBob3N0IGFib3V0IGN1c3RvbXMgYmVmb3JlIHZpc2l0aW5nIHZpbGxhZ2VzLiddLCBhdHRyYWN0aW9uczogWydBIGd1aWRlZCB2aWxsYWdlLXRvLXZpbGxhZ2Ugd2FsaycsICdBIG5pZ2h0IGluIGEgbW91bnRhaW4gZ8OudGUnLCAnQSBtYXJrZXQgbW9ybmluZyBpbiB0aGUgZm9vdGhpbGxzJ10sIGdhbGxlcnk6IFsncGhvdG8tMTQ2NDgyMjc1OTAyMy1mZWQ2MjJmZjJjM2InLCAncGhvdG8tMTQ4OTc0OTc5ODMwNS00ZmVhM2FlNjNkNDMnLCAncGhvdG8tMTQ3MjM5Njk2MTY5My0xNDJlNmUyNjkwMjcnXSB9LFxuICAncmFqYS1hbXBhdCc6IHsgaW50cm86ICdBIHJlbW90ZSBpc2xhbmQgd29ybGQgd2hlcmUgdGhlIHJpY2hlc3Qgc3RvcmllcyBtYXkgYmUganVzdCBiZWxvdyB0aGUgc3VyZmFjZS4nLCBhYm91dDogJ1JhamEgQW1wYXTigJlzIGxpbWVzdG9uZSBpc2xhbmRzIGFuZCByZWVmcyBmb3JtIG9uZSBvZiB0aGUgbW9zdCByZW1hcmthYmxlIG1hcmluZSBsYW5kc2NhcGVzIG9uIGVhcnRoLiBDb21tdW5pdHktcnVuIHN0YXlzIGFuZCBsb2NhbCBib2F0IGNyZXdzIG1ha2UgYSB0aG91Z2h0ZnVsIHZpc2l0IHBvc3NpYmxlLicsIGJlc3RUaW1lOiAnT2N0b2JlciB0byBBcHJpbCBpcyBnZW5lcmFsbHkgY2FsbWVyIGZvciBib2F0cyBhbmQgZGl2aW5nLCB0aG91Z2ggY29uZGl0aW9ucyB2YXJ5IGFjcm9zcyB0aGUgaXNsYW5kcy4nLCBnZXR0aW5nVGhlcmU6ICdGbHkgdG8gU29yb25nIHZpYSBNYWthc3NhciBvciBKYWthcnRhLCB0aGVuIGNvbnRpbnVlIGJ5IHNjaGVkdWxlZCBmZXJyeSBvciBhcnJhbmdlZCBib2F0IHRyYW5zZmVyLicsIHRpcHM6IFsnVHJhdmVsIHdpdGggcmVlZi1zYWZlIHN1bnNjcmVlbiBhbmQgcmV1c2FibGUgZXNzZW50aWFscy4nLCAnRm9sbG93IGxvY2FsIGd1aWRhbmNlIG9uIG1hcmluZSBhbmQgdmlsbGFnZSBldGlxdWV0dGUuJywgJ0J1aWxkIGFuIGV4dHJhIGRheSBpbnRvIGNvbm5lY3Rpb25zIGluIGNhc2Ugb2Ygd2VhdGhlci4nXSwgYXR0cmFjdGlvbnM6IFsnQSBkYXduIHZpZXdwb2ludCBvdmVyIHRoZSBrYXJzdCBpc2xhbmRzJywgJ0EgZ3VpZGVkIHJlZWYgc25vcmtlbCcsICdBIGNvbW11bml0eS1ob3N0ZWQgdmlsbGFnZSB2aXNpdCddLCBnYWxsZXJ5OiBbJ3Bob3RvLTE1MTA0MTQ4NDI1OTQtYTYxYzY5YjVhZTU3JywgJ3Bob3RvLTE0NzY1MTQ1MjU1MzUtMDdmYjNiNGFlNWYxJywgJ3Bob3RvLTE1MzMxMDUwNzk3ODAtOTJiOWJlNDgyMDc3J10gfSxcbiAgbWVuZG96YTogeyBpbnRybzogJ0EgcGxhY2UgdG8gc3RyZXRjaCB0aGUgYWZ0ZXJub29uLCB3aXRoIHRoZSBBbmRlcyBxdWlldGx5IGhvbGRpbmcgdGhlIGhvcml6b24uJywgYWJvdXQ6ICdNZW5kb3ph4oCZcyB3aW5lIGNvdW50cnkgaXMgbWFkZSBvZiBpbmRlcGVuZGVudCBib2RlZ2FzLCBpcnJpZ2F0aW9uIGNhbmFscyBhbmQgbG9uZywgZHJ5IGV2ZW5pbmdzLiBMZXQgYSBsb2NhbCBob3N0IGd1aWRlIHRoZSB0YXN0aW5ncyBhbmQgbGVhdmUgdGltZSBiZXR3ZWVuIHRoZW0uJywgYmVzdFRpbWU6ICdNYXJjaCBhbmQgQXByaWwgYnJpbmcgaGFydmVzdCBlbmVyZ3kgYW5kIG1pbGQgd2VhdGhlci4gU3ByaW5nIGlzIGZyZXNoIGFuZCB3YXJtOyBzdW1tZXIgYWZ0ZXJub29ucyBjYW4gYmUgaG90LicsIGdldHRpbmdUaGVyZTogJ01lbmRvemEgaGFzIGFuIGFpcnBvcnQgd2l0aCBkb21lc3RpYyBjb25uZWN0aW9ucy4gVGhlIHZpbmV5YXJkcyBhcmUgc3ByZWFkIGFjcm9zcyBzZXZlcmFsIHZhbGxleXMsIHNvIHBsYW4gdHJhbnNmZXJzLicsIHRpcHM6IFsnUmVzZXJ2ZSBzbWFsbCB3aW5lcmllcyBpbiBhZHZhbmNlLicsICdEcmluayB3YXRlciBhbmQgdGFrZSB0aGUgZHJpdmUgYmV0d2VlbiB0YXN0aW5ncyBzZXJpb3VzbHkuJywgJ0xvb2sgYmV5b25kIE1hbGJlYyBmb3IgYSB3aWRlciB2aWV3IG9mIHRoZSByZWdpb24uJ10sIGF0dHJhY3Rpb25zOiBbJ0EgZmFtaWx5IHdpbmVyeSBsdW5jaCcsICdBIGN5Y2xlIHRocm91Z2ggdmluZXlhcmQgbGFuZXMnLCAnQSBmb290aGlsbCBkYXkgaW4gdGhlIEFuZGVzJ10sIGdhbGxlcnk6IFsncGhvdG8tMTUxMDgxMjQzMTQwMS00MWQyYmQyNzIyZjMnLCAncGhvdG8tMTUxNjQ4MzYzODI2MS1mNGRiYWYwMzY5NjMnLCAncGhvdG8tMTQ2OTUyMTY2OTE5NC1iYWJiNDU1OTlkZWYnXSB9LFxuICAndGhlLXNjb3R0aXNoLWhpZ2hsYW5kcyc6IHsgaW50cm86ICdBIHdpbmRpbmcgcm9hZCwgd2VhdGhlciBtb3ZpbmcgYWNyb3NzIHRoZSBnbGVucyBhbmQgdGhlIHdlbGNvbWUgb2YgYSBzbWFsbCBpbm4uJywgYWJvdXQ6ICdUaGUgSGlnaGxhbmRzIGFyZSBiZXN0IHVuZGVyc3Rvb2Qgc2xvd2x5OiBieSByb2FkLCBvbiBmb290IGFuZCB0aHJvdWdoIHRoZSBzdG9yaWVzIG9mIHRoZSBwZW9wbGUgd2hvIGxpdmUgaGVyZS4gTGVhdmUgYSBkYXkgdW5zY2hlZHVsZWQgYW5kIGxldCB0aGUgd2VhdGhlciBtYWtlIGl0cyBvd24gc3VnZ2VzdGlvbi4nLCBiZXN0VGltZTogJ01heSB0byBTZXB0ZW1iZXIgb2ZmZXJzIGxvbmdlciBkYXlzLiBBcHJpbCBhbmQgT2N0b2JlciBjYW4gYmUgcXVpZXRlciwgd2l0aCBjaGFuZ2VhYmxlIHdlYXRoZXIgYW5kIHJpY2ggY29sb3IuJywgZ2V0dGluZ1RoZXJlOiAnSW52ZXJuZXNzIGlzIGEgdXNlZnVsIGdhdGV3YXkgYnkgcmFpbCBhbmQgYWlyLiBBIHByaXZhdGUgZHJpdmVyIG9yIGNhcmVmdWxseSBwbGFubmVkIHNlbGYtZHJpdmUgb3BlbnMgdXAgdGhlIHJlbW90ZSBhcmVhcy4nLCB0aXBzOiBbJ1BsYW4gc2hvcnQgZHJpdmluZyBkYXlzIG9uIG5hcnJvdyByb2Fkcy4nLCAnQnJpbmcgd2F0ZXJwcm9vZiBsYXllcnMgaW4gZXZlcnkgc2Vhc29uLicsICdCb29rIHNtYWxsZXIgaW5ucyB3ZWxsIGFoZWFkIGluIHN1bW1lci4nXSwgYXR0cmFjdGlvbnM6IFsnQSBnbGVuIHdhbGsgd2l0aCBhIGxvY2FsIG5hdHVyYWxpc3QnLCAnQSBzdGF5IGluIGEgcmVzdG9yZWQgSGlnaGxhbmQgaW5uJywgJ0EgcXVpZXQgbG9jaHNpZGUgYWZ0ZXJub29uJ10sIGdhbGxlcnk6IFsncGhvdG8tMTUwMDUzMDg1NTY5Ny1iNTg2ZDg5YmEzZWUnLCAncGhvdG8tMTQ3MjM5Njk2MTY5My0xNDJlNmUyNjkwMjcnLCAncGhvdG8tMTQ2NDgyMjc1OTAyMy1mZWQ2MjJmZjJjM2InXSB9LFxufVxuXG5leHBvcnQgY29uc3Qgam91cm5hbCA9IFtcbiAgeyBzbHVnOidhLWZpZWxkLWd1aWRlLXRvLWRvaW5nLW5vdGhpbmctaW4tdGhlLWRvbG9taXRlcycsIHRpdGxlOidBIGZpZWxkIGd1aWRlIHRvIGRvaW5nIG5vdGhpbmcgaW4gdGhlIERvbG9taXRlcycsIGNhdGVnb3J5OidGaWVsZCBub3RlcycsIGltYWdlOnBob3RvKCdwaG90by0xNTAwNTMwODU1Njk3LWI1ODZkODliYTNlZScpLCBhdXRob3I6J0F0ZWxpZXIgVm95YWdlIEpvdXJuYWwnLCBkYXRlOidPY3RvYmVyIDE4LCAyMDI2JywgcHVibGlzaGVkQXQ6JzIwMjYtMTAtMTgnLCByZWFkVGltZTo2LCBkZXN0aW5hdGlvblNsdWc6J3RoZS1kb2xvbWl0ZXMnLCBleGNlcnB0OidBIHNtYWxsIGludml0YXRpb24gdG8gbGVhdmUgdGhlIHN1bW1pdCBsaXN0IGJlaGluZCwgZmluZCBhIHN1bm55IGJlbmNoIGFuZCBsZXQgdGhlIG1vdW50YWlucyBzZXQgdGhlIHBhY2UuJywgZmVhdHVyZWQ6dHJ1ZSwgYm9keTpbJ1RoZSBmaXJzdCB0aGluZyB5b3Ugbm90aWNlIGlzIGhvdyBxdWlja2x5IHRoZSBkYXkgYmVjb21lcyBpdHMgb3duLiBBIGxpZnQgb3BlbnMgb250byBhIHdpZGUgdmlldzsgYSBwYXRoIHdhbmRlcnMgdG93YXJkIGEgdmlsbGFnZTsgbHVuY2ggdGFrZXMgbG9uZ2VyIHRoYW4gcGxhbm5lZC4gVGhlIERvbG9taXRlcyByZXdhcmQgdGhlIHRyYXZlbGxlciB3aG8gbGVhdmVzIGEgbGl0dGxlIHNwYWNlIGFyb3VuZCB0aGUgaXRpbmVyYXJ5LicsJ1RyeSBvbmUgY2xlYXIgcGxhbiBmb3IgdGhlIG1vcm5pbmcsIHRoZW4gbGV0IHRoZSBhZnRlcm5vb24gc3RheSBvcGVuLiBBc2sgeW91ciBob3N0IHdoaWNoIHZhbGxleSBmZWVscyBlc3BlY2lhbGx5IGxvdmVseSB0b2RheS4gRm9sbG93IGEgcXVpZXQgcGF0aCwgdGFrZSB0aGUgbG9uZyBsdW5jaCwgYW5kIG5vdGljZSBob3cgbXVjaCBhIHBsYWNlIGNhbiBvZmZlciB3aGVuIHlvdSBzdG9wIHRyeWluZyB0byBjb2xsZWN0IGl0LicsJ0RvaW5nIG5vdGhpbmcgaGVyZSBpcyBub3QgYW4gYWJzZW5jZSBvZiBleHBlcmllbmNlLiBJdCBpcyBhIHdheSB0byBtYWtlIHJvb20gZm9yIHRoZSBkZXRhaWxzOiB0aGUgbGlnaHQgb24gcGFsZSBzdG9uZSwgYSB0YWJsZSBzaGFyZWQsIHRoZSBzb3VuZCBvZiBhIHN0cmVhbSBqdXN0IGJleW9uZCB0aGUgdHJhaWwuJ10gfSxcbiAgeyBzbHVnOid0aGUtcmlhZC13b3J0aC1jcm9zc2luZy10aGUtbWVkaW5hLWZvcicsIHRpdGxlOidUaGUgcmlhZCB3b3J0aCBjcm9zc2luZyB0aGUgbWVkaW5hIGZvcicsIGNhdGVnb3J5OidQbGFjZXMnLCBpbWFnZTpwaG90bygncGhvdG8tMTUzOTAyMDE0MDE1My1lNDc5YjhjMjJlNzAnKSwgYXV0aG9yOidBdGVsaWVyIFZveWFnZSBKb3VybmFsJywgZGF0ZTonU2VwdGVtYmVyIDI5LCAyMDI2JywgcHVibGlzaGVkQXQ6JzIwMjYtMDktMjknLCByZWFkVGltZTo0LCBkZXN0aW5hdGlvblNsdWc6J21hcnJha2VjaCcsIGV4Y2VycHQ6J1doYXQgdG8gbG9vayBmb3IgaW4gYSBzdGF5IHRoYXQgZ2l2ZXMgeW91IGEgc29mdGVyIGxhbmRpbmcgaW4gdGhlIG1pZGRsZSBvZiB0aGUgY2l0eS4nLCBib2R5OlsnQSBnb29kIHJpYWQgaXMgbW9yZSB0aGFuIGEgYmVhdXRpZnVsIGRvb3IuIEl0IGlzIGEgY29vbCBjb3VydHlhcmQgYWZ0ZXIgdGhlIGhlYXQgb2YgdGhlIGxhbmUsIGEgaG9zdCB3aG8ga25vd3Mgd2hlbiB0byBvZmZlciBhIG1hcCwgYW5kIGEgYnJlYWtmYXN0IHRoYXQgbWFrZXMgeW91IHdhbnQgdG8gc3RhcnQgdGhlIGRheSBzbG93bHkuJywnTG9vayBmb3IgYSBwbGFjZSB3aXRoIGEgaHVtYW4gc2NhbGUgYW5kIGEgaG9zdCB3aG8gY2FuIGhlbHAgeW91IGZpbmQgeW91ciBiZWFyaW5ncy4gVGhlIG1lZGluYSBpcyBhdCBpdHMgYmVzdCB3aGVuIHlvdSBjYW4gc3RlcCBpbnRvIGl0cyByaHl0aG0gd2l0aG91dCBuZWVkaW5nIHRvIHNvbHZlIGV2ZXJ5IHR1cm4gYWxvbmUuJywnVGhlbiBsZWF2ZSB0aW1lIHRvIGNvbWUgYmFjay4gVGhlIHF1aWV0IGluIHRoZSBjb3VydHlhcmQgYXQgdGhlIGVuZCBvZiB0aGUgZGF5IGNhbiBmZWVsIGxpa2UgZGlzY292ZXJpbmcgYSBzZWNvbmQgY2l0eS4nXSB9LFxuICB7IHNsdWc6J29uLXRyYXZlbGxpbmctbGlnaHQtYW5kLWxvb2tpbmctY2xvc2VyJywgdGl0bGU6J09uIHRyYXZlbGxpbmcgbGlnaHQsIGFuZCBsb29raW5nIGNsb3NlcicsIGNhdGVnb3J5OidQZXJzcGVjdGl2ZXMnLCBpbWFnZTpwaG90bygncGhvdG8tMTQ3NjUxNDUyNTUzNS0wN2ZiM2I0YWU1ZjEnKSwgYXV0aG9yOidBdGVsaWVyIFZveWFnZSBKb3VybmFsJywgZGF0ZTonQXVndXN0IDE0LCAyMDI2JywgcHVibGlzaGVkQXQ6JzIwMjYtMDgtMTQnLCByZWFkVGltZTo4LCBkZXN0aW5hdGlvblNsdWc6J3RoZS1jeWNsYWRlcycsIGV4Y2VycHQ6J0EgZmV3IHRob3VnaHRzIG9uIGNhcnJ5aW5nIGxlc3MsIHN0YXlpbmcgbG9uZ2VyIGFuZCBsZXR0aW5nIHRoZSBzbWFsbGVyIGRldGFpbHMgY29tZSBpbnRvIGZvY3VzLicsIGJvZHk6WydUcmF2ZWxsaW5nIGxpZ2h0bHkgaXMgbm90IG9ubHkgYWJvdXQgd2hhdCBmaXRzIGluIGEgYmFnLiBJdCBpcyBhbHNvIGEgd2F5IG9mIG1ha2luZyBhIGxpdHRsZSByb29tIGluIHRoZSBkYXkuIEEgc2xvd2VyIHJvdXRlIGdpdmVzIHRoZSBvcmRpbmFyeSBkZXRhaWxzIHRpbWUgdG8gYmVjb21lIG1lbW9yYWJsZS4nLCdTdGF5IGluIG9uZSBwbGFjZSBsb25nIGVub3VnaCB0byBsZWFybiBpdHMgbW9ybmluZy4gVGFrZSB0aGUgc2FtZSBsYW5lIHR3aWNlLiBMZXQgYSBjb252ZXJzYXRpb24sIGEgd2VhdGhlciBjaGFuZ2Ugb3IgYSB0YWJsZSByZWNvbW1lbmRhdGlvbiBudWRnZSB0aGUgcGxhbiBpbiBhbm90aGVyIGRpcmVjdGlvbi4nLCdUaGUgcG9pbnQgaXMgbm90IHRvIGRvIGxlc3MgZm9yIGl0cyBvd24gc2FrZS4gSXQgaXMgdG8gYmUgcHJlc2VudCBmb3IgbW9yZSBvZiB3aGF0IGlzIGFscmVhZHkgdGhlcmUuJ10gfSxcbiAgeyBzbHVnOid0aGUtYmx1ZS1ob3VyLWluLWt5b3RvJywgdGl0bGU6J1RoZSBibHVlIGhvdXIgaW4gS3lvdG8nLCBjYXRlZ29yeTonRmllbGQgbm90ZXMnLCBpbWFnZTpwaG90bygncGhvdG8tMTQ5Mzk3NjA0MDM3NC04NWM4ZTEyZjBjMGUnKSwgYXV0aG9yOidBdGVsaWVyIFZveWFnZSBKb3VybmFsJywgZGF0ZTonSnVseSAyMiwgMjAyNicsIHB1Ymxpc2hlZEF0OicyMDI2LTA3LTIyJywgcmVhZFRpbWU6NSwgZGVzdGluYXRpb25TbHVnOidreW90bycsIGV4Y2VycHQ6J1doZW4gdGhlIGxhc3QgbGlnaHQgbGVhdmVzIHRoZSB0ZW1wbGUgcm9vZnMsIHRoZSBjaXR5IGZpbmRzIGEgcXVpZXRlciB2b2ljZS4nLCBib2R5OlsnS3lvdG8gY2hhbmdlcyBjaGFyYWN0ZXIgaW4gdGhlIGhvdXIgYmV0d2VlbiBkYXkgYW5kIG5pZ2h0LiBUaGUgYnVzaWVzdCBsYW5lcyBiZWdpbiB0byBzb2Z0ZW4sIHNob3BrZWVwZXJzIGRyYXcgaW4gdGhlaXIgc2lnbnMgYW5kIGxhbnRlcm5zIHRha2Ugb3ZlciBmcm9tIHRoZSBzdW4uJywnV2FsayB3aXRob3V0IGEgZGVzdGluYXRpb24gZm9yIGEgd2hpbGUuIFRoZSBzbWFsbCBzdHJlZXRzIHRoYXQgY29ubmVjdCB0aGUgbGFyZ2VyIGxhbmRtYXJrcyBjYW4gb2ZmZXIgYSBtb3JlIGludGltYXRlIHNlbnNlIG9mIHRoZSBjaXR5IGFuZCB0aGUgbGl2ZXMgdW5mb2xkaW5nIGluc2lkZSBpdC4nLCdBIGdvb2QgZXZlbmluZyBoZXJlIGRvZXMgbm90IG5lZWQgbXVjaCBvZiBhIHBsYW46IGEgc2hvcnQgd2FsaywgYSB0aG91Z2h0ZnVsIG1lYWwgYW5kIHRoZSB0aW1lIHRvIG5vdGljZSB0aGUgbGlnaHQgY2hhbmdpbmcuJ10gfSxcbiAgeyBzbHVnOidhLXRhYmxlLXdpdGgtYS12aWV3LWluLW1lbmRvemEnLCB0aXRsZTonQSB0YWJsZSB3aXRoIGEgdmlldyBpbiBNZW5kb3phJywgY2F0ZWdvcnk6J0Zvb2QgJiB0YWJsZScsIGltYWdlOnBob3RvKCdwaG90by0xNTEwODEyNDMxNDAxLTQxZDJiZDI3MjJmMycpLCBhdXRob3I6J0F0ZWxpZXIgVm95YWdlIEpvdXJuYWwnLCBkYXRlOidKdW5lIDExLCAyMDI2JywgcHVibGlzaGVkQXQ6JzIwMjYtMDYtMTEnLCByZWFkVGltZTo3LCBkZXN0aW5hdGlvblNsdWc6J21lbmRvemEnLCBleGNlcnB0OidJbiB3aW5lIGNvdW50cnksIHRoZSBiZXN0IGhvdXJzIGFyZSBvZnRlbiB0aGUgb25lcyBiZXR3ZWVuIHRoZSB0YXN0aW5nIGFuZCB0aGUgbGFzdCBjb3Vyc2UuJywgYm9keTpbJ01lbmRvemHigJlzIGxvbmcgYWZ0ZXJub29ucyBtYWtlIGEgY2FzZSBmb3Igc3RheWluZyBwdXQuIEEgdmluZXlhcmQgbHVuY2ggY2FuIHVuZm9sZCBzbG93bHksIHdpdGggdGhlIEFuZGVzIGNoYW5naW5nIGNvbG9yIGJleW9uZCB0aGUgcm93cyBhbmQgYSBsb2NhbCBob3N0IGV4cGxhaW5pbmcgdGhlIGxhbmQgYmVoaW5kIHRoZSBnbGFzcy4nLCdMb29rIGZvciBzbWFsbGVyIHByb2R1Y2VycyBhbmQgYXNrIHdoYXQgaXMgaW4gc2Vhc29uLiBUaGUgbW9zdCBtZW1vcmFibGUgdGFibGUgaXMgb2Z0ZW4gdGhlIG9uZSB0aGF0IGdpdmVzIGEgc2Vuc2Ugb2YgdGhlIHBlb3BsZSBhbmQgcGxhY2UsIG5vdCBqdXN0IHRoZSB2aWV3LicsJ0FycmFuZ2UgdGhlIHJpZGUgYmVmb3JlIHlvdSBzaXQgZG93biwgZHJpbmsgd2F0ZXIsIGFuZCBrZWVwIHRoZSByZXN0IG9mIHRoZSBkYXkgZWFzeS4gVGhlcmUgaXMgbm8gcHJpemUgZm9yIHJ1c2hpbmcgYSBnb29kIGFmdGVybm9vbi4nXSB9LFxuICB7IHNsdWc6J3RoZS1wYXRoLWlzLXRoZS1wbGFuLWluLWxvZm90ZW4nLCB0aXRsZTonVGhlIHBhdGggaXMgdGhlIHBsYW4gaW4gTG9mb3RlbicsIGNhdGVnb3J5OidGaWVsZCBub3RlcycsIGltYWdlOnBob3RvKCdwaG90by0xNTMxMzY2OTM2MzM3LTdjOTEyYTQ1ODlhNycpLCBhdXRob3I6J0F0ZWxpZXIgVm95YWdlIEpvdXJuYWwnLCBkYXRlOidNYXkgMywgMjAyNicsIHB1Ymxpc2hlZEF0OicyMDI2LTA1LTAzJywgcmVhZFRpbWU6NiwgZGVzdGluYXRpb25TbHVnOidsb2ZvdGVuLWlzbGFuZHMnLCBleGNlcnB0OidBIG5vcnRoLWNvdW50cnkgd2Fsa2luZyBub3RlIG9uIHdlYXRoZXIsIGdvb2QgbGF5ZXJzIGFuZCBsZWF2aW5nIHlvdXIgZGF5IG9wZW4uJywgYm9keTpbJ0luIExvZm90ZW4sIGEgY2xlYXIgZm9yZWNhc3QgY2FuIGJlY29tZSBhIHBhc3NpbmcgY2xvdWQgaW4gdGhlIHRpbWUgaXQgdGFrZXMgdG8gbGFjZSB5b3VyIGJvb3RzLiBUaGlzIGlzIHBhcnQgb2YgdGhlIHBsYWNl4oCZcyBjaGFyYWN0ZXIgYW5kIGEgcmVhc29uIHRvIHRyYXZlbCB3aXRoIGEgbGl0dGxlIGZsZXhpYmlsaXR5LicsJ0Nob29zZSBhIHdhbGsgdGhhdCBzdWl0cyB0aGUgY29uZGl0aW9ucywgYnJpbmcgbGF5ZXJzIGFuZCBjaGVjayBpbiB3aXRoIGxvY2FsIGFkdmljZSBiZWZvcmUgc2V0dGluZyBvdXQuIFNvbWV0aW1lcyB0aGUgYmVzdCBhbHRlcm5hdGl2ZSBpcyBhIHNob3J0ZXIgcGF0aCBhbmQgYSBsb25nZXIgc3RvcCBieSB0aGUgd2F0ZXIuJywnS2VlcCB5b3VyIHBsYW5zIGxvb3NlIGVub3VnaCBmb3IgdGhlIGxhbmRzY2FwZSB0byBoYXZlIGEgc2F5LiBUaGUgbGlnaHQgY2FuIHR1cm4gYSBmYW1pbGlhciB2aWV3IGludG8gc29tZXRoaW5nIGVudGlyZWx5IG5ldy4nXSB9LFxuICB7IHNsdWc6J2Etc21hbGwtYm9hdC10aHJvdWdoLXJhamEtYW1wYXQnLCB0aXRsZTonQSBzbWFsbCBib2F0IHRocm91Z2ggUmFqYSBBbXBhdCcsIGNhdGVnb3J5OidQZW9wbGUgJiBuYXR1cmUnLCBpbWFnZTpwaG90bygncGhvdG8tMTUxMDQxNDg0MjU5NC1hNjFjNjliNWFlNTcnKSwgYXV0aG9yOidBdGVsaWVyIFZveWFnZSBKb3VybmFsJywgZGF0ZTonQXByaWwgMTYsIDIwMjYnLCBwdWJsaXNoZWRBdDonMjAyNi0wNC0xNicsIHJlYWRUaW1lOjksIGRlc3RpbmF0aW9uU2x1ZzoncmFqYS1hbXBhdCcsIGV4Y2VycHQ6J0Egc2xvd2VyIHdheSB0byB0cmF2ZWwgdGhyb3VnaCBhIHJlbWFya2FibGUgaXNsYW5kIHdvcmxkLCBndWlkZWQgYnkgbG9jYWwga25vd2xlZGdlLicsIGJvZHk6WydSYWphIEFtcGF0IGFza3MgZm9yIHBhdGllbmNlIGJlZm9yZSBpdCBvZmZlcnMgaXRzIHNjYWxlLiBEaXN0YW5jZXMgYXJlIG1lYXN1cmVkIG92ZXIgd2F0ZXIsIGNvbmRpdGlvbnMgY2hhbmdlLCBhbmQgYSBsb2NhbCBib2F0IGNyZXcga25vd3MgaG93IHRvIHJlYWQgdGhlIGRheS4nLCdUcmF2ZWxsaW5nIGJ5IHNtYWxsIGJvYXQgY2FuIGJyaW5nIHRoZSBpc2xhbmRzIGludG8gdmlldyBncmFkdWFsbHkuIFRoZXJlIGlzIHRpbWUgdG8gc3RvcCwgbGlzdGVuIGFuZCB1bmRlcnN0YW5kIGhvdyBjb21tdW5pdHkgbGlmZSBhbmQgdGhlIG1hcmluZSBlbnZpcm9ubWVudCBtZWV0LicsJ0JyaW5nIGZld2VyIHRoaW5ncywgZm9sbG93IGxvY2FsIGd1aWRhbmNlIGFuZCBidWlsZCBmbGV4aWJpbGl0eSBpbnRvIHlvdXIgY29ubmVjdGlvbnMuIEhlcmUsIGJlaW5nIGEgY29uc2lkZXJhdGUgZ3Vlc3QgaXMgcGFydCBvZiB0aGUgam91cm5leS4nXSB9LFxuICB7IHNsdWc6J3RoZS1sb25nLXdheS10by10aGUtaGlnaGxhbmRzJywgdGl0bGU6J1RoZSBsb25nIHdheSB0byB0aGUgSGlnaGxhbmRzJywgY2F0ZWdvcnk6J1BlcnNwZWN0aXZlcycsIGltYWdlOnBob3RvKCdwaG90by0xNTAwNTMwODU1Njk3LWI1ODZkODliYTNlZScpLCBhdXRob3I6J0F0ZWxpZXIgVm95YWdlIEpvdXJuYWwnLCBkYXRlOidNYXJjaCA4LCAyMDI2JywgcHVibGlzaGVkQXQ6JzIwMjYtMDMtMDgnLCByZWFkVGltZTo2LCBkZXN0aW5hdGlvblNsdWc6J3RoZS1zY290dGlzaC1oaWdobGFuZHMnLCBleGNlcnB0OidXaHkgYSBzaG9ydGVyIGRyaXZpbmcgZGF5IGNhbiBtYWtlIGEgbXVjaCBiaWdnZXIgam91cm5leS4nLCBib2R5OlsnVGhlIEhpZ2hsYW5kcyBhcmUgbm90IGEgcGxhY2UgdG8gbWVhc3VyZSBpbiBtaWxlcyBhbG9uZS4gUm9hZHMgbmFycm93LCB2aWV3cyBvcGVuIHN1ZGRlbmx5IGFuZCBhIHNtYWxsIGRldG91ciBjYW4gYmVjb21lIHRoZSBwYXJ0IHlvdSB0YWxrIGFib3V0IGxhdGVyLicsJ1BsYW4gZmV3ZXIgc3RvcHMgYW5kIGdpdmUgdGhlIGRyaXZlIHRpbWUgdG8gYnJlYXRoZS4gQSBsb2NhbCBpbm4sIGEgc2hvcnQgd2FsayBhbmQgYW4gdW5wbGFubmVkIHBhdXNlIGJlc2lkZSBhIGxvY2ggY2FuIG1ha2UgYSBkYXkgZmVlbCBmdWxsIHdpdGhvdXQgbWFraW5nIGl0IGJ1c3kuJywnVGhlIGxvbmcgd2F5IGlzIG5vdCBhbHdheXMgdGhlIG1vc3QgZGlzdGFudCBvbmUuIFNvbWV0aW1lcyBpdCBpcyBzaW1wbHkgdGhlIHJvdXRlIHRoYXQgbGV0cyB5b3Ugbm90aWNlIHdoZXJlIHlvdSBhcmUuJ10gfSxcbiAgeyBzbHVnOidsYW50ZXJucy1hZnRlci1yYWluLWluLWhvaS1hbicsIHRpdGxlOidMYW50ZXJucyBhZnRlciByYWluIGluIEhvaSBBbicsIGNhdGVnb3J5OidQbGFjZXMnLCBpbWFnZTpwaG90bygncGhvdG8tMTUyODEyNzI2OTMyMi01Mzk4MDE5NDM1OTInKSwgYXV0aG9yOidBdGVsaWVyIFZveWFnZSBKb3VybmFsJywgZGF0ZTonRmVicnVhcnkgMTksIDIwMjYnLCBwdWJsaXNoZWRBdDonMjAyNi0wMi0xOScsIHJlYWRUaW1lOjUsIGRlc3RpbmF0aW9uU2x1ZzonaG9pLWFuJywgZXhjZXJwdDonQSByaXZlci10b3duIGV2ZW5pbmcsIGFuZCB0aGUgc21hbGwgcml0dWFscyB0aGF0IGJyaW5nIGl0cyBzdHJlZXRzIHRvIGxpZmUuJywgYm9keTpbJ0FmdGVyIHJhaW4sIHRoZSBvbGQgc3RyZWV0cyBvZiBIb2kgQW4gcmVmbGVjdCB0aGUgbGFudGVybiBsaWdodCBpbiBzb2Z0IGNvbG9ycy4gVGhlIHJpdmVyIG1vdmVzIHNsb3dseSwgZG9vcnMgb3BlbiBvbnRvIGNvdXJ0eWFyZHMgYW5kIHRoZSB0b3duIHNlZW1zIHRvIHRha2UgYSBicmVhdGguJywnQ29tZSBiYWNrIHRvIHRoZSBzYW1lIGxhbmUgYXQgYSBkaWZmZXJlbnQgaG91ci4gQSBmYW1pbGlhciBzdHJlZXQgY2FuIHRlbGwgYSBuZXcgc3Rvcnkgb25jZSB0aGUgc2hvcHMgY2xvc2UgYW5kIGxvY2FsIGZhbWlsaWVzIGJlZ2luIHRoZWlyIGV2ZW5pbmcuJywnQmUgcmVzcGVjdGZ1bCB3aXRoIHBob3RvZ3JhcGhzLCBsZWF2ZSByb29tIGZvciBldmVyeWRheSBsaWZlIHRvIGNhcnJ5IG9uIGFuZCBsZXQgdGhlIG5pZ2h0IHVuZm9sZCBhdCBpdHMgb3duIHNwZWVkLiddIH0sXG4gIHsgc2x1ZzonYS1saXR0bGUtbW9yZS1yb29tLW9uLXRoZS1hbWFsZmktY29hc3QnLCB0aXRsZTonQSBsaXR0bGUgbW9yZSByb29tIG9uIHRoZSBBbWFsZmkgQ29hc3QnLCBjYXRlZ29yeTonUGVyc3BlY3RpdmVzJywgaW1hZ2U6cGhvdG8oJ3Bob3RvLTE1MzM1ODc4NTE1MDUtZDExOWUxM2ZhMGQ3JyksIGF1dGhvcjonQXRlbGllciBWb3lhZ2UgSm91cm5hbCcsIGRhdGU6J0phbnVhcnkgMTIsIDIwMjYnLCBwdWJsaXNoZWRBdDonMjAyNi0wMS0xMicsIHJlYWRUaW1lOjcsIGRlc3RpbmF0aW9uU2x1ZzonYW1hbGZpLWNvYXN0JywgZXhjZXJwdDonVGhlIGNvYXN0IGZlZWxzIGRpZmZlcmVudCB3aGVuIHlvdSB0cmFkZSBhIHBhY2tlZCBkYXkgZm9yIGEgcGF0aCwgYSBib2F0IGFuZCBhIGxvbmcgbHVuY2guJywgYm9keTpbJ1RoZSBBbWFsZmkgQ29hc3QgaXMgd2VsbCBrbm93biBmb3IgaXRzIGRyYW1hdGljIHZpZXdzLiBCdXQgYSBnZW50bGVyIGV4cGVyaWVuY2Ugb2Z0ZW4gYmVnaW5zIGJ5IGNob29zaW5nIGZld2VyIHBsYWNlcyBhbmQgZ2l2aW5nIGVhY2ggb25lIGVub3VnaCB0aW1lLicsJ1dhbGsgYSBzdHJldGNoIG9mIHRoZSBvbGQgcGF0aCBlYXJseSwgdGFrZSBhIGJvYXQgd2hlbiB0aGUgc2VhIGlzIGNhbG0gYW5kIG1ha2UgYSByZXNlcnZhdGlvbiBhdCBhIHNtYWxsIGZhbWlseS1ydW4gdGFibGUuIFRoZSBzcGFjZXMgYmV0d2VlbiB0aG9zZSBtb21lbnRzIG1hdHRlciB0b28uJywnSW4gdGhlIHF1aWV0ZXIgc2hvdWxkZXIgbW9udGhzLCB0aGUgY29hc3QgY2FuIGZlZWwgbW9yZSBsaWtlIGEgY29sbGVjdGlvbiBvZiB2aWxsYWdlcyB0aGFuIGEgY2hlY2tsaXN0IG9mIHZpZXdwb2ludHMuJ10gfSxcbiAgeyBzbHVnOid3aGF0LXRvLWNhcnJ5LWludG8tdGhlLWF0bGFzJywgdGl0bGU6J1doYXQgdG8gY2FycnkgaW50byB0aGUgQXRsYXMnLCBjYXRlZ29yeTonRmllbGQgbm90ZXMnLCBpbWFnZTpwaG90bygncGhvdG8tMTQ2NDgyMjc1OTAyMy1mZWQ2MjJmZjJjM2InKSwgYXV0aG9yOidBdGVsaWVyIFZveWFnZSBKb3VybmFsJywgZGF0ZTonRGVjZW1iZXIgNiwgMjAyNScsIHB1Ymxpc2hlZEF0OicyMDI1LTEyLTA2JywgcmVhZFRpbWU6NCwgZGVzdGluYXRpb25TbHVnOid0aGUtYXRsYXMtbW91bnRhaW5zJywgZXhjZXJwdDonQSBwcmFjdGljYWwgbm90ZSBvbiBsYXllcnMsIGxvY2FsIGd1aWRhbmNlIGFuZCB0cmF2ZWxsaW5nIHdpdGggY2FyZSBpbiB0aGUgbW91bnRhaW5zLicsIGJvZHk6WydNb3VudGFpbiBkYXlzIGFyZSBlYXNpZXIgd2hlbiB5b3VyIGJhZyBpcyBzaW1wbGU6IHdhdGVyLCBzdW4gcHJvdGVjdGlvbiwgYSB3YXJtIGxheWVyIGFuZCByb29tIGZvciB0aGUgd2VhdGhlciB0byBjaGFuZ2UuIEEgbG9jYWwgZ3VpZGUgY2FuIGhlbHAgeW91IGNob29zZSB0aGUgcmlnaHQgcm91dGUgZm9yIHRoZSBkYXkuJywnU3RheSBpbiBzbWFsbCBndWVzdGhvdXNlcyB3aGVyZSB5b3UgY2FuIGxlYXJuIGFib3V0IGxvY2FsIGN1c3RvbXMgZnJvbSB5b3VyIGhvc3RzLiBBc2sgYmVmb3JlIHBob3RvZ3JhcGhpbmcgcGVvcGxlIGFuZCBmb2xsb3cgYWR2aWNlIGFyb3VuZCB2aWxsYWdlIHBhdGhzIGFuZCBwcml2YXRlIGxhbmQuJywnQSBsaXR0bGUgcHJlcGFyYXRpb24gY2FuIGhlbHAgeW91IHBheSBtb3JlIGF0dGVudGlvbiB0byB0aGUgbGFuZHNjYXBlIG9uY2UgeW91IGFyZSB0aGVyZS4nXSB9LFxuXVxuIl19

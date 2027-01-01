@@ -1,0 +1,1197 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/LoginPage.jsx");const useState = __vite__cjsImport0_react["useState"];const _jsxDEV = __vite__cjsImport4_react_jsxDevRuntime["jsxDEV"]; const _Fragment = __vite__cjsImport4_react_jsxDevRuntime["Fragment"];import __vite__cjsImport0_react from "/node_modules/.vite/deps/react.js?v=abfa6b7e";
+import { Link, useLocation } from "/node_modules/.vite/deps/react-router-dom.js?v=abfa6b7e";
+import { ArrowLeft, ArrowRight, Eye, EyeOff } from "/node_modules/.vite/deps/lucide-react.js?v=abfa6b7e";
+import { loginCustomer, requestPasswordReset } from "/src/authService.js";
+var _jsxFileName = "C:/Users/Lenovo Yoga/Downloads/Travel_Agency Website/Travel_Agency_Website_Demo/frontend/src/LoginPage.jsx";
+import __vite__cjsImport4_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=abfa6b7e";
+var _s = $RefreshSig$(), _s2 = $RefreshSig$(), _s3 = $RefreshSig$();
+const photo = "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1800&q=88";
+const validEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+function AuthVisual({ recovery = false }) {
+	return /* @__PURE__ */ _jsxDEV("section", {
+		className: "auth-visual",
+		"aria-label": "Travel photograph of a coast at dusk",
+		children: [
+			/* @__PURE__ */ _jsxDEV("img", {
+				src: photo,
+				alt: "A quiet Mediterranean coast at dusk",
+				fetchPriority: "high"
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 10,
+				columnNumber: 93
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", { className: "auth-visual-shade" }, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 10,
+				columnNumber: 174
+			}, this),
+			/* @__PURE__ */ _jsxDEV(Link, {
+				className: "auth-brand",
+				to: "/",
+				"aria-label": "Atelier Voyage home",
+				children: [/* @__PURE__ */ _jsxDEV("i", { children: "A" }, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 10,
+					columnNumber: 279
+				}, this), /* @__PURE__ */ _jsxDEV("span", { children: [
+					"ATELIER",
+					/* @__PURE__ */ _jsxDEV("br", {}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 10,
+						columnNumber: 300
+					}, this),
+					"VOYAGE"
+				] }, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 10,
+					columnNumber: 287
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 10,
+				columnNumber: 210
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "auth-photo-caption",
+				children: [
+					/* @__PURE__ */ _jsxDEV("span", {
+						className: "eyebrow light",
+						children: "A DIFFERENT WAY TO SEE THE WORLD"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 10,
+						columnNumber: 361
+					}, this),
+					/* @__PURE__ */ _jsxDEV("h2", { children: recovery ? /* @__PURE__ */ _jsxDEV(_Fragment, { children: [
+						"Your next chapter",
+						/* @__PURE__ */ _jsxDEV("br", {}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 10,
+							columnNumber: 467
+						}, this),
+						/* @__PURE__ */ _jsxDEV("em", { children: "is still out there." }, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 10,
+							columnNumber: 472
+						}, this)
+					] }, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 10,
+						columnNumber: 448
+					}, this) : /* @__PURE__ */ _jsxDEV(_Fragment, { children: [
+						"Find your",
+						/* @__PURE__ */ _jsxDEV("br", {}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 10,
+							columnNumber: 517
+						}, this),
+						/* @__PURE__ */ _jsxDEV("em", { children: "elsewhere." }, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 10,
+							columnNumber: 522
+						}, this)
+					] }, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 10,
+						columnNumber: 506
+					}, this) }, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 10,
+						columnNumber: 432
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", { children: "Thoughtful journeys, shaped around the way you want to travel." }, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 10,
+						columnNumber: 550
+					}, this)
+				]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 10,
+				columnNumber: 325
+			}, this),
+			/* @__PURE__ */ _jsxDEV("span", {
+				className: "auth-photo-credit",
+				children: "THE AEGEAN · A PLACE TO BEGIN"
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 10,
+				columnNumber: 625
+			}, this)
+		]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 10,
+		columnNumber: 10
+	}, this);
+}
+_c = AuthVisual;
+export default function LoginPage() {
+	_s();
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [remember, setRemember] = useState(false);
+	const [showPassword, setShowPassword] = useState(false);
+	const [attempted, setAttempted] = useState(false);
+	const [loading, setLoading] = useState(false);
+	const [error, setError] = useState("");
+	const emailError = !email.trim() ? "Enter your email address." : !validEmail(email) ? "Enter a valid email address." : "";
+	const passwordError = !password ? "Enter your password." : "";
+	const submit = async (event) => {
+		event.preventDefault();
+		setAttempted(true);
+		setError("");
+		if (emailError || passwordError) return;
+		setLoading(true);
+		try {
+			await loginCustomer({
+				email: email.trim(),
+				password,
+				rememberMe: remember
+			});
+		} catch (serviceError) {
+			setError(serviceError.message || "Sign-in is temporarily unavailable.");
+		} finally {
+			setLoading(false);
+		}
+	};
+	return /* @__PURE__ */ _jsxDEV("main", {
+		className: "auth-page",
+		children: [/* @__PURE__ */ _jsxDEV(AuthVisual, {}, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 31,
+			columnNumber: 38
+		}, this), /* @__PURE__ */ _jsxDEV("section", {
+			className: "auth-form-side",
+			children: [/* @__PURE__ */ _jsxDEV(Link, {
+				to: "/",
+				className: "auth-back",
+				children: [/* @__PURE__ */ _jsxDEV(ArrowLeft, { size: 15 }, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 31,
+					columnNumber: 122
+				}, this), " BACK TO ATELIER VOYAGE"]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 31,
+				columnNumber: 87
+			}, this), /* @__PURE__ */ _jsxDEV("div", {
+				className: "auth-form-wrap login-wrap",
+				children: [
+					/* @__PURE__ */ _jsxDEV("span", {
+						className: "eyebrow",
+						children: "ATELIER VOYAGE · YOUR TRAVEL DESK"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 31,
+						columnNumber: 217
+					}, this),
+					/* @__PURE__ */ _jsxDEV("h1", { children: ["Welcome ", /* @__PURE__ */ _jsxDEV("em", { children: "back." }, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 31,
+						columnNumber: 295
+					}, this)] }, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 31,
+						columnNumber: 283
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						className: "auth-intro",
+						children: "Sign in to find your saved journeys and travel details."
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 31,
+						columnNumber: 314
+					}, this),
+					/* @__PURE__ */ _jsxDEV("form", {
+						className: "auth-form login-form",
+						onSubmit: submit,
+						noValidate: true,
+						children: [
+							/* @__PURE__ */ _jsxDEV("label", {
+								className: `auth-field auth-full-field ${attempted && emailError ? "has-error" : ""}`,
+								children: [
+									/* @__PURE__ */ _jsxDEV("span", { children: "EMAIL ADDRESS" }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 32,
+										columnNumber: 99
+									}, this),
+									/* @__PURE__ */ _jsxDEV("input", {
+										type: "email",
+										autoComplete: "email",
+										placeholder: "you@example.com",
+										value: email,
+										onChange: (event) => {
+											setEmail(event.target.value);
+											setError("");
+										},
+										"aria-invalid": Boolean(attempted && emailError),
+										"aria-describedby": "login-email-error"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 32,
+										columnNumber: 125
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "auth-error",
+										id: "login-email-error",
+										"aria-live": "polite",
+										children: attempted ? emailError : ""
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 32,
+										columnNumber: 363
+									}, this)
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 32,
+								columnNumber: 5
+							}, this),
+							/* @__PURE__ */ _jsxDEV("label", {
+								className: `auth-field auth-secret auth-full-field ${attempted && passwordError ? "has-error" : ""}`,
+								children: [
+									/* @__PURE__ */ _jsxDEV("span", { children: "PASSWORD" }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 33,
+										columnNumber: 114
+									}, this),
+									/* @__PURE__ */ _jsxDEV("div", {
+										className: "auth-secret-control",
+										children: [/* @__PURE__ */ _jsxDEV("input", {
+											type: showPassword ? "text" : "password",
+											autoComplete: "current-password",
+											value: password,
+											onChange: (event) => {
+												setPassword(event.target.value);
+												setError("");
+											},
+											"aria-invalid": Boolean(attempted && passwordError),
+											"aria-describedby": "login-password-error"
+										}, void 0, false, {
+											fileName: _jsxFileName,
+											lineNumber: 33,
+											columnNumber: 172
+										}, this), /* @__PURE__ */ _jsxDEV("button", {
+											type: "button",
+											onClick: () => setShowPassword((value) => !value),
+											"aria-label": `${showPassword ? "Hide" : "Show"} password`,
+											"aria-pressed": showPassword,
+											children: showPassword ? /* @__PURE__ */ _jsxDEV(EyeOff, { size: 16 }, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 33,
+												columnNumber: 605
+											}, this) : /* @__PURE__ */ _jsxDEV(Eye, { size: 16 }, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 33,
+												columnNumber: 627
+											}, this)
+										}, void 0, false, {
+											fileName: _jsxFileName,
+											lineNumber: 33,
+											columnNumber: 432
+										}, this)]
+									}, void 0, true, {
+										fileName: _jsxFileName,
+										lineNumber: 33,
+										columnNumber: 135
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "auth-error",
+										id: "login-password-error",
+										"aria-live": "polite",
+										children: attempted ? passwordError : ""
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 33,
+										columnNumber: 659
+									}, this)
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 33,
+								columnNumber: 5
+							}, this),
+							/* @__PURE__ */ _jsxDEV("div", {
+								className: "login-options",
+								children: [/* @__PURE__ */ _jsxDEV("label", {
+									className: "remember-control",
+									children: [/* @__PURE__ */ _jsxDEV("input", {
+										type: "checkbox",
+										checked: remember,
+										onChange: (event) => setRemember(event.target.checked)
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 34,
+										columnNumber: 72
+									}, this), /* @__PURE__ */ _jsxDEV("span", { children: "Remember me" }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 34,
+										columnNumber: 169
+									}, this)]
+								}, void 0, true, {
+									fileName: _jsxFileName,
+									lineNumber: 34,
+									columnNumber: 36
+								}, this), /* @__PURE__ */ _jsxDEV(Link, {
+									to: "/forgot-password",
+									children: "Forgot password?"
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 34,
+									columnNumber: 201
+								}, this)]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 34,
+								columnNumber: 5
+							}, this),
+							/* @__PURE__ */ _jsxDEV("button", {
+								className: "auth-submit",
+								type: "submit",
+								disabled: loading,
+								children: loading ? /* @__PURE__ */ _jsxDEV(_Fragment, { children: [/* @__PURE__ */ _jsxDEV("span", {
+									className: "auth-spinner",
+									"aria-hidden": "true"
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 35,
+									columnNumber: 83
+								}, this), " SIGNING IN…"] }, void 0, true, {
+									fileName: _jsxFileName,
+									lineNumber: 35,
+									columnNumber: 81
+								}, this) : /* @__PURE__ */ _jsxDEV(_Fragment, { children: ["LOG IN ", /* @__PURE__ */ _jsxDEV(ArrowRight, { size: 16 }, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 35,
+									columnNumber: 161
+								}, this)] }, void 0, true, {
+									fileName: _jsxFileName,
+									lineNumber: 35,
+									columnNumber: 152
+								}, this)
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 35,
+								columnNumber: 5
+							}, this),
+							error && /* @__PURE__ */ _jsxDEV("p", {
+								className: "auth-server-error",
+								role: "alert",
+								children: error
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 36,
+								columnNumber: 15
+							}, this)
+						]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 31,
+						columnNumber: 399
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						className: "auth-switch",
+						children: ["New to Atelier Voyage? ", /* @__PURE__ */ _jsxDEV(Link, {
+							to: "/register",
+							children: "Create an account"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 37,
+							columnNumber: 60
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 37,
+						columnNumber: 10
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						className: "auth-privacy",
+						children: "Your password is not stored or transmitted. Secure sign-in will connect to the authentication service when the backend is ready."
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 37,
+						columnNumber: 109
+					}, this)
+				]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 31,
+				columnNumber: 174
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 31,
+			columnNumber: 51
+		}, this)]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 31,
+		columnNumber: 10
+	}, this);
+}
+_s(LoginPage, "VbNjI3uVOekCa2tWbdIFa2cV4Rg=");
+_c2 = LoginPage;
+export function PasswordRecoveryPage() {
+	_s2();
+	const [email, setEmail] = useState("");
+	const [attempted, setAttempted] = useState(false);
+	const [loading, setLoading] = useState(false);
+	const [requested, setRequested] = useState(false);
+	const emailError = !email.trim() ? "Enter your email address." : !validEmail(email) ? "Enter a valid email address." : "";
+	const submit = async (event) => {
+		event.preventDefault();
+		setAttempted(true);
+		if (emailError) return;
+		setLoading(true);
+		try {
+			await requestPasswordReset({ email: email.trim() });
+			setRequested(true);
+		} finally {
+			setLoading(false);
+		}
+	};
+	return /* @__PURE__ */ _jsxDEV("main", {
+		className: "auth-page",
+		children: [/* @__PURE__ */ _jsxDEV(AuthVisual, { recovery: true }, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 53,
+			columnNumber: 38
+		}, this), /* @__PURE__ */ _jsxDEV("section", {
+			className: "auth-form-side",
+			children: [/* @__PURE__ */ _jsxDEV(Link, {
+				to: "/login",
+				className: "auth-back",
+				children: [/* @__PURE__ */ _jsxDEV(ArrowLeft, { size: 15 }, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 53,
+					columnNumber: 136
+				}, this), " BACK TO LOG IN"]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 53,
+				columnNumber: 96
+			}, this), /* @__PURE__ */ _jsxDEV("div", {
+				className: "auth-form-wrap login-wrap",
+				children: [/* @__PURE__ */ _jsxDEV("span", {
+					className: "eyebrow",
+					children: "ATELIER VOYAGE · ACCOUNT ACCESS"
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 53,
+					columnNumber: 223
+				}, this), requested ? /* @__PURE__ */ _jsxDEV("div", {
+					className: "recovery-confirmation",
+					role: "status",
+					children: [
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "recovery-confirm-mark",
+							children: "✓"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 353
+						}, this),
+						/* @__PURE__ */ _jsxDEV("h1", { children: ["Request ", /* @__PURE__ */ _jsxDEV("em", { children: "noted." }, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 413
+						}, this)] }, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 401
+						}, this),
+						/* @__PURE__ */ _jsxDEV("p", { children: [
+							"We’ve recorded a recovery request for ",
+							/* @__PURE__ */ _jsxDEV("strong", { children: email }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 53,
+								columnNumber: 474
+							}, this),
+							"."
+						] }, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 433
+						}, this),
+						/* @__PURE__ */ _jsxDEV("p", {
+							className: "recovery-service-note",
+							children: "Email instructions have not been sent because account recovery delivery is not connected yet. When the service is ready, this step will send a secure, time-limited link."
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 503
+						}, this),
+						/* @__PURE__ */ _jsxDEV(Link, {
+							className: "auth-submit recovery-continue",
+							to: "/reset-password",
+							state: { email },
+							children: ["CONTINUE TO RESET FORM ", /* @__PURE__ */ _jsxDEV(ArrowRight, { size: 16 }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 53,
+								columnNumber: 823
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 713
+						}, this),
+						/* @__PURE__ */ _jsxDEV("p", {
+							className: "auth-switch",
+							children: ["Want to return? ", /* @__PURE__ */ _jsxDEV(Link, {
+								to: "/login",
+								children: "Back to log in"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 53,
+								columnNumber: 896
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 853
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 53,
+					columnNumber: 300
+				}, this) : /* @__PURE__ */ _jsxDEV(_Fragment, { children: [
+					/* @__PURE__ */ _jsxDEV("h1", { children: ["Find your way ", /* @__PURE__ */ _jsxDEV("em", { children: "back." }, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 53,
+						columnNumber: 968
+					}, this)] }, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 53,
+						columnNumber: 950
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						className: "auth-intro",
+						children: "Enter the email address linked to your account and we’ll help you regain access."
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 53,
+						columnNumber: 987
+					}, this),
+					/* @__PURE__ */ _jsxDEV("form", {
+						className: "auth-form login-form",
+						onSubmit: submit,
+						noValidate: true,
+						children: [/* @__PURE__ */ _jsxDEV("label", {
+							className: `auth-field auth-full-field ${attempted && emailError ? "has-error" : ""}`,
+							children: [
+								/* @__PURE__ */ _jsxDEV("span", { children: "EMAIL ADDRESS" }, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 53,
+									columnNumber: 1259
+								}, this),
+								/* @__PURE__ */ _jsxDEV("input", {
+									type: "email",
+									autoComplete: "email",
+									placeholder: "you@example.com",
+									value: email,
+									onChange: (event) => setEmail(event.target.value),
+									"aria-invalid": Boolean(attempted && emailError),
+									"aria-describedby": "recovery-email-error"
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 53,
+									columnNumber: 1285
+								}, this),
+								/* @__PURE__ */ _jsxDEV("span", {
+									className: "auth-error",
+									id: "recovery-email-error",
+									"aria-live": "polite",
+									children: attempted ? emailError : ""
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 53,
+									columnNumber: 1508
+								}, this)
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 1165
+						}, this), /* @__PURE__ */ _jsxDEV("button", {
+							className: "auth-submit",
+							type: "submit",
+							disabled: loading,
+							children: loading ? /* @__PURE__ */ _jsxDEV(_Fragment, { children: [/* @__PURE__ */ _jsxDEV("span", {
+								className: "auth-spinner",
+								"aria-hidden": "true"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 53,
+								columnNumber: 1704
+							}, this), " PREPARING REQUEST…"] }, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 53,
+								columnNumber: 1702
+							}, this) : /* @__PURE__ */ _jsxDEV(_Fragment, { children: ["REQUEST RESET INSTRUCTIONS ", /* @__PURE__ */ _jsxDEV(ArrowRight, { size: 16 }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 53,
+								columnNumber: 1809
+							}, this)] }, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 53,
+								columnNumber: 1780
+							}, this)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 1626
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 53,
+						columnNumber: 1097
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						className: "auth-switch",
+						children: ["Remembered your password? ", /* @__PURE__ */ _jsxDEV(Link, {
+							to: "/login",
+							children: "Log in"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 53,
+							columnNumber: 1905
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 53,
+						columnNumber: 1852
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						className: "auth-privacy",
+						children: "We’ll only use this address to prepare an account recovery request."
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 53,
+						columnNumber: 1940
+					}, this)
+				] }, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 53,
+					columnNumber: 948
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 53,
+				columnNumber: 180
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 53,
+			columnNumber: 60
+		}, this)]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 53,
+		columnNumber: 10
+	}, this);
+}
+_s2(PasswordRecoveryPage, "Dop0GW23zxmWelKJQiCXu8t8QXE=");
+_c3 = PasswordRecoveryPage;
+export function ResetPasswordPage() {
+	_s3();
+	const location = useLocation();
+	const [email, setEmail] = useState(location.state?.email || "");
+	const [password, setPassword] = useState("");
+	const [confirm, setConfirm] = useState("");
+	const [showPassword, setShowPassword] = useState(false);
+	const [showConfirm, setShowConfirm] = useState(false);
+	const [attempted, setAttempted] = useState(false);
+	const [loading, setLoading] = useState(false);
+	const [complete, setComplete] = useState(false);
+	const emailError = !email.trim() ? "Enter your account email." : !validEmail(email) ? "Enter a valid email address." : "";
+	const strengthChecks = [
+		password.length >= 8,
+		/[a-z]/.test(password) && /[A-Z]/.test(password),
+		/\d/.test(password),
+		/[^A-Za-z0-9]/.test(password)
+	];
+	const strength = strengthChecks.filter(Boolean).length;
+	const passwordError = !password ? "Enter a new password." : password.length < 8 ? "Use at least 8 characters." : "";
+	const confirmError = !confirm ? "Confirm your new password." : confirm !== password ? "Passwords do not match." : "";
+	const submit = async (event) => {
+		event.preventDefault();
+		setAttempted(true);
+		if (emailError || passwordError || confirmError) return;
+		setLoading(true);
+		await new Promise((resolve) => window.setTimeout(resolve, 350));
+		setLoading(false);
+		setComplete(true);
+	};
+	return /* @__PURE__ */ _jsxDEV("main", {
+		className: "auth-page",
+		children: [/* @__PURE__ */ _jsxDEV(AuthVisual, { recovery: true }, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 78,
+			columnNumber: 38
+		}, this), /* @__PURE__ */ _jsxDEV("section", {
+			className: "auth-form-side",
+			children: [/* @__PURE__ */ _jsxDEV(Link, {
+				to: "/forgot-password",
+				className: "auth-back",
+				children: [/* @__PURE__ */ _jsxDEV(ArrowLeft, { size: 15 }, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 78,
+					columnNumber: 146
+				}, this), " BACK TO RECOVERY"]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 78,
+				columnNumber: 96
+			}, this), /* @__PURE__ */ _jsxDEV("div", {
+				className: "auth-form-wrap login-wrap",
+				children: [/* @__PURE__ */ _jsxDEV("span", {
+					className: "eyebrow",
+					children: "ATELIER VOYAGE · SECURE ACCOUNT ACCESS"
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 78,
+					columnNumber: 235
+				}, this), complete ? /* @__PURE__ */ _jsxDEV("div", {
+					className: "recovery-confirmation",
+					role: "status",
+					children: [
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "recovery-confirm-mark",
+							children: "✓"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 78,
+							columnNumber: 371
+						}, this),
+						/* @__PURE__ */ _jsxDEV("h1", { children: ["Details ", /* @__PURE__ */ _jsxDEV("em", { children: "ready." }, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 78,
+							columnNumber: 431
+						}, this)] }, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 78,
+							columnNumber: 419
+						}, this),
+						/* @__PURE__ */ _jsxDEV("p", { children: [
+							"Your new password passed the checks for ",
+							/* @__PURE__ */ _jsxDEV("strong", { children: email }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 78,
+								columnNumber: 494
+							}, this),
+							"."
+						] }, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 78,
+							columnNumber: 451
+						}, this),
+						/* @__PURE__ */ _jsxDEV("p", {
+							className: "recovery-service-note",
+							children: "Your password has not been changed. The secure reset service is not connected yet, so this is a local form success state only."
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 78,
+							columnNumber: 523
+						}, this),
+						/* @__PURE__ */ _jsxDEV(Link, {
+							className: "auth-submit recovery-continue",
+							to: "/login",
+							children: ["RETURN TO LOG IN ", /* @__PURE__ */ _jsxDEV(ArrowRight, { size: 16 }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 78,
+								columnNumber: 767
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 78,
+							columnNumber: 690
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 78,
+					columnNumber: 318
+				}, this) : /* @__PURE__ */ _jsxDEV(_Fragment, { children: [
+					/* @__PURE__ */ _jsxDEV("h1", { children: ["Choose a new ", /* @__PURE__ */ _jsxDEV("em", { children: "password." }, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 78,
+						columnNumber: 825
+					}, this)] }, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 78,
+						columnNumber: 808
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						className: "auth-intro",
+						children: "Set a new password for your account. Use a mix of characters that only you know."
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 78,
+						columnNumber: 848
+					}, this),
+					/* @__PURE__ */ _jsxDEV("form", {
+						className: "auth-form login-form",
+						onSubmit: submit,
+						noValidate: true,
+						children: [
+							/* @__PURE__ */ _jsxDEV("label", {
+								className: `auth-field auth-full-field ${attempted && emailError ? "has-error" : ""}`,
+								children: [
+									/* @__PURE__ */ _jsxDEV("span", { children: "ACCOUNT EMAIL" }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 79,
+										columnNumber: 99
+									}, this),
+									/* @__PURE__ */ _jsxDEV("input", {
+										type: "email",
+										autoComplete: "email",
+										value: email,
+										onChange: (event) => setEmail(event.target.value),
+										"aria-invalid": Boolean(attempted && emailError),
+										"aria-describedby": "reset-email-error"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 79,
+										columnNumber: 125
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "auth-error",
+										id: "reset-email-error",
+										"aria-live": "polite",
+										children: attempted ? emailError : ""
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 79,
+										columnNumber: 315
+									}, this)
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 79,
+								columnNumber: 5
+							}, this),
+							/* @__PURE__ */ _jsxDEV("label", {
+								className: `auth-field auth-secret auth-full-field ${attempted && passwordError ? "has-error" : ""}`,
+								children: [
+									/* @__PURE__ */ _jsxDEV("span", { children: "NEW PASSWORD" }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 80,
+										columnNumber: 114
+									}, this),
+									/* @__PURE__ */ _jsxDEV("div", {
+										className: "auth-secret-control",
+										children: [/* @__PURE__ */ _jsxDEV("input", {
+											type: showPassword ? "text" : "password",
+											autoComplete: "new-password",
+											value: password,
+											onChange: (event) => setPassword(event.target.value),
+											"aria-invalid": Boolean(attempted && passwordError),
+											"aria-describedby": "reset-password-error"
+										}, void 0, false, {
+											fileName: _jsxFileName,
+											lineNumber: 80,
+											columnNumber: 176
+										}, this), /* @__PURE__ */ _jsxDEV("button", {
+											type: "button",
+											onClick: () => setShowPassword((value) => !value),
+											"aria-label": `${showPassword ? "Hide" : "Show"} new password`,
+											"aria-pressed": showPassword,
+											children: showPassword ? /* @__PURE__ */ _jsxDEV(EyeOff, { size: 16 }, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 80,
+												columnNumber: 591
+											}, this) : /* @__PURE__ */ _jsxDEV(Eye, { size: 16 }, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 80,
+												columnNumber: 613
+											}, this)
+										}, void 0, false, {
+											fileName: _jsxFileName,
+											lineNumber: 80,
+											columnNumber: 414
+										}, this)]
+									}, void 0, true, {
+										fileName: _jsxFileName,
+										lineNumber: 80,
+										columnNumber: 139
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "auth-error",
+										id: "reset-password-error",
+										"aria-live": "polite",
+										children: attempted ? passwordError : ""
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 80,
+										columnNumber: 645
+									}, this)
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 80,
+								columnNumber: 5
+							}, this),
+							/* @__PURE__ */ _jsxDEV("div", {
+								className: "password-strength",
+								"aria-live": "polite",
+								children: [
+									/* @__PURE__ */ _jsxDEV("div", {
+										className: "password-strength-top",
+										children: [/* @__PURE__ */ _jsxDEV("span", { children: "PASSWORD STRENGTH" }, void 0, false, {
+											fileName: _jsxFileName,
+											lineNumber: 81,
+											columnNumber: 98
+										}, this), /* @__PURE__ */ _jsxDEV("b", { children: password ? [
+											"Very weak",
+											"Weak",
+											"Fair",
+											"Good",
+											"Strong"
+										][strength] : "Not entered" }, void 0, false, {
+											fileName: _jsxFileName,
+											lineNumber: 81,
+											columnNumber: 128
+										}, this)]
+									}, void 0, true, {
+										fileName: _jsxFileName,
+										lineNumber: 81,
+										columnNumber: 59
+									}, this),
+									/* @__PURE__ */ _jsxDEV("div", {
+										className: "password-strength-meter",
+										"data-strength": strength,
+										children: [
+											/* @__PURE__ */ _jsxDEV("i", {}, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 81,
+												columnNumber: 293
+											}, this),
+											/* @__PURE__ */ _jsxDEV("i", {}, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 81,
+												columnNumber: 297
+											}, this),
+											/* @__PURE__ */ _jsxDEV("i", {}, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 81,
+												columnNumber: 301
+											}, this),
+											/* @__PURE__ */ _jsxDEV("i", {}, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 81,
+												columnNumber: 305
+											}, this)
+										]
+									}, void 0, true, {
+										fileName: _jsxFileName,
+										lineNumber: 81,
+										columnNumber: 227
+									}, this),
+									/* @__PURE__ */ _jsxDEV("div", {
+										className: "password-rules",
+										children: [
+											/* @__PURE__ */ _jsxDEV("span", {
+												className: strengthChecks[0] ? "met" : "",
+												children: "8+ characters"
+											}, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 81,
+												columnNumber: 347
+											}, this),
+											/* @__PURE__ */ _jsxDEV("span", {
+												className: strengthChecks[1] ? "met" : "",
+												children: "Upper & lowercase"
+											}, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 81,
+												columnNumber: 416
+											}, this),
+											/* @__PURE__ */ _jsxDEV("span", {
+												className: strengthChecks[2] ? "met" : "",
+												children: "A number"
+											}, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 81,
+												columnNumber: 489
+											}, this),
+											/* @__PURE__ */ _jsxDEV("span", {
+												className: strengthChecks[3] ? "met" : "",
+												children: "A symbol"
+											}, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 81,
+												columnNumber: 553
+											}, this)
+										]
+									}, void 0, true, {
+										fileName: _jsxFileName,
+										lineNumber: 81,
+										columnNumber: 315
+									}, this)
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 81,
+								columnNumber: 5
+							}, this),
+							/* @__PURE__ */ _jsxDEV("label", {
+								className: `auth-field auth-secret auth-full-field ${attempted && confirmError ? "has-error" : ""}`,
+								children: [
+									/* @__PURE__ */ _jsxDEV("span", { children: "CONFIRM NEW PASSWORD" }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 82,
+										columnNumber: 113
+									}, this),
+									/* @__PURE__ */ _jsxDEV("div", {
+										className: "auth-secret-control",
+										children: [/* @__PURE__ */ _jsxDEV("input", {
+											type: showConfirm ? "text" : "password",
+											autoComplete: "new-password",
+											value: confirm,
+											onChange: (event) => setConfirm(event.target.value),
+											"aria-invalid": Boolean(attempted && confirmError),
+											"aria-describedby": "reset-confirm-error"
+										}, void 0, false, {
+											fileName: _jsxFileName,
+											lineNumber: 82,
+											columnNumber: 183
+										}, this), /* @__PURE__ */ _jsxDEV("button", {
+											type: "button",
+											onClick: () => setShowConfirm((value) => !value),
+											"aria-label": `${showConfirm ? "Hide" : "Show"} password confirmation`,
+											"aria-pressed": showConfirm,
+											children: showConfirm ? /* @__PURE__ */ _jsxDEV(EyeOff, { size: 16 }, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 82,
+												columnNumber: 598
+											}, this) : /* @__PURE__ */ _jsxDEV(Eye, { size: 16 }, void 0, false, {
+												fileName: _jsxFileName,
+												lineNumber: 82,
+												columnNumber: 620
+											}, this)
+										}, void 0, false, {
+											fileName: _jsxFileName,
+											lineNumber: 82,
+											columnNumber: 416
+										}, this)]
+									}, void 0, true, {
+										fileName: _jsxFileName,
+										lineNumber: 82,
+										columnNumber: 146
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "auth-error",
+										id: "reset-confirm-error",
+										"aria-live": "polite",
+										children: attempted ? confirmError : ""
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 82,
+										columnNumber: 652
+									}, this)
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 82,
+								columnNumber: 5
+							}, this),
+							/* @__PURE__ */ _jsxDEV("button", {
+								className: "auth-submit",
+								type: "submit",
+								disabled: loading,
+								children: loading ? /* @__PURE__ */ _jsxDEV(_Fragment, { children: [/* @__PURE__ */ _jsxDEV("span", {
+									className: "auth-spinner",
+									"aria-hidden": "true"
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 83,
+									columnNumber: 83
+								}, this), " CHECKING PASSWORD…"] }, void 0, true, {
+									fileName: _jsxFileName,
+									lineNumber: 83,
+									columnNumber: 81
+								}, this) : /* @__PURE__ */ _jsxDEV(_Fragment, { children: ["RESET PASSWORD ", /* @__PURE__ */ _jsxDEV(ArrowRight, { size: 16 }, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 83,
+									columnNumber: 176
+								}, this)] }, void 0, true, {
+									fileName: _jsxFileName,
+									lineNumber: 83,
+									columnNumber: 159
+								}, this)
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 83,
+								columnNumber: 5
+							}, this)
+						]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 78,
+						columnNumber: 958
+					}, this),
+					/* @__PURE__ */ _jsxDEV("p", {
+						className: "auth-privacy",
+						children: "A secure reset token and backend confirmation will be required before an account password can actually change."
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 84,
+						columnNumber: 10
+					}, this)
+				] }, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 78,
+					columnNumber: 806
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 78,
+				columnNumber: 192
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 78,
+			columnNumber: 60
+		}, this)]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 78,
+		columnNumber: 10
+	}, this);
+}
+_s3(ResetPasswordPage, "c2dPJzPkF4V1aE5irKh6WE2uplU=", false, function() {
+	return [useLocation];
+});
+_c4 = ResetPasswordPage;
+var _c, _c2, _c3, _c4;
+$RefreshReg$(_c, "AuthVisual");
+$RefreshReg$(_c2, "LoginPage");
+$RefreshReg$(_c3, "PasswordRecoveryPage");
+$RefreshReg$(_c4, "ResetPasswordPage");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/src/LoginPage.jsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("C:/Users/Lenovo Yoga/Downloads/Travel_Agency Website/Travel_Agency_Website_Demo/frontend/src/LoginPage.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("C:/Users/Lenovo Yoga/Downloads/Travel_Agency Website/Travel_Agency_Website_Demo/frontend/src/LoginPage.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "C:/Users/Lenovo Yoga/Downloads/Travel_Agency Website/Travel_Agency_Website_Demo/frontend/src/LoginPage.jsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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QWlIO0FBQUE7QUFBQTtBQUFBO0FBQUE7SUFBRztBQUFBO0FBQUE7QUFBQTtZQUFPO0FBQUE7QUFBQTtBQUFBO0FBQUE7V0FBVTtBQUFBO0FBQUE7QUFBQTtBQUFBO1VBQU87QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQ2pMO0FBN0JPO0FBQUE7QSxDQTZCUDtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQSIsIm5hbWVzIjpbXSwic291cmNlcyI6WyJMb2dpblBhZ2UuanN4Il0sInZlcnNpb24iOjMsInNvdXJjZXNDb250ZW50IjpbImltcG9ydCB7IHVzZVN0YXRlIH0gZnJvbSAncmVhY3QnXG5pbXBvcnQgeyBMaW5rLCB1c2VMb2NhdGlvbiB9IGZyb20gJ3JlYWN0LXJvdXRlci1kb20nXG5pbXBvcnQgeyBBcnJvd0xlZnQsIEFycm93UmlnaHQsIEV5ZSwgRXllT2ZmIH0gZnJvbSAnbHVjaWRlLXJlYWN0J1xuaW1wb3J0IHsgbG9naW5DdXN0b21lciwgcmVxdWVzdFBhc3N3b3JkUmVzZXQgfSBmcm9tICcuL2F1dGhTZXJ2aWNlLmpzJ1xuXG5jb25zdCBwaG90byA9ICdodHRwczovL2ltYWdlcy51bnNwbGFzaC5jb20vcGhvdG8tMTUxMDQxNDg0MjU5NC1hNjFjNjliNWFlNTc/YXV0bz1mb3JtYXQmZml0PWNyb3Amdz0xODAwJnE9ODgnXG5jb25zdCB2YWxpZEVtYWlsID0gdmFsdWUgPT4gL15bXlxcc0BdK0BbXlxcc0BdK1xcLlteXFxzQF0rJC8udGVzdCh2YWx1ZSlcblxuZnVuY3Rpb24gQXV0aFZpc3VhbCh7IHJlY292ZXJ5ID0gZmFsc2UgfSkge1xuICByZXR1cm4gPHNlY3Rpb24gY2xhc3NOYW1lPVwiYXV0aC12aXN1YWxcIiBhcmlhLWxhYmVsPVwiVHJhdmVsIHBob3RvZ3JhcGggb2YgYSBjb2FzdCBhdCBkdXNrXCI+PGltZyBzcmM9e3Bob3RvfSBhbHQ9XCJBIHF1aWV0IE1lZGl0ZXJyYW5lYW4gY29hc3QgYXQgZHVza1wiIGZldGNoUHJpb3JpdHk9XCJoaWdoXCIvPjxkaXYgY2xhc3NOYW1lPVwiYXV0aC12aXN1YWwtc2hhZGVcIi8+PExpbmsgY2xhc3NOYW1lPVwiYXV0aC1icmFuZFwiIHRvPVwiL1wiIGFyaWEtbGFiZWw9XCJBdGVsaWVyIFZveWFnZSBob21lXCI+PGk+QTwvaT48c3Bhbj5BVEVMSUVSPGJyLz5WT1lBR0U8L3NwYW4+PC9MaW5rPjxkaXYgY2xhc3NOYW1lPVwiYXV0aC1waG90by1jYXB0aW9uXCI+PHNwYW4gY2xhc3NOYW1lPVwiZXllYnJvdyBsaWdodFwiPkEgRElGRkVSRU5UIFdBWSBUTyBTRUUgVEhFIFdPUkxEPC9zcGFuPjxoMj57cmVjb3ZlcnkgPyA8PllvdXIgbmV4dCBjaGFwdGVyPGJyLz48ZW0+aXMgc3RpbGwgb3V0IHRoZXJlLjwvZW0+PC8+IDogPD5GaW5kIHlvdXI8YnIvPjxlbT5lbHNld2hlcmUuPC9lbT48Lz59PC9oMj48cD5UaG91Z2h0ZnVsIGpvdXJuZXlzLCBzaGFwZWQgYXJvdW5kIHRoZSB3YXkgeW91IHdhbnQgdG8gdHJhdmVsLjwvcD48L2Rpdj48c3BhbiBjbGFzc05hbWU9XCJhdXRoLXBob3RvLWNyZWRpdFwiPlRIRSBBRUdFQU4gwrcgQSBQTEFDRSBUTyBCRUdJTjwvc3Bhbj48L3NlY3Rpb24+XG59XG5cbmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIExvZ2luUGFnZSgpIHtcbiAgY29uc3QgW2VtYWlsLCBzZXRFbWFpbF0gPSB1c2VTdGF0ZSgnJylcbiAgY29uc3QgW3Bhc3N3b3JkLCBzZXRQYXNzd29yZF0gPSB1c2VTdGF0ZSgnJylcbiAgY29uc3QgW3JlbWVtYmVyLCBzZXRSZW1lbWJlcl0gPSB1c2VTdGF0ZShmYWxzZSlcbiAgY29uc3QgW3Nob3dQYXNzd29yZCwgc2V0U2hvd1Bhc3N3b3JkXSA9IHVzZVN0YXRlKGZhbHNlKVxuICBjb25zdCBbYXR0ZW1wdGVkLCBzZXRBdHRlbXB0ZWRdID0gdXNlU3RhdGUoZmFsc2UpXG4gIGNvbnN0IFtsb2FkaW5nLCBzZXRMb2FkaW5nXSA9IHVzZVN0YXRlKGZhbHNlKVxuICBjb25zdCBbZXJyb3IsIHNldEVycm9yXSA9IHVzZVN0YXRlKCcnKVxuICBjb25zdCBlbWFpbEVycm9yID0gIWVtYWlsLnRyaW0oKSA/ICdFbnRlciB5b3VyIGVtYWlsIGFkZHJlc3MuJyA6ICF2YWxpZEVtYWlsKGVtYWlsKSA/ICdFbnRlciBhIHZhbGlkIGVtYWlsIGFkZHJlc3MuJyA6ICcnXG4gIGNvbnN0IHBhc3N3b3JkRXJyb3IgPSAhcGFzc3dvcmQgPyAnRW50ZXIgeW91ciBwYXNzd29yZC4nIDogJydcbiAgY29uc3Qgc3VibWl0ID0gYXN5bmMgZXZlbnQgPT4ge1xuICAgIGV2ZW50LnByZXZlbnREZWZhdWx0KCk7IHNldEF0dGVtcHRlZCh0cnVlKTsgc2V0RXJyb3IoJycpXG4gICAgaWYgKGVtYWlsRXJyb3IgfHwgcGFzc3dvcmRFcnJvcikgcmV0dXJuXG4gICAgc2V0TG9hZGluZyh0cnVlKVxuICAgIHRyeSB7IGF3YWl0IGxvZ2luQ3VzdG9tZXIoeyBlbWFpbDogZW1haWwudHJpbSgpLCBwYXNzd29yZCwgcmVtZW1iZXJNZTogcmVtZW1iZXIgfSkgfVxuICAgIGNhdGNoIChzZXJ2aWNlRXJyb3IpIHsgc2V0RXJyb3Ioc2VydmljZUVycm9yLm1lc3NhZ2UgfHwgJ1NpZ24taW4gaXMgdGVtcG9yYXJpbHkgdW5hdmFpbGFibGUuJykgfVxuICAgIGZpbmFsbHkgeyBzZXRMb2FkaW5nKGZhbHNlKSB9XG4gIH1cbiAgcmV0dXJuIDxtYWluIGNsYXNzTmFtZT1cImF1dGgtcGFnZVwiPjxBdXRoVmlzdWFsLz48c2VjdGlvbiBjbGFzc05hbWU9XCJhdXRoLWZvcm0tc2lkZVwiPjxMaW5rIHRvPVwiL1wiIGNsYXNzTmFtZT1cImF1dGgtYmFja1wiPjxBcnJvd0xlZnQgc2l6ZT17MTV9Lz4gQkFDSyBUTyBBVEVMSUVSIFZPWUFHRTwvTGluaz48ZGl2IGNsYXNzTmFtZT1cImF1dGgtZm9ybS13cmFwIGxvZ2luLXdyYXBcIj48c3BhbiBjbGFzc05hbWU9XCJleWVicm93XCI+QVRFTElFUiBWT1lBR0UgwrcgWU9VUiBUUkFWRUwgREVTSzwvc3Bhbj48aDE+V2VsY29tZSA8ZW0+YmFjay48L2VtPjwvaDE+PHAgY2xhc3NOYW1lPVwiYXV0aC1pbnRyb1wiPlNpZ24gaW4gdG8gZmluZCB5b3VyIHNhdmVkIGpvdXJuZXlzIGFuZCB0cmF2ZWwgZGV0YWlscy48L3A+PGZvcm0gY2xhc3NOYW1lPVwiYXV0aC1mb3JtIGxvZ2luLWZvcm1cIiBvblN1Ym1pdD17c3VibWl0fSBub1ZhbGlkYXRlPlxuICAgIDxsYWJlbCBjbGFzc05hbWU9e2BhdXRoLWZpZWxkIGF1dGgtZnVsbC1maWVsZCAke2F0dGVtcHRlZCAmJiBlbWFpbEVycm9yID8gJ2hhcy1lcnJvcicgOiAnJ31gfT48c3Bhbj5FTUFJTCBBRERSRVNTPC9zcGFuPjxpbnB1dCB0eXBlPVwiZW1haWxcIiBhdXRvQ29tcGxldGU9XCJlbWFpbFwiIHBsYWNlaG9sZGVyPVwieW91QGV4YW1wbGUuY29tXCIgdmFsdWU9e2VtYWlsfSBvbkNoYW5nZT17ZXZlbnQgPT4geyBzZXRFbWFpbChldmVudC50YXJnZXQudmFsdWUpOyBzZXRFcnJvcignJykgfX0gYXJpYS1pbnZhbGlkPXtCb29sZWFuKGF0dGVtcHRlZCAmJiBlbWFpbEVycm9yKX0gYXJpYS1kZXNjcmliZWRieT1cImxvZ2luLWVtYWlsLWVycm9yXCIvPjxzcGFuIGNsYXNzTmFtZT1cImF1dGgtZXJyb3JcIiBpZD1cImxvZ2luLWVtYWlsLWVycm9yXCIgYXJpYS1saXZlPVwicG9saXRlXCI+e2F0dGVtcHRlZCA/IGVtYWlsRXJyb3IgOiAnJ308L3NwYW4+PC9sYWJlbD5cbiAgICA8bGFiZWwgY2xhc3NOYW1lPXtgYXV0aC1maWVsZCBhdXRoLXNlY3JldCBhdXRoLWZ1bGwtZmllbGQgJHthdHRlbXB0ZWQgJiYgcGFzc3dvcmRFcnJvciA/ICdoYXMtZXJyb3InIDogJyd9YH0+PHNwYW4+UEFTU1dPUkQ8L3NwYW4+PGRpdiBjbGFzc05hbWU9XCJhdXRoLXNlY3JldC1jb250cm9sXCI+PGlucHV0IHR5cGU9e3Nob3dQYXNzd29yZCA/ICd0ZXh0JyA6ICdwYXNzd29yZCd9IGF1dG9Db21wbGV0ZT1cImN1cnJlbnQtcGFzc3dvcmRcIiB2YWx1ZT17cGFzc3dvcmR9IG9uQ2hhbmdlPXtldmVudCA9PiB7IHNldFBhc3N3b3JkKGV2ZW50LnRhcmdldC52YWx1ZSk7IHNldEVycm9yKCcnKSB9fSBhcmlhLWludmFsaWQ9e0Jvb2xlYW4oYXR0ZW1wdGVkICYmIHBhc3N3b3JkRXJyb3IpfSBhcmlhLWRlc2NyaWJlZGJ5PVwibG9naW4tcGFzc3dvcmQtZXJyb3JcIi8+PGJ1dHRvbiB0eXBlPVwiYnV0dG9uXCIgb25DbGljaz17KCkgPT4gc2V0U2hvd1Bhc3N3b3JkKHZhbHVlID0+ICF2YWx1ZSl9IGFyaWEtbGFiZWw9e2Ake3Nob3dQYXNzd29yZCA/ICdIaWRlJyA6ICdTaG93J30gcGFzc3dvcmRgfSBhcmlhLXByZXNzZWQ9e3Nob3dQYXNzd29yZH0+e3Nob3dQYXNzd29yZCA/IDxFeWVPZmYgc2l6ZT17MTZ9Lz4gOiA8RXllIHNpemU9ezE2fS8+fTwvYnV0dG9uPjwvZGl2PjxzcGFuIGNsYXNzTmFtZT1cImF1dGgtZXJyb3JcIiBpZD1cImxvZ2luLXBhc3N3b3JkLWVycm9yXCIgYXJpYS1saXZlPVwicG9saXRlXCI+e2F0dGVtcHRlZCA/IHBhc3N3b3JkRXJyb3IgOiAnJ308L3NwYW4+PC9sYWJlbD5cbiAgICA8ZGl2IGNsYXNzTmFtZT1cImxvZ2luLW9wdGlvbnNcIj48bGFiZWwgY2xhc3NOYW1lPVwicmVtZW1iZXItY29udHJvbFwiPjxpbnB1dCB0eXBlPVwiY2hlY2tib3hcIiBjaGVja2VkPXtyZW1lbWJlcn0gb25DaGFuZ2U9e2V2ZW50ID0+IHNldFJlbWVtYmVyKGV2ZW50LnRhcmdldC5jaGVja2VkKX0vPjxzcGFuPlJlbWVtYmVyIG1lPC9zcGFuPjwvbGFiZWw+PExpbmsgdG89XCIvZm9yZ290LXBhc3N3b3JkXCI+Rm9yZ290IHBhc3N3b3JkPzwvTGluaz48L2Rpdj5cbiAgICA8YnV0dG9uIGNsYXNzTmFtZT1cImF1dGgtc3VibWl0XCIgdHlwZT1cInN1Ym1pdFwiIGRpc2FibGVkPXtsb2FkaW5nfT57bG9hZGluZyA/IDw+PHNwYW4gY2xhc3NOYW1lPVwiYXV0aC1zcGlubmVyXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCIvPiBTSUdOSU5HIElO4oCmPC8+IDogPD5MT0cgSU4gPEFycm93UmlnaHQgc2l6ZT17MTZ9Lz48Lz59PC9idXR0b24+XG4gICAge2Vycm9yICYmIDxwIGNsYXNzTmFtZT1cImF1dGgtc2VydmVyLWVycm9yXCIgcm9sZT1cImFsZXJ0XCI+e2Vycm9yfTwvcD59XG4gIDwvZm9ybT48cCBjbGFzc05hbWU9XCJhdXRoLXN3aXRjaFwiPk5ldyB0byBBdGVsaWVyIFZveWFnZT8gPExpbmsgdG89XCIvcmVnaXN0ZXJcIj5DcmVhdGUgYW4gYWNjb3VudDwvTGluaz48L3A+PHAgY2xhc3NOYW1lPVwiYXV0aC1wcml2YWN5XCI+WW91ciBwYXNzd29yZCBpcyBub3Qgc3RvcmVkIG9yIHRyYW5zbWl0dGVkLiBTZWN1cmUgc2lnbi1pbiB3aWxsIGNvbm5lY3QgdG8gdGhlIGF1dGhlbnRpY2F0aW9uIHNlcnZpY2Ugd2hlbiB0aGUgYmFja2VuZCBpcyByZWFkeS48L3A+PC9kaXY+PC9zZWN0aW9uPjwvbWFpbj5cbn1cblxuZXhwb3J0IGZ1bmN0aW9uIFBhc3N3b3JkUmVjb3ZlcnlQYWdlKCkge1xuICBjb25zdCBbZW1haWwsIHNldEVtYWlsXSA9IHVzZVN0YXRlKCcnKVxuICBjb25zdCBbYXR0ZW1wdGVkLCBzZXRBdHRlbXB0ZWRdID0gdXNlU3RhdGUoZmFsc2UpXG4gIGNvbnN0IFtsb2FkaW5nLCBzZXRMb2FkaW5nXSA9IHVzZVN0YXRlKGZhbHNlKVxuICBjb25zdCBbcmVxdWVzdGVkLCBzZXRSZXF1ZXN0ZWRdID0gdXNlU3RhdGUoZmFsc2UpXG4gIGNvbnN0IGVtYWlsRXJyb3IgPSAhZW1haWwudHJpbSgpID8gJ0VudGVyIHlvdXIgZW1haWwgYWRkcmVzcy4nIDogIXZhbGlkRW1haWwoZW1haWwpID8gJ0VudGVyIGEgdmFsaWQgZW1haWwgYWRkcmVzcy4nIDogJydcbiAgY29uc3Qgc3VibWl0ID0gYXN5bmMgZXZlbnQgPT4ge1xuICAgIGV2ZW50LnByZXZlbnREZWZhdWx0KCk7IHNldEF0dGVtcHRlZCh0cnVlKVxuICAgIGlmIChlbWFpbEVycm9yKSByZXR1cm5cbiAgICBzZXRMb2FkaW5nKHRydWUpXG4gICAgdHJ5IHsgYXdhaXQgcmVxdWVzdFBhc3N3b3JkUmVzZXQoeyBlbWFpbDogZW1haWwudHJpbSgpIH0pOyBzZXRSZXF1ZXN0ZWQodHJ1ZSkgfVxuICAgIGZpbmFsbHkgeyBzZXRMb2FkaW5nKGZhbHNlKSB9XG4gIH1cbiAgcmV0dXJuIDxtYWluIGNsYXNzTmFtZT1cImF1dGgtcGFnZVwiPjxBdXRoVmlzdWFsIHJlY292ZXJ5Lz48c2VjdGlvbiBjbGFzc05hbWU9XCJhdXRoLWZvcm0tc2lkZVwiPjxMaW5rIHRvPVwiL2xvZ2luXCIgY2xhc3NOYW1lPVwiYXV0aC1iYWNrXCI+PEFycm93TGVmdCBzaXplPXsxNX0vPiBCQUNLIFRPIExPRyBJTjwvTGluaz48ZGl2IGNsYXNzTmFtZT1cImF1dGgtZm9ybS13cmFwIGxvZ2luLXdyYXBcIj48c3BhbiBjbGFzc05hbWU9XCJleWVicm93XCI+QVRFTElFUiBWT1lBR0UgwrcgQUNDT1VOVCBBQ0NFU1M8L3NwYW4+e3JlcXVlc3RlZCA/IDxkaXYgY2xhc3NOYW1lPVwicmVjb3ZlcnktY29uZmlybWF0aW9uXCIgcm9sZT1cInN0YXR1c1wiPjxzcGFuIGNsYXNzTmFtZT1cInJlY292ZXJ5LWNvbmZpcm0tbWFya1wiPuKckzwvc3Bhbj48aDE+UmVxdWVzdCA8ZW0+bm90ZWQuPC9lbT48L2gxPjxwPldl4oCZdmUgcmVjb3JkZWQgYSByZWNvdmVyeSByZXF1ZXN0IGZvciA8c3Ryb25nPntlbWFpbH08L3N0cm9uZz4uPC9wPjxwIGNsYXNzTmFtZT1cInJlY292ZXJ5LXNlcnZpY2Utbm90ZVwiPkVtYWlsIGluc3RydWN0aW9ucyBoYXZlIG5vdCBiZWVuIHNlbnQgYmVjYXVzZSBhY2NvdW50IHJlY292ZXJ5IGRlbGl2ZXJ5IGlzIG5vdCBjb25uZWN0ZWQgeWV0LiBXaGVuIHRoZSBzZXJ2aWNlIGlzIHJlYWR5LCB0aGlzIHN0ZXAgd2lsbCBzZW5kIGEgc2VjdXJlLCB0aW1lLWxpbWl0ZWQgbGluay48L3A+PExpbmsgY2xhc3NOYW1lPVwiYXV0aC1zdWJtaXQgcmVjb3ZlcnktY29udGludWVcIiB0bz1cIi9yZXNldC1wYXNzd29yZFwiIHN0YXRlPXt7IGVtYWlsIH19PkNPTlRJTlVFIFRPIFJFU0VUIEZPUk0gPEFycm93UmlnaHQgc2l6ZT17MTZ9Lz48L0xpbms+PHAgY2xhc3NOYW1lPVwiYXV0aC1zd2l0Y2hcIj5XYW50IHRvIHJldHVybj8gPExpbmsgdG89XCIvbG9naW5cIj5CYWNrIHRvIGxvZyBpbjwvTGluaz48L3A+PC9kaXY+IDogPD48aDE+RmluZCB5b3VyIHdheSA8ZW0+YmFjay48L2VtPjwvaDE+PHAgY2xhc3NOYW1lPVwiYXV0aC1pbnRyb1wiPkVudGVyIHRoZSBlbWFpbCBhZGRyZXNzIGxpbmtlZCB0byB5b3VyIGFjY291bnQgYW5kIHdl4oCZbGwgaGVscCB5b3UgcmVnYWluIGFjY2Vzcy48L3A+PGZvcm0gY2xhc3NOYW1lPVwiYXV0aC1mb3JtIGxvZ2luLWZvcm1cIiBvblN1Ym1pdD17c3VibWl0fSBub1ZhbGlkYXRlPjxsYWJlbCBjbGFzc05hbWU9e2BhdXRoLWZpZWxkIGF1dGgtZnVsbC1maWVsZCAke2F0dGVtcHRlZCAmJiBlbWFpbEVycm9yID8gJ2hhcy1lcnJvcicgOiAnJ31gfT48c3Bhbj5FTUFJTCBBRERSRVNTPC9zcGFuPjxpbnB1dCB0eXBlPVwiZW1haWxcIiBhdXRvQ29tcGxldGU9XCJlbWFpbFwiIHBsYWNlaG9sZGVyPVwieW91QGV4YW1wbGUuY29tXCIgdmFsdWU9e2VtYWlsfSBvbkNoYW5nZT17ZXZlbnQgPT4gc2V0RW1haWwoZXZlbnQudGFyZ2V0LnZhbHVlKX0gYXJpYS1pbnZhbGlkPXtCb29sZWFuKGF0dGVtcHRlZCAmJiBlbWFpbEVycm9yKX0gYXJpYS1kZXNjcmliZWRieT1cInJlY292ZXJ5LWVtYWlsLWVycm9yXCIvPjxzcGFuIGNsYXNzTmFtZT1cImF1dGgtZXJyb3JcIiBpZD1cInJlY292ZXJ5LWVtYWlsLWVycm9yXCIgYXJpYS1saXZlPVwicG9saXRlXCI+e2F0dGVtcHRlZCA/IGVtYWlsRXJyb3IgOiAnJ308L3NwYW4+PC9sYWJlbD48YnV0dG9uIGNsYXNzTmFtZT1cImF1dGgtc3VibWl0XCIgdHlwZT1cInN1Ym1pdFwiIGRpc2FibGVkPXtsb2FkaW5nfT57bG9hZGluZyA/IDw+PHNwYW4gY2xhc3NOYW1lPVwiYXV0aC1zcGlubmVyXCIgYXJpYS1oaWRkZW49XCJ0cnVlXCIvPiBQUkVQQVJJTkcgUkVRVUVTVOKApjwvPiA6IDw+UkVRVUVTVCBSRVNFVCBJTlNUUlVDVElPTlMgPEFycm93UmlnaHQgc2l6ZT17MTZ9Lz48Lz59PC9idXR0b24+PC9mb3JtPjxwIGNsYXNzTmFtZT1cImF1dGgtc3dpdGNoXCI+UmVtZW1iZXJlZCB5b3VyIHBhc3N3b3JkPyA8TGluayB0bz1cIi9sb2dpblwiPkxvZyBpbjwvTGluaz48L3A+PHAgY2xhc3NOYW1lPVwiYXV0aC1wcml2YWN5XCI+V2XigJlsbCBvbmx5IHVzZSB0aGlzIGFkZHJlc3MgdG8gcHJlcGFyZSBhbiBhY2NvdW50IHJlY292ZXJ5IHJlcXVlc3QuPC9wPjwvPn08L2Rpdj48L3NlY3Rpb24+PC9tYWluPlxufVxuXG5leHBvcnQgZnVuY3Rpb24gUmVzZXRQYXNzd29yZFBhZ2UoKSB7XG4gIGNvbnN0IGxvY2F0aW9uID0gdXNlTG9jYXRpb24oKVxuICBjb25zdCBbZW1haWwsIHNldEVtYWlsXSA9IHVzZVN0YXRlKGxvY2F0aW9uLnN0YXRlPy5lbWFpbCB8fCAnJylcbiAgY29uc3QgW3Bhc3N3b3JkLCBzZXRQYXNzd29yZF0gPSB1c2VTdGF0ZSgnJylcbiAgY29uc3QgW2NvbmZpcm0sIHNldENvbmZpcm1dID0gdXNlU3RhdGUoJycpXG4gIGNvbnN0IFtzaG93UGFzc3dvcmQsIHNldFNob3dQYXNzd29yZF0gPSB1c2VTdGF0ZShmYWxzZSlcbiAgY29uc3QgW3Nob3dDb25maXJtLCBzZXRTaG93Q29uZmlybV0gPSB1c2VTdGF0ZShmYWxzZSlcbiAgY29uc3QgW2F0dGVtcHRlZCwgc2V0QXR0ZW1wdGVkXSA9IHVzZVN0YXRlKGZhbHNlKVxuICBjb25zdCBbbG9hZGluZywgc2V0TG9hZGluZ10gPSB1c2VTdGF0ZShmYWxzZSlcbiAgY29uc3QgW2NvbXBsZXRlLCBzZXRDb21wbGV0ZV0gPSB1c2VTdGF0ZShmYWxzZSlcbiAgY29uc3QgZW1haWxFcnJvciA9ICFlbWFpbC50cmltKCkgPyAnRW50ZXIgeW91ciBhY2NvdW50IGVtYWlsLicgOiAhdmFsaWRFbWFpbChlbWFpbCkgPyAnRW50ZXIgYSB2YWxpZCBlbWFpbCBhZGRyZXNzLicgOiAnJ1xuICBjb25zdCBzdHJlbmd0aENoZWNrcyA9IFtwYXNzd29yZC5sZW5ndGggPj0gOCwgL1thLXpdLy50ZXN0KHBhc3N3b3JkKSAmJiAvW0EtWl0vLnRlc3QocGFzc3dvcmQpLCAvXFxkLy50ZXN0KHBhc3N3b3JkKSwgL1teQS1aYS16MC05XS8udGVzdChwYXNzd29yZCldXG4gIGNvbnN0IHN0cmVuZ3RoID0gc3RyZW5ndGhDaGVja3MuZmlsdGVyKEJvb2xlYW4pLmxlbmd0aFxuICBjb25zdCBwYXNzd29yZEVycm9yID0gIXBhc3N3b3JkID8gJ0VudGVyIGEgbmV3IHBhc3N3b3JkLicgOiBwYXNzd29yZC5sZW5ndGggPCA4ID8gJ1VzZSBhdCBsZWFzdCA4IGNoYXJhY3RlcnMuJyA6ICcnXG4gIGNvbnN0IGNvbmZpcm1FcnJvciA9ICFjb25maXJtID8gJ0NvbmZpcm0geW91ciBuZXcgcGFzc3dvcmQuJyA6IGNvbmZpcm0gIT09IHBhc3N3b3JkID8gJ1Bhc3N3b3JkcyBkbyBub3QgbWF0Y2guJyA6ICcnXG4gIGNvbnN0IHN1Ym1pdCA9IGFzeW5jIGV2ZW50ID0+IHtcbiAgICBldmVudC5wcmV2ZW50RGVmYXVsdCgpOyBzZXRBdHRlbXB0ZWQodHJ1ZSlcbiAgICBpZiAoZW1haWxFcnJvciB8fCBwYXNzd29yZEVycm9yIHx8IGNvbmZpcm1FcnJvcikgcmV0dXJuXG4gICAgc2V0TG9hZGluZyh0cnVlKVxuICAgIGF3YWl0IG5ldyBQcm9taXNlKHJlc29sdmUgPT4gd2luZG93LnNldFRpbWVvdXQocmVzb2x2ZSwgMzUwKSlcbiAgICBzZXRMb2FkaW5nKGZhbHNlKTsgc2V0Q29tcGxldGUodHJ1ZSlcbiAgfVxuICByZXR1cm4gPG1haW4gY2xhc3NOYW1lPVwiYXV0aC1wYWdlXCI+PEF1dGhWaXN1YWwgcmVjb3ZlcnkvPjxzZWN0aW9uIGNsYXNzTmFtZT1cImF1dGgtZm9ybS1zaWRlXCI+PExpbmsgdG89XCIvZm9yZ290LXBhc3N3b3JkXCIgY2xhc3NOYW1lPVwiYXV0aC1iYWNrXCI+PEFycm93TGVmdCBzaXplPXsxNX0vPiBCQUNLIFRPIFJFQ09WRVJZPC9MaW5rPjxkaXYgY2xhc3NOYW1lPVwiYXV0aC1mb3JtLXdyYXAgbG9naW4td3JhcFwiPjxzcGFuIGNsYXNzTmFtZT1cImV5ZWJyb3dcIj5BVEVMSUVSIFZPWUFHRSDCtyBTRUNVUkUgQUNDT1VOVCBBQ0NFU1M8L3NwYW4+e2NvbXBsZXRlID8gPGRpdiBjbGFzc05hbWU9XCJyZWNvdmVyeS1jb25maXJtYXRpb25cIiByb2xlPVwic3RhdHVzXCI+PHNwYW4gY2xhc3NOYW1lPVwicmVjb3ZlcnktY29uZmlybS1tYXJrXCI+4pyTPC9zcGFuPjxoMT5EZXRhaWxzIDxlbT5yZWFkeS48L2VtPjwvaDE+PHA+WW91ciBuZXcgcGFzc3dvcmQgcGFzc2VkIHRoZSBjaGVja3MgZm9yIDxzdHJvbmc+e2VtYWlsfTwvc3Ryb25nPi48L3A+PHAgY2xhc3NOYW1lPVwicmVjb3Zlcnktc2VydmljZS1ub3RlXCI+WW91ciBwYXNzd29yZCBoYXMgbm90IGJlZW4gY2hhbmdlZC4gVGhlIHNlY3VyZSByZXNldCBzZXJ2aWNlIGlzIG5vdCBjb25uZWN0ZWQgeWV0LCBzbyB0aGlzIGlzIGEgbG9jYWwgZm9ybSBzdWNjZXNzIHN0YXRlIG9ubHkuPC9wPjxMaW5rIGNsYXNzTmFtZT1cImF1dGgtc3VibWl0IHJlY292ZXJ5LWNvbnRpbnVlXCIgdG89XCIvbG9naW5cIj5SRVRVUk4gVE8gTE9HIElOIDxBcnJvd1JpZ2h0IHNpemU9ezE2fS8+PC9MaW5rPjwvZGl2PiA6IDw+PGgxPkNob29zZSBhIG5ldyA8ZW0+cGFzc3dvcmQuPC9lbT48L2gxPjxwIGNsYXNzTmFtZT1cImF1dGgtaW50cm9cIj5TZXQgYSBuZXcgcGFzc3dvcmQgZm9yIHlvdXIgYWNjb3VudC4gVXNlIGEgbWl4IG9mIGNoYXJhY3RlcnMgdGhhdCBvbmx5IHlvdSBrbm93LjwvcD48Zm9ybSBjbGFzc05hbWU9XCJhdXRoLWZvcm0gbG9naW4tZm9ybVwiIG9uU3VibWl0PXtzdWJtaXR9IG5vVmFsaWRhdGU+XG4gICAgPGxhYmVsIGNsYXNzTmFtZT17YGF1dGgtZmllbGQgYXV0aC1mdWxsLWZpZWxkICR7YXR0ZW1wdGVkICYmIGVtYWlsRXJyb3IgPyAnaGFzLWVycm9yJyA6ICcnfWB9PjxzcGFuPkFDQ09VTlQgRU1BSUw8L3NwYW4+PGlucHV0IHR5cGU9XCJlbWFpbFwiIGF1dG9Db21wbGV0ZT1cImVtYWlsXCIgdmFsdWU9e2VtYWlsfSBvbkNoYW5nZT17ZXZlbnQgPT4gc2V0RW1haWwoZXZlbnQudGFyZ2V0LnZhbHVlKX0gYXJpYS1pbnZhbGlkPXtCb29sZWFuKGF0dGVtcHRlZCAmJiBlbWFpbEVycm9yKX0gYXJpYS1kZXNjcmliZWRieT1cInJlc2V0LWVtYWlsLWVycm9yXCIvPjxzcGFuIGNsYXNzTmFtZT1cImF1dGgtZXJyb3JcIiBpZD1cInJlc2V0LWVtYWlsLWVycm9yXCIgYXJpYS1saXZlPVwicG9saXRlXCI+e2F0dGVtcHRlZCA/IGVtYWlsRXJyb3IgOiAnJ308L3NwYW4+PC9sYWJlbD5cbiAgICA8bGFiZWwgY2xhc3NOYW1lPXtgYXV0aC1maWVsZCBhdXRoLXNlY3JldCBhdXRoLWZ1bGwtZmllbGQgJHthdHRlbXB0ZWQgJiYgcGFzc3dvcmRFcnJvciA/ICdoYXMtZXJyb3InIDogJyd9YH0+PHNwYW4+TkVXIFBBU1NXT1JEPC9zcGFuPjxkaXYgY2xhc3NOYW1lPVwiYXV0aC1zZWNyZXQtY29udHJvbFwiPjxpbnB1dCB0eXBlPXtzaG93UGFzc3dvcmQgPyAndGV4dCcgOiAncGFzc3dvcmQnfSBhdXRvQ29tcGxldGU9XCJuZXctcGFzc3dvcmRcIiB2YWx1ZT17cGFzc3dvcmR9IG9uQ2hhbmdlPXtldmVudCA9PiBzZXRQYXNzd29yZChldmVudC50YXJnZXQudmFsdWUpfSBhcmlhLWludmFsaWQ9e0Jvb2xlYW4oYXR0ZW1wdGVkICYmIHBhc3N3b3JkRXJyb3IpfSBhcmlhLWRlc2NyaWJlZGJ5PVwicmVzZXQtcGFzc3dvcmQtZXJyb3JcIi8+PGJ1dHRvbiB0eXBlPVwiYnV0dG9uXCIgb25DbGljaz17KCkgPT4gc2V0U2hvd1Bhc3N3b3JkKHZhbHVlID0+ICF2YWx1ZSl9IGFyaWEtbGFiZWw9e2Ake3Nob3dQYXNzd29yZCA/ICdIaWRlJyA6ICdTaG93J30gbmV3IHBhc3N3b3JkYH0gYXJpYS1wcmVzc2VkPXtzaG93UGFzc3dvcmR9PntzaG93UGFzc3dvcmQgPyA8RXllT2ZmIHNpemU9ezE2fS8+IDogPEV5ZSBzaXplPXsxNn0vPn08L2J1dHRvbj48L2Rpdj48c3BhbiBjbGFzc05hbWU9XCJhdXRoLWVycm9yXCIgaWQ9XCJyZXNldC1wYXNzd29yZC1lcnJvclwiIGFyaWEtbGl2ZT1cInBvbGl0ZVwiPnthdHRlbXB0ZWQgPyBwYXNzd29yZEVycm9yIDogJyd9PC9zcGFuPjwvbGFiZWw+XG4gICAgPGRpdiBjbGFzc05hbWU9XCJwYXNzd29yZC1zdHJlbmd0aFwiIGFyaWEtbGl2ZT1cInBvbGl0ZVwiPjxkaXYgY2xhc3NOYW1lPVwicGFzc3dvcmQtc3RyZW5ndGgtdG9wXCI+PHNwYW4+UEFTU1dPUkQgU1RSRU5HVEg8L3NwYW4+PGI+e3Bhc3N3b3JkID8gWydWZXJ5IHdlYWsnLCAnV2VhaycsICdGYWlyJywgJ0dvb2QnLCAnU3Ryb25nJ11bc3RyZW5ndGhdIDogJ05vdCBlbnRlcmVkJ308L2I+PC9kaXY+PGRpdiBjbGFzc05hbWU9XCJwYXNzd29yZC1zdHJlbmd0aC1tZXRlclwiIGRhdGEtc3RyZW5ndGg9e3N0cmVuZ3RofT48aS8+PGkvPjxpLz48aS8+PC9kaXY+PGRpdiBjbGFzc05hbWU9XCJwYXNzd29yZC1ydWxlc1wiPjxzcGFuIGNsYXNzTmFtZT17c3RyZW5ndGhDaGVja3NbMF0gPyAnbWV0JyA6ICcnfT44KyBjaGFyYWN0ZXJzPC9zcGFuPjxzcGFuIGNsYXNzTmFtZT17c3RyZW5ndGhDaGVja3NbMV0gPyAnbWV0JyA6ICcnfT5VcHBlciAmIGxvd2VyY2FzZTwvc3Bhbj48c3BhbiBjbGFzc05hbWU9e3N0cmVuZ3RoQ2hlY2tzWzJdID8gJ21ldCcgOiAnJ30+QSBudW1iZXI8L3NwYW4+PHNwYW4gY2xhc3NOYW1lPXtzdHJlbmd0aENoZWNrc1szXSA/ICdtZXQnIDogJyd9PkEgc3ltYm9sPC9zcGFuPjwvZGl2PjwvZGl2PlxuICAgIDxsYWJlbCBjbGFzc05hbWU9e2BhdXRoLWZpZWxkIGF1dGgtc2VjcmV0IGF1dGgtZnVsbC1maWVsZCAke2F0dGVtcHRlZCAmJiBjb25maXJtRXJyb3IgPyAnaGFzLWVycm9yJyA6ICcnfWB9PjxzcGFuPkNPTkZJUk0gTkVXIFBBU1NXT1JEPC9zcGFuPjxkaXYgY2xhc3NOYW1lPVwiYXV0aC1zZWNyZXQtY29udHJvbFwiPjxpbnB1dCB0eXBlPXtzaG93Q29uZmlybSA/ICd0ZXh0JyA6ICdwYXNzd29yZCd9IGF1dG9Db21wbGV0ZT1cIm5ldy1wYXNzd29yZFwiIHZhbHVlPXtjb25maXJtfSBvbkNoYW5nZT17ZXZlbnQgPT4gc2V0Q29uZmlybShldmVudC50YXJnZXQudmFsdWUpfSBhcmlhLWludmFsaWQ9e0Jvb2xlYW4oYXR0ZW1wdGVkICYmIGNvbmZpcm1FcnJvcil9IGFyaWEtZGVzY3JpYmVkYnk9XCJyZXNldC1jb25maXJtLWVycm9yXCIvPjxidXR0b24gdHlwZT1cImJ1dHRvblwiIG9uQ2xpY2s9eygpID0+IHNldFNob3dDb25maXJtKHZhbHVlID0+ICF2YWx1ZSl9IGFyaWEtbGFiZWw9e2Ake3Nob3dDb25maXJtID8gJ0hpZGUnIDogJ1Nob3cnfSBwYXNzd29yZCBjb25maXJtYXRpb25gfSBhcmlhLXByZXNzZWQ9e3Nob3dDb25maXJtfT57c2hvd0NvbmZpcm0gPyA8RXllT2ZmIHNpemU9ezE2fS8+IDogPEV5ZSBzaXplPXsxNn0vPn08L2J1dHRvbj48L2Rpdj48c3BhbiBjbGFzc05hbWU9XCJhdXRoLWVycm9yXCIgaWQ9XCJyZXNldC1jb25maXJtLWVycm9yXCIgYXJpYS1saXZlPVwicG9saXRlXCI+e2F0dGVtcHRlZCA/IGNvbmZpcm1FcnJvciA6ICcnfTwvc3Bhbj48L2xhYmVsPlxuICAgIDxidXR0b24gY2xhc3NOYW1lPVwiYXV0aC1zdWJtaXRcIiB0eXBlPVwic3VibWl0XCIgZGlzYWJsZWQ9e2xvYWRpbmd9Pntsb2FkaW5nID8gPD48c3BhbiBjbGFzc05hbWU9XCJhdXRoLXNwaW5uZXJcIiBhcmlhLWhpZGRlbj1cInRydWVcIi8+IENIRUNLSU5HIFBBU1NXT1JE4oCmPC8+IDogPD5SRVNFVCBQQVNTV09SRCA8QXJyb3dSaWdodCBzaXplPXsxNn0vPjwvPn08L2J1dHRvbj5cbiAgPC9mb3JtPjxwIGNsYXNzTmFtZT1cImF1dGgtcHJpdmFjeVwiPkEgc2VjdXJlIHJlc2V0IHRva2VuIGFuZCBiYWNrZW5kIGNvbmZpcm1hdGlvbiB3aWxsIGJlIHJlcXVpcmVkIGJlZm9yZSBhbiBhY2NvdW50IHBhc3N3b3JkIGNhbiBhY3R1YWxseSBjaGFuZ2UuPC9wPjwvPn08L2Rpdj48L3NlY3Rpb24+PC9tYWluPlxufVxuIl19

@@ -1,0 +1,76 @@
+2027-01-01 06:06:33.783: [INFO][Sync] Reset engine, reason: 8
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Bookmarks
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Preferences
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Passwords
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Autofill Profiles
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Autofill
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Extensions
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Sessions
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Extension settings
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: History Delete Directives
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Device Info
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: User Consents
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Send Tab To Self
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Web Apps
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: History
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Saved Tab Group
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: WebAuthn Credentials
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Edge Hub App Usage
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Edge Journey
+2027-01-01 06:06:33.783: [INFO][Sync] Stopped: Edge Workspace
+2027-01-01 06:06:33.783: [INFO][Sync] SyncState after authenticated was: NotSignedIn
+2027-01-01 06:06:34.019: [INFO][Sync] Reset engine, reason: 8
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Bookmarks
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Preferences
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Passwords
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Autofill Profiles
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Autofill
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Extensions
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Sessions
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Extension settings
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: History Delete Directives
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Device Info
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: User Consents
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Send Tab To Self
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Web Apps
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: History
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Saved Tab Group
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: WebAuthn Credentials
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Edge Hub App Usage
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Edge Journey
+2027-01-01 06:06:34.019: [INFO][Sync] Stopped: Edge Workspace
+2027-01-01 06:06:34.745: [INFO][Sync] Try to start sync engine
+2027-01-01 06:06:34.746: [INFO][SyncManagerImpl::NudgeForInitialDownload] Initial download nudge for Encryption Keys
+2027-01-01 06:06:34.746: [INFO][SyncEngineBackend::LoadAndConnectNigoriController] Load and connect Nigori controller
+2027-01-01 06:06:34.746: [INFO][SyncEngineBackend::DoInitialize] Control Types added: Encryption Keys
+2027-01-01 06:06:34.746: [INFO][SyncManagerImpl::ConfigureSyncer] Types to download: Encryption Keys with reason: 3
+2027-01-01 06:06:34.746: [INFO][SyncSchedulerImpl::DoConfigurationSyncCycleJob] Configure job was blocked
+2027-01-01 06:06:34.793: [INFO][SyncAuthManager::SetLastAuthError] Current auth error: None
+2027-01-01 06:06:34.793: [INFO][SyncAuthManager::EdgeLogTokenErrorState] Token error with: None for account type: MSA
+2027-01-01 06:06:34.793: [INFO][Sync] Credentials changed for: EdgeSyncScopeNew
+2027-01-01 06:06:34.902: [INFO][SyncAuthManager::SetLastAuthError] Current auth error: PERSISTENT_ERROR, EDGE_AUTH_ERROR: 3, 24, 4b0
+2027-01-01 06:06:34.902: [INFO][Sync] Credentials changed for: EdgeSyncScopeNew
+2027-01-01 06:06:34.902: [ERROR][Sync]     Engine is not allowed to run, reason: 0000000
+2027-01-01 06:06:34.902: [INFO][Sync] Reset engine, reason: 6
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Bookmarks
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Preferences
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Passwords
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Autofill Profiles
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Autofill
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Extensions
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Sessions
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Extension settings
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: History Delete Directives
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Device Info
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: User Consents
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Send Tab To Self
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Web Apps
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: History
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Saved Tab Group
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: WebAuthn Credentials
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Edge Hub App Usage
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Edge Journey
+2027-01-01 06:06:34.902: [INFO][Sync] Stopped: Edge Workspace
+2027-01-01 06:06:34.902: [INFO][Sync] Reset engine with reason: 6
+2027-01-01 06:06:34.906: [INFO][SyncAuthManager::SetLastAuthError] Current auth error: PERSISTENT_ERROR, EDGE_AUTH_ERROR: 3, 24, 4b0
+2027-01-01 06:06:34.906: [INFO][Sync] Credentials changed for: EdgeSyncKeyDataScope

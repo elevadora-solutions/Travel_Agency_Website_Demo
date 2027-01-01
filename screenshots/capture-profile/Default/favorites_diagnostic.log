@@ -1,0 +1,16 @@
+2027-01-01 06:06:33.964: [INFO] CurrentProfilePath: C:\Users\Lenovo Yoga\Downloads\Travel_Agency Website\Travel_Agency_Website_Demo\screenshots\capture-profile\Default
+2027-01-01 06:06:33.964: [INFO] Profiles total count: 1
+2027-01-01 06:06:33.964: [INFO] Profile: name=Profile 1 path=C:\Users\Lenovo Yoga\Downloads\Travel_Agency Website\Travel_Agency_Website_Demo\screenshots\capture-profile\Default lastActive=null
+2027-01-01 06:06:33.964: [INFO] LastUsedProfileDir: C:\Users\Lenovo Yoga\Downloads\Travel_Agency Website\Travel_Agency_Website_Demo\screenshots\capture-profile\Default
+2027-01-01 06:06:33.964: [INFO] VisibilityChanged: 0
+2027-01-01 06:06:34.016: [INFO] OnDoneLoading sync enabled: 0
+2027-01-01 06:06:34.016: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2027-01-01 06:06:34.016: [INFO] BookmarksLoadDropped droppedNodes=0
+2027-01-01 06:06:34.016: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2027-01-01 06:06:34.021: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2027-01-01 06:06:34.743: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2027-01-01 06:06:34.750: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2027-01-01 06:06:34.753: [INFO] Primary account changed.
+2027-01-01 06:06:34.753: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2027-01-01 06:06:34.775: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2027-01-01 06:06:34.796: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
