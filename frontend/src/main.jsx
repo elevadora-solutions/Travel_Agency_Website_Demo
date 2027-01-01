@@ -19,5 +19,6 @@ import './customer-profile.css'
 import './saved-items.css'
 import './typography.css'
 import './navigation-theme.css'
+import './hero-reference.css'
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>)

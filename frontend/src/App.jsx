@@ -26,10 +26,15 @@ function Header() {
   const location = useLocation()
   const prominentOnLight = ['/search', '/journal', '/faq', '/plan'].includes(location.pathname) || location.pathname.startsWith('/booking/') || location.pathname.startsWith('/booking-confirmation/')
   useEffect(() => setOpen(false), [location])
+  useEffect(() => {
+    const syncTheme = event => setTheme(event.detail)
+    window.addEventListener('atelier-theme-change', syncTheme)
+    return () => window.removeEventListener('atelier-theme-change', syncTheme)
+  }, [])
   useEffect(() => { document.documentElement.dataset.theme = theme; window.localStorage.setItem('atelier-theme', theme) }, [theme])
   const toggleTheme = () => setTheme(current => current === 'dark' ? 'light' : 'dark')
-  return <header className={`site-header ${prominentOnLight ? 'site-header-prominent' : ''}`}>
-    <Link to="/" className="wordmark" aria-label="Atelier Voyage home"><span className="mark">A</span><span>ATELIER<br/>VOYAGE</span></Link>
+  return <header className={`site-header ${location.pathname === '/' ? 'home-header' : ''} ${prominentOnLight ? 'site-header-prominent' : ''}`}>
+    <Link to="/" className="wordmark" aria-label="Atelier Voyage home"><span className="mark">A</span><span className="wordmark-name">{location.pathname === '/' ? 'ATELIER VOYAGE' : <>ATELIER<br/>VOYAGE</>}</span></Link>
     <nav className={`main-nav ${open ? 'is-open' : ''}`} aria-label="Main navigation">
       <Link to="/destinations">Destinations</Link><Link to="/journeys">Journeys</Link><Link to="/experiences">Experiences</Link><Link to="/journal">Journal</Link><Link to="/about">Our approach</Link><Link className="nav-search" to="/search" aria-label="Search"><Search size={15}/><span>Search</span></Link><Link className="nav-auth-link" to="/login">Login / Signup</Link><Link className="nav-plan" to="/plan">Plan your trip <ArrowUpRight size={14}/></Link>
     </nav>
@@ -70,7 +75,7 @@ function Hero() {
         <Link to={`/destinations/${current.name.toLowerCase().replaceAll(' ', '-')}`} className="hero-link">DISCOVER {current.label.toUpperCase()} <ArrowUpRight size={15}/></Link>
       </div>
     </div>
-    <div className="hero-controls"><button className="hero-arrow" onClick={prev} aria-label="Previous destination"><ArrowLeft/></button><div className="hero-dots" aria-label="Choose a destination">{destinations.map((d, i) => <button key={d.name} className={i === active ? 'active' : ''} onClick={() => setActive(i)} aria-label={`Show ${d.name}`} aria-pressed={i === active}><span/></button>)}</div><span className="hero-count">0{active + 1} <i>/</i> 0{destinations.length}</span><button className="hero-arrow" onClick={next} aria-label="Next destination"><ArrowRight/></button><button onClick={() => navigate('/destinations')} className="text-action">EXPLORE DESTINATIONS <ArrowUpRight size={14}/></button></div>
+    <div className="hero-controls"><button className="hero-arrow" onClick={prev} aria-label="Previous destination"><ArrowLeft/></button><div className="hero-dots" aria-label="Choose a destination">{destinations.map((d, i) => <button key={d.name} className={i === active ? 'active' : ''} onClick={() => setActive(i)} aria-label={`Show ${d.name}`} aria-pressed={i === active}><span/></button>)}</div><span className="hero-count">{String(active + 1).padStart(2, '0')} <i>/</i> {String(destinations.length).padStart(2, '0')}</span><button className="hero-arrow" onClick={next} aria-label="Next destination"><ArrowRight/></button><button onClick={() => navigate('/destinations')} className="text-action">EXPLORE DESTINATIONS <ArrowUpRight size={14}/></button></div>
   </section>
 }
 
@@ -495,7 +500,23 @@ function Journal() { return <section className="journal section-pad"><div classN
 
 function Footer() { const [email, setEmail] = useState(''); const [sent, setSent] = useState(false); const submit = e => { e.preventDefault(); if (email.includes('@')) setSent(true) }; return <footer className="footer"><div className="footer-top"><div className="footer-news"><span className="eyebrow light">LET THE WORLD IN</span><h2>A little <em>wander</em><br/>in your inbox.</h2><form onSubmit={submit} className="newsletter"><label className="sr-only" htmlFor="newsletter-email">Email address</label><input id="newsletter-email" type="email" required placeholder="Your email address" value={email} onChange={e => setEmail(e.target.value)} disabled={sent}/><button type="submit" aria-label="Subscribe">{sent ? 'THANK YOU' : <ArrowRight/>}</button></form><p className="newsletter-status" aria-live="polite">{sent ? 'You’re on the list. Look out for a note from us soon.' : 'Occasional notes, new places, and good stories. No noise.'}</p></div><div className="footer-links"><div><span className="eyebrow light">FIND YOUR WAY</span><Link to="/destinations">Destinations</Link><Link to="/journeys">Journeys</Link><Link to="/experiences">Experiences</Link><Link to="/journal">Journal</Link><Link to="/faq">FAQs</Link></div><div><span className="eyebrow light">SAY HELLO</span><Link to="/plan">Plan your trip</Link><Link to="/about">Our approach</Link><Link to="/contact">Get in touch</Link><span>Social links to be confirmed</span></div></div></div><div className="footer-bottom"><Link to="/" className="footer-logo">ATELIER<br/>VOYAGE<span>®</span></Link><span>INDEPENDENT JOURNEYS, MADE WITH CARE.</span><div><Link to="/privacy">PRIVACY</Link><span>© ATELIER VOYAGE 2025</span></div></div></footer> }
 
-function Home() { return <><Header/><main><Hero/><Intro/><Destinations/><Collection/><Experience/><WhyUs/><Testimonial/><Journal/><section className="last-call"><span className="eyebrow">YOUR NEXT CHAPTER IS OUT THERE</span><h2>Where will you <em>begin?</em></h2><Link to="/plan" className="dark-button">LET’S PLAN SOMETHING <ArrowUpRight size={16}/></Link></section></main><Footer/></> }
+function HomePreferences() {
+  const [theme, setTheme] = useState(() => window.localStorage.getItem('atelier-theme') || 'light')
+  useEffect(() => {
+    const syncTheme = event => setTheme(event.detail)
+    window.addEventListener('atelier-theme-change', syncTheme)
+    return () => window.removeEventListener('atelier-theme-change', syncTheme)
+  }, [])
+  const toggle = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    window.localStorage.setItem('atelier-theme', next)
+    window.dispatchEvent(new CustomEvent('atelier-theme-change', { detail: next }))
+  }
+  return <div className="home-preferences"><Link to="/search"><Search size={15}/> Search</Link><button type="button" onClick={toggle}>{theme === 'dark' ? <Sun size={15}/> : <Moon size={15}/>} Switch to {theme === 'dark' ? 'light' : 'dark'} mode</button></div>
+}
+
+function Home() { return <><Header/><main><Hero/><Intro/><Destinations/><Collection/><Experience/><WhyUs/><Testimonial/><Journal/><section className="last-call"><span className="eyebrow">YOUR NEXT CHAPTER IS OUT THERE</span><h2>Where will you <em>begin?</em></h2><Link to="/plan" className="dark-button">LET’S PLAN SOMETHING <ArrowUpRight size={16}/></Link></section></main><HomePreferences/><Footer/></> }
 
 function RoutePage() { const location = useLocation(); const title = location.pathname.split('/').filter(Boolean).at(-1)?.replaceAll('-', ' ') || 'Explore'; const titleCase = title.replace(/\b\w/g, c => c.toUpperCase()); const [sent, setSent] = useState(false); return <><Header/><main className="route-page"><span className="eyebrow">ATELIER VOYAGE · {location.pathname.split('/')[1]?.toUpperCase() || 'DISCOVER'}</span><h1>{location.pathname === '/plan' ? <>Let’s make<br/><em>your kind</em> of trip.</> : titleCase}</h1><p>{location.pathname === '/plan' ? 'Tell us what you’re dreaming of. A real travel designer will be in touch to begin shaping the details.' : 'A considered collection of places, people and moments. We’re putting the finishing touches on this part of the journey.'}</p>{location.pathname === '/plan' ? <form className="plan-form" onSubmit={e => { e.preventDefault(); setSent(true) }}><label>Your name<input required placeholder="How should we address you?"/></label><label>Email address<input required type="email" placeholder="you@example.com"/></label><label>What are you imagining?<textarea rows="4" placeholder="A place, a feeling, a date…"/></label><button className="dark-button">{sent ? 'ENQUIRY RECEIVED' : 'SEND YOUR NOTE'} <ArrowUpRight size={16}/></button><span aria-live="polite">{sent ? 'Thank you. Our travel team will be in touch soon.' : ''}</span></form> : <Link className="dark-button" to="/">BACK TO THE BEGINNING <ArrowLeft size={16}/></Link>}</main><Footer/></> }
 
